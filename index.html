@@ -997,6 +997,10 @@ select option:disabled{color:var(--ink-faint)}
 .seg button{text-align:center}
 .scell .seg>*{flex:1 1 0;min-width:0;text-align:center}
 .snote{margin:0 4px 10px;font:13px/1.45 var(--sans);color:var(--ink-soft)}
+.xfer{position:fixed;inset:0;z-index:6000;background:var(--paper);display:grid;place-items:center;padding:24px}
+.xfer .xcard{max-width:360px;width:100%;font:15px/1.5 var(--sans);color:var(--ink)}
+.xfer .xh{font:600 20px/1.3 var(--sans);margin:0 0 10px}.xfer p{margin:0 0 16px;color:var(--ink-soft)}
+.snote.xmsg{margin-top:2px}
 .snote.tourhint{margin-top:-6px;font-size:12px;color:var(--ink-faint)}
 .sbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 10px}
 .rbox .paste{min-height:56px;height:56px;margin-top:0}
@@ -1266,7 +1270,7 @@ var TX={
     settings:'Ayarlar',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek',
     backupNote:'Defteriniz bu tarayıcıda saklanır. Arada bir yedek alın.',
     saveBackup:'Kaydedin',copyBackup:'Kopyalayın',pasteHere:'Yedek metnini yapıştırın',
-    restoreBtn:'Geri yükleyin',restoreGo:'Yükleyin',confirmRestore:'Mevcut defterinizin yerine geçecek. Onaylayın',
+    restoreBtn:'Geri yükleyin',restoreGo:'Yükleyin',confirmRestore:'Mevcut defterinizin yerine geçecek. Onaylayın',xferTitle:'Başka bir adresten veri alın',xferNote:'Adres değiştirdiyseniz, eski adresteki defterinizi buraya taşıyın. Eski adres bu sürüme güncellenmiş olmalı; açılan pencerede “Gönderin”e dokunmanız yeterli.',xferBtn:'Verileri alın',xferWait:'Eski adres açıldı, orada onaylayın…',xferNoWin:'Pencere açılamadı. Bu siteye açılır pencere izni verin.',xferDenied:'Eski adreste gönderim onaylanmadı.',xferTimeout:'Eski adresten yanıt gelmedi. Orası güncel sürümde mi?',xferBadUrl:'Adres geçerli değil.',xferSame:'Bu zaten bu adres; başka bir adres yazın.',xferGot:'{a} satır, {b} not bulundu.',xferApply:'Bu cihaza yükleyin',xferHead:'Veri aktarımı',xferWaitOld:'İstek bekleniyor…',xferAsk:'{o} adresi bu defterdeki verileri istiyor. Göndermek istiyor musunuz?',xferSend:'Gönderin',xferNo:'Vazgeçin',xferSentOk:'Gönderildi. Bu pencereyi kapatabilirsiniz.',xferNoOpener:'Bu pencere başka bir Yarın Defteri sayfasından açılmadı. Yeni adresteki Ayarlar → Yedek bölümünden başlatın.',xferClose:'Defteri açın',
     restored:'Yedek yüklendi',nbN:'not',safeTitle:'Otomatik yedekler',safeNote:'Bu cihazdaki veri, üzerine yazılmadan önce otomatik saklanır (son 4 kopya).',safeGo:'Geri yükleyin',safeWhy:{pull:'Drive’dan güncellemeden önce',drive:'Drive’daki sürüm',restore:'Yedek yüklemeden önce',undo:'Geri yüklemeden önce'},syncWarn:'Değişiklikler henüz Drive’a yüklenmedi · Şimdi yükleyin',bad:'Yedek okunamadı',copied:'Kopyalandı',saved:'Kaydedildi',
     noStore:'Bu tarayıcı kayıt tutmuyor, yedek almayı unutmayın.',close:'Kapatın',size:'Yazı boyutu',order:'Yıl sırası',fwd:'Ocak → Aralık',rev:'Aralık → Ocak',past:'Geçmiş aylar',noteDel:'Notu silin',noteAdd:'Not ekleyin',noteEdit:'Notu düzenleyin',weekof:'haftası',
     check:'Yaptım',more:'Seçenekler',prev:'Önceki',next:'Sonraki',pick:'Tarih seçin',
@@ -1394,7 +1398,7 @@ var TX={
     settings:'Settings',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup',
     backupNote:'Your notebook is stored in this browser. A backup now and then is a good idea.',
     saveBackup:'Save',copyBackup:'Copy',pasteHere:'Paste backup text',
-    restoreBtn:'Restore',restoreGo:'Load',confirmRestore:'This replaces your current notebook. Confirm',
+    restoreBtn:'Restore',restoreGo:'Load',confirmRestore:'This replaces your current notebook. Confirm',xferTitle:'Bring data from another address',xferNote:'If you changed the address, move your notebook from the old one to here. The old address must be on this version; just tap \u201cSend\u201d in the window that opens.',xferBtn:'Bring the data',xferWait:'The old address opened, confirm there\u2026',xferNoWin:'The window could not open. Allow pop-ups for this site.',xferDenied:'Sending was not confirmed at the old address.',xferTimeout:'No answer from the old address. Is it on the latest version?',xferBadUrl:'That address is not valid.',xferSame:'This is the same address; enter a different one.',xferGot:'{a} lines, {b} notes found.',xferApply:'Load onto this device',xferHead:'Data transfer',xferWaitOld:'Waiting for the request\u2026',xferAsk:'{o} is asking for the data in this notebook. Send it?',xferSend:'Send',xferNo:'Cancel',xferSentOk:'Sent. You can close this window.',xferNoOpener:'This window was not opened from another Yarın Defteri page. Start from Settings \u2192 Backup at the new address.',xferClose:'Open the notebook',
     restored:'Backup restored',nbN:'notes',safeTitle:'Automatic copies',safeNote:'The data on this device is kept automatically before it can be overwritten (last 4 copies).',safeGo:'Restore',safeWhy:{pull:'Before updating from Drive',drive:'Version in Drive',restore:'Before restoring a backup',undo:'Before restoring'},syncWarn:'Changes are not uploaded to Drive yet · Upload now',bad:'Could not read backup',copied:'Copied',saved:'Saved',
     noStore:'This browser is not saving anything. Remember to back up.',close:'Close',size:'Text size',order:'Year order',fwd:'Jan → Dec',rev:'Dec → Jan',past:'Past months',noteDel:'Delete note',noteAdd:'Add note',noteEdit:'Edit note',weekof:'week of',
     check:'Done',more:'Options',prev:'Previous',next:'Next',pick:'Pick a date',
@@ -5244,6 +5248,67 @@ function openConflict(){
 
 /* ---------- settings ---------- */
 function backupJson(){return JSON.stringify({app:'defter',v:1,savedAt:new Date().toISOString(),lang:S.lang,font:S.font,zoom:S.zoom,yrev:S.yrev,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()},null,1)}
+/* ---------- move the notebook between addresses (old window answers, new window asks) ---------- */
+var XFER_OLD='https://degerkaybi.github.io/yarindefteri/';
+function applyBackupObj(oo){
+  var items=clean(oo);if(!items)return false;
+  var pr=oo&&Array.isArray(oo.projects)?cleanProjects(oo.projects):null,ds=oo&&typeof oo.decadeStart==='number'?oo.decadeStart:null,pn=oo&&Array.isArray(oo.pins)?cleanPins(oo.pins):null,nbk=oo&&oo.nb?cleanNb(oo.nb):null;
+  safeSave('transfer');
+  S.items=items;if(ds)S.decadeStart=ds;if(pn)S.pins=pn;if(nbk){S.nb=nbk;lkResume()}if(pr)S.projects=pr;
+  S.tours={_v:1};['day','week','month','year','decade','nb','pins'].forEach(function(x){S.tours[x]=1});
+  S.dirty=true;editSeq++;persist();closeSheet();render();toast(T.restored);autoPushSoon();
+  return true;
+}
+function xferAsk(url,ui){
+  var u;try{u=new URL(String(url||'').trim())}catch(e){ui.say(T.xferBadUrl);return}
+  if(!/^https?:$/.test(u.protocol)){ui.say(T.xferBadUrl);return}
+  if(u.origin===location.origin){ui.say(T.xferSame);return}
+  u.hash='#aktar';
+  var w=window.open(u.href,'defterAktar');
+  if(!w){ui.say(T.xferNoWin);return}
+  ui.say(T.xferWait);
+  var tries=0,iv=0,to=0;
+  function stop(){clearInterval(iv);clearTimeout(to);window.removeEventListener('message',on)}
+  function on(e){
+    if(e.origin!==u.origin||e.source!==w||!e.data||typeof e.data!=='object')return;
+    var d=e.data;
+    if(d.t==='defter-bekle'){clearInterval(iv);clearTimeout(to);to=setTimeout(function(){stop();ui.say(T.xferTimeout)},240000)}
+    else if(d.t==='defter-red'){stop();ui.say(T.xferDenied);try{w.close()}catch(x){}}
+    else if(d.t==='defter-veri'&&typeof d.json==='string'){
+      stop();try{w.close()}catch(x){}
+      var oo=null;try{oo=JSON.parse(d.json)}catch(x){}
+      var it=oo&&clean(oo);
+      if(!it){ui.say(T.bad);return}
+      var nn=oo.nb&&Array.isArray(oo.nb.notes)?oo.nb.notes.length:0;
+      ui.got(T.xferGot.replace('{a}',String(it.length)).replace('{b}',String(nn)),oo);
+    }
+  }
+  window.addEventListener('message',on);
+  iv=setInterval(function(){if(++tries>40){stop();ui.say(T.xferTimeout);return}try{w.postMessage({t:'defter-iste'},u.origin)}catch(x){}},500);
+}
+/* the old address: only when opened with #aktar, and only after the person taps Send */
+function xferServe(){
+  var box=h('div',{class:'xfer',role:'dialog','aria-modal':'true'});
+  var card=h('div',{class:'xcard'});box.appendChild(card);document.body.appendChild(box);
+  function show(kids){card.innerHTML='';kids.forEach(function(k){card.appendChild(k)})}
+  var head=h('div',{class:'xh',text:T.xferHead});
+  var op=window.opener;
+  function leave(){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}box.remove()}
+  if(!op||op===window){show([head,h('p',{text:T.xferNoOpener}),h('div',{class:'sbtns'},[h('button',{class:'sbtn',type:'button',text:T.xferClose,onclick:leave})])]);return}
+  show([head,h('p',{text:T.xferWaitOld})]);
+  var asked=false;
+  window.addEventListener('message',function(e){
+    if(e.source!==op||!e.data||e.data.t!=='defter-iste'||asked)return;
+    asked=true;var org=e.origin;
+    try{op.postMessage({t:'defter-bekle'},org)}catch(x){}
+    show([head,h('p',{text:T.xferAsk.replace('{o}',org)}),h('div',{class:'sbtns'},[
+      h('button',{class:'sbtn big',type:'button',text:T.xferSend,onclick:function(){
+        try{op.postMessage({t:'defter-veri',json:backupJson()},org);show([head,h('p',{text:T.xferSentOk})]);setTimeout(function(){try{window.close()}catch(x){}},900)}catch(x){}
+      }}),
+      h('button',{class:'sbtn',type:'button',text:T.xferNo,onclick:function(){try{op.postMessage({t:'defter-red'},org)}catch(x){}try{window.close()}catch(x){}leave()}})
+    ])]);
+  });
+}
 function applyLang(l){
   S.lang=l;T=TX[l];document.documentElement.lang=l;persist();
   document.getElementById('gear').setAttribute('aria-label',T.settings);document.getElementById('pinBtn').setAttribute('aria-label',T.pins);syncBtnUpdate();buildTabs();render();
@@ -5450,6 +5515,22 @@ function openSettings(){
     S.seeded=true;S.tours={};persist();queueSave();closeSheet();render();
   }});
   bk.push(h('div',{class:'sbtns'},[fb]));
+  (function(){
+    var xin=h('input',{type:'url',class:'wxin',value:(location.origin+location.pathname).replace(/index\.html$/,'')===XFER_OLD?'':XFER_OLD,placeholder:'https://…','aria-label':T.xferTitle,inputmode:'url',autocapitalize:'off',autocomplete:'off',spellcheck:'false'});
+    var msg=h('p',{class:'snote xmsg',role:'status'}),act=h('div',{class:'sbtns'}),go=h('button',{class:'sbtn',type:'button',text:T.xferBtn});
+    var obj=null,sure=false;
+    var ui={say:function(t){obj=null;act.innerHTML='';msg.textContent=t},got:function(t,oo){
+      msg.textContent=t;obj=oo;sure=false;act.innerHTML='';
+      var has=realItems().length||realNb().notes.length||S.projects.length;
+      var ab=h('button',{class:'sbtn big',type:'button',text:T.xferApply,onclick:function(){
+        if(has&&!sure){sure=true;ab.textContent=T.confirmRestore;return}
+        applyBackupObj(obj);
+      }});act.appendChild(ab);
+    }};
+    go.addEventListener('click',function(){xferAsk(xin.value,ui)});
+    bk.push(h('p',{class:'snote sfh'},[h('b',{text:T.xferTitle}),h('br'),document.createTextNode(T.xferNote)]));
+    bk.push(h('div',{class:'wxsearch'},[xin,go]));bk.push(msg);bk.push(act);
+  })();
   var confirming=false;
   var rb=h('button',{class:'sbtn',type:'button',id:'restoreBtn',text:T.restoreGo});
   ta.addEventListener('input',function(){confirming=false;rb.textContent=T.restoreGo});
@@ -6471,6 +6552,7 @@ document.getElementById('gear').setAttribute('aria-label',T.settings);
 document.getElementById('pinBtn').setAttribute('aria-label',T.pins);
 buildTabs();render();
 syncBtnUpdate();
+if(location.hash==='#aktar')xferServe();
 
 if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
 })();
