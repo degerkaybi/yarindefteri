@@ -501,6 +501,7 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .pjbtn svg{width:17px;height:17px}
 .pjbtn[hidden]{display:none!important}
 .pjbtn,.notebtn{position:relative}
+.notebtn.im::before{content:"";position:absolute;bottom:calc(50% - 6px);right:9px;width:4px;height:4px;border-radius:50%;background:#e0903a;box-shadow:0 0 0 1px var(--paper)}
 .pjbtn.lk::after,.notebtn.lk::after{content:"";position:absolute;top:calc(50% - 11px);right:2px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
 .rflash{animation:rflash 2.2s ease-out;border-radius:8px}@keyframes rflash{0%,55%{box-shadow:0 0 0 2px var(--blue)}100%{box-shadow:0 0 0 2px transparent}}
 .upchip .ui svg{color:var(--blue)}
@@ -1001,6 +1002,34 @@ select option:disabled{color:var(--ink-faint)}
 .xfer .xcard{max-width:360px;width:100%;font:15px/1.5 var(--sans);color:var(--ink)}
 .xfer .xh{font:600 20px/1.3 var(--sans);margin:0 0 10px}.xfer p{margin:0 0 16px;color:var(--ink-soft)}
 .snote.xmsg{margin-top:2px}
+.imgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ntx .imgs{margin:6px 0 2px}
+.imth,.imgs .imadd{flex:none;width:44px;height:44px;border-radius:9px;overflow:hidden;padding:0;border:1px solid var(--rule);background:var(--chip);display:block;position:relative}
+.imth img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.imth:hover,.imth:focus-visible{border-color:var(--rule-strong)}
+.imgs .imadd{display:grid;place-items:center;border:1.5px dashed var(--rule-strong);background:transparent;color:var(--ink-faint)}
+.imgs .imadd svg{width:19px;height:19px;display:block}
+.imgs .imadd:hover{color:var(--ink)}
+.imbar{margin:12px 0 2px}
+.imdrop{outline:2px dashed var(--blue);outline-offset:3px;border-radius:12px}
+.nrow .nimgb{display:none}
+.nrow .ntx.ed+.nside .nimgb{display:grid}
+.nimgb svg{width:18px;height:18px;display:block}
+.imv{position:fixed;inset:0;z-index:2600;background:rgba(12,12,14,.66);display:grid;place-items:center;padding:16px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.imv .imc{display:flex;flex-direction:column;align-items:center;max-width:min(92vw,480px);max-height:100%}
+.imv img{display:block;max-width:100%;max-height:min(68vh,480px);width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:zoom-out;-webkit-user-drag:none;user-select:none}
+.imv .imz{max-width:100%;border-radius:12px;line-height:0}
+.imv.imzoom .imc{max-width:96vw}
+.imv.imzoom .imz{overflow:auto;max-width:96vw;max-height:78vh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;cursor:grab;scrollbar-width:none}
+.imv.imzoom .imz::-webkit-scrollbar{display:none}
+.imv.imzoom img{max-width:none;max-height:none;cursor:zoom-out;border-radius:0}
+.imv img{cursor:zoom-in}
+.imv .imbt{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.imv .imcnt{min-width:34px;text-align:center;color:#fff;font:500 13px/1 var(--sans);opacity:.85}
+.imv .imb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+.imv .imb svg{width:19px;height:19px;display:block}
+.imv .imb:hover{background:rgba(255,255,255,.26)}.imv .imb.sure{background:#c0392b}
+
 .snote.tourhint{margin-top:-6px;font-size:12px;color:var(--ink-faint)}
 .sbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 10px}
 .rbox .paste{min-height:56px;height:56px;margin-top:0}
@@ -1270,7 +1299,7 @@ var TX={
     settings:'Ayarlar',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek',
     backupNote:'Defteriniz bu tarayıcıda saklanır. Arada bir yedek alın.',
     saveBackup:'Kaydedin',copyBackup:'Kopyalayın',pasteHere:'Yedek metnini yapıştırın',
-    restoreBtn:'Geri yükleyin',restoreGo:'Yükleyin',confirmRestore:'Mevcut defterinizin yerine geçecek. Onaylayın',xferTitle:'Başka bir adresten veri alın',xferNote:'Adres değiştirdiyseniz, eski adresteki defterinizi buraya taşıyın. Eski adres bu sürüme güncellenmiş olmalı; açılan pencerede “Gönderin”e dokunmanız yeterli.',xferBtn:'Verileri alın',xferWait:'Eski adres açıldı, orada onaylayın…',xferNoWin:'Pencere açılamadı. Bu siteye açılır pencere izni verin.',xferDenied:'Eski adreste gönderim onaylanmadı.',xferTimeout:'Eski adresten yanıt gelmedi. Orası güncel sürümde mi?',xferBadUrl:'Adres geçerli değil.',xferSame:'Bu zaten bu adres; başka bir adres yazın.',xferGot:'{a} satır, {b} not bulundu.',xferApply:'Bu cihaza yükleyin',xferHead:'Veri aktarımı',xferWaitOld:'İstek bekleniyor…',xferAsk:'{o} adresi bu defterdeki verileri istiyor. Göndermek istiyor musunuz?',xferSend:'Gönderin',xferNo:'Vazgeçin',xferSentOk:'Gönderildi. Bu pencereyi kapatabilirsiniz.',xferNoOpener:'Bu pencere başka bir Yarın Defteri sayfasından açılmadı. Yeni adresteki Ayarlar → Yedek bölümünden başlatın.',xferClose:'Defteri açın',
+    restoreBtn:'Geri yükleyin',restoreGo:'Yükleyin',confirmRestore:'Mevcut defterinizin yerine geçecek. Onaylayın',restoreFile:'Dosyadan yükleyin',imgAdd:'Görsel ekleyin',imgOpen:'Görseli açın',imgDel:'Görseli silin',imgDelSure:'Silmek için tekrar dokunun',imgFull:'Defterde yer doldu; görsel eklenemedi. Önce birkaç görseli silin.',imgMax:'Bir nota en fazla 6 görsel eklenir.',imgBad:'Bu dosya görsel olarak okunamadı.',imgDrop:'Görseli buraya bırakın',xferTitle:'Başka bir adresten veri alın',xferNote:'Adres değiştirdiyseniz, eski adresteki defterinizi buraya taşıyın. Eski adres bu sürüme güncellenmiş olmalı; açılan pencerede “Gönderin”e dokunmanız yeterli.',xferBtn:'Verileri alın',xferWait:'Eski adres açıldı, orada onaylayın…',xferNoWin:'Pencere açılamadı. Bu siteye açılır pencere izni verin.',xferDenied:'Eski adreste gönderim onaylanmadı.',xferTimeout:'Eski adresten yanıt gelmedi. Orası güncel sürümde mi?',xferBadUrl:'Adres geçerli değil.',xferSame:'Bu zaten bu adres; başka bir adres yazın.',xferGot:'{a} satır, {b} not bulundu.',xferApply:'Bu cihaza yükleyin',xferHead:'Veri aktarımı',xferWaitOld:'İstek bekleniyor…',xferAsk:'{o} adresi bu defterdeki verileri istiyor. Göndermek istiyor musunuz?',xferSend:'Gönderin',xferNo:'Vazgeçin',xferSentOk:'Gönderildi. Bu pencereyi kapatabilirsiniz.',xferNoOpener:'Bu pencere başka bir Yarın Defteri sayfasından açılmadı. Yeni adresteki Ayarlar → Yedek bölümünden başlatın.',xferClose:'Defteri açın',
     restored:'Yedek yüklendi',nbN:'not',safeTitle:'Otomatik yedekler',safeNote:'Bu cihazdaki veri, üzerine yazılmadan önce otomatik saklanır (son 4 kopya).',safeGo:'Geri yükleyin',safeWhy:{pull:'Drive’dan güncellemeden önce',drive:'Drive’daki sürüm',restore:'Yedek yüklemeden önce',undo:'Geri yüklemeden önce'},syncWarn:'Değişiklikler henüz Drive’a yüklenmedi · Şimdi yükleyin',bad:'Yedek okunamadı',copied:'Kopyalandı',saved:'Kaydedildi',
     noStore:'Bu tarayıcı kayıt tutmuyor, yedek almayı unutmayın.',close:'Kapatın',size:'Yazı boyutu',order:'Yıl sırası',fwd:'Ocak → Aralık',rev:'Aralık → Ocak',past:'Geçmiş aylar',noteDel:'Notu silin',noteAdd:'Not ekleyin',noteEdit:'Notu düzenleyin',weekof:'haftası',
     check:'Yaptım',more:'Seçenekler',prev:'Önceki',next:'Sonraki',pick:'Tarih seçin',
@@ -1398,7 +1427,7 @@ var TX={
     settings:'Settings',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup',
     backupNote:'Your notebook is stored in this browser. A backup now and then is a good idea.',
     saveBackup:'Save',copyBackup:'Copy',pasteHere:'Paste backup text',
-    restoreBtn:'Restore',restoreGo:'Load',confirmRestore:'This replaces your current notebook. Confirm',xferTitle:'Bring data from another address',xferNote:'If you changed the address, move your notebook from the old one to here. The old address must be on this version; just tap \u201cSend\u201d in the window that opens.',xferBtn:'Bring the data',xferWait:'The old address opened, confirm there\u2026',xferNoWin:'The window could not open. Allow pop-ups for this site.',xferDenied:'Sending was not confirmed at the old address.',xferTimeout:'No answer from the old address. Is it on the latest version?',xferBadUrl:'That address is not valid.',xferSame:'This is the same address; enter a different one.',xferGot:'{a} lines, {b} notes found.',xferApply:'Load onto this device',xferHead:'Data transfer',xferWaitOld:'Waiting for the request\u2026',xferAsk:'{o} is asking for the data in this notebook. Send it?',xferSend:'Send',xferNo:'Cancel',xferSentOk:'Sent. You can close this window.',xferNoOpener:'This window was not opened from another Yarın Defteri page. Start from Settings \u2192 Backup at the new address.',xferClose:'Open the notebook',
+    restoreBtn:'Restore',restoreGo:'Load',confirmRestore:'This replaces your current notebook. Confirm',restoreFile:'Load from file',imgAdd:'Add an image',imgOpen:'Open the image',imgDel:'Delete the image',imgDelSure:'Tap again to delete',imgFull:'The notebook is full; the image was not added. Delete a few images first.',imgMax:'A note holds up to 6 images.',imgBad:'This file could not be read as an image.',imgDrop:'Drop the image here',xferTitle:'Bring data from another address',xferNote:'If you changed the address, move your notebook from the old one to here. The old address must be on this version; just tap \u201cSend\u201d in the window that opens.',xferBtn:'Bring the data',xferWait:'The old address opened, confirm there\u2026',xferNoWin:'The window could not open. Allow pop-ups for this site.',xferDenied:'Sending was not confirmed at the old address.',xferTimeout:'No answer from the old address. Is it on the latest version?',xferBadUrl:'That address is not valid.',xferSame:'This is the same address; enter a different one.',xferGot:'{a} lines, {b} notes found.',xferApply:'Load onto this device',xferHead:'Data transfer',xferWaitOld:'Waiting for the request\u2026',xferAsk:'{o} is asking for the data in this notebook. Send it?',xferSend:'Send',xferNo:'Cancel',xferSentOk:'Sent. You can close this window.',xferNoOpener:'This window was not opened from another Yarın Defteri page. Start from Settings \u2192 Backup at the new address.',xferClose:'Open the notebook',
     restored:'Backup restored',nbN:'notes',safeTitle:'Automatic copies',safeNote:'The data on this device is kept automatically before it can be overwritten (last 4 copies).',safeGo:'Restore',safeWhy:{pull:'Before updating from Drive',drive:'Version in Drive',restore:'Before restoring a backup',undo:'Before restoring'},syncWarn:'Changes are not uploaded to Drive yet · Upload now',bad:'Could not read backup',copied:'Copied',saved:'Saved',
     noStore:'This browser is not saving anything. Remember to back up.',close:'Close',size:'Text size',order:'Year order',fwd:'Jan → Dec',rev:'Dec → Jan',past:'Past months',noteDel:'Delete note',noteAdd:'Add note',noteEdit:'Edit note',weekof:'week of',
     check:'Done',more:'Options',prev:'Previous',next:'Next',pick:'Pick a date',
@@ -1542,6 +1571,18 @@ function monthAnchor(y,m){
 /* ---------- storage ---------- */
 var storageOK=true,saveTimer=null,warned=false;
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+var IM_MAX=6,IM_SIDE=960,IM_CH=165000,IM_CAP=4200000,IM_PRE='data:image/jpeg;base64,';
+function cleanIm(a){
+  if(!Array.isArray(a))return null;
+  var o=[];
+  a.slice(0,IM_MAX).forEach(function(x){
+    if(!x||typeof x.th!=='string'||x.th.indexOf(IM_PRE)!==0||x.th.length>40000)return;
+    var r={id:(typeof x.id==='string'&&x.id)?x.id.slice(0,24):uid(),th:x.th};
+    if(typeof x.d==='string'&&x.d.indexOf(IM_PRE)===0&&x.d.length<=400000)r.d=x.d;
+    o.push(r);
+  });
+  return o.length?o:null;
+}
 function clean(o){
   var arr=Array.isArray(o)?o:(o&&Array.isArray(o.items)?o.items:null);
   if(!arr)return null;
@@ -1556,6 +1597,7 @@ function clean(o){
     if(x.layer==='arch')x.layer='pin';
     var o={id:id,text:text,done:!!x.done,layer:x.layer,key:x.key};
     if(typeof x.note==='string'&&x.note.trim())o.note=x.note;
+    var im0=cleanIm(x.im);if(im0)o.im=im0;
     if(x.rep==='w'||x.rep==='m'||x.rep==='y'){o.rep=x.rep;if(typeof x.rs==='string')o.rs=x.rs;if(typeof x.rto==='string')o.rto=x.rto}
     if(typeof x.src==='string'&&x.src)o.src=x.src;
     if(typeof x.pj==='string'&&x.pj)o.pj=x.pj;
@@ -1627,7 +1669,8 @@ function realItems(){return S.items.filter(function(x){return !x._tour})}
 /* ---- safety copies: before anything on this device can be overwritten, keep the last few versions ---- */
 var SAFE_KEY=STORE+'.safe',lastSafeAt=0;
 function safeList(){try{var a=JSON.parse(localStorage.getItem(SAFE_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-function safeSnap(){return {items:realItems(),pins:S.pins,nb:realNb(),projects:S.projects,ds:S.decadeStart}}
+function imLite(a){return a.map(function(x){if(!x.im)return x;var c={};for(var k in x)c[k]=x[k];c.im=x.im.map(function(m){return {id:m.id,th:m.th}});return c})}
+function safeSnap(){var nb=realNb();nb.notes=imLite(nb.notes);return {items:imLite(realItems()),pins:S.pins,nb:nb,projects:S.projects,ds:S.decadeStart}}
 function safeHas(d){return !!(d&&((d.items&&d.items.length)||(d.pins&&d.pins.length)||(d.projects&&d.projects.length)||(d.nb&&((d.nb.notes||[]).length||(d.nb.tabs||[]).length))))}
 function safeSave(why,d){
   try{
@@ -2368,16 +2411,16 @@ function pjShown(it){var p=it&&it.pj?findProject(it.pj):null;return !!(p&&(!p.n|
 function childItems(pj){return S.items.filter(function(x){return x.up===pj.id&&recOf(x)})}
 function descIds(pj,out){out=out||{};out[pj.id]=1;childItems(pj).forEach(function(x){var r=recOf(x);if(r&&!out[r.id])descIds(r,out)});return out}
 function isProjOrigin(it){var r=recOf(it);return !!(r&&!r.n)}
-function hasNote(it){if(!it)return false;if(it.note)return true;var r=recOf(it);return !!(r&&(r.todos.length||(r.arch&&r.arch.length)||(r.notes&&r.notes.trim())))}
+function hasNote(it){if(!it)return false;if(it.note||(it.im&&it.im.length))return true;var r=recOf(it);return !!(r&&(r.todos.length||(r.arch&&r.arch.length)||(r.notes&&r.notes.trim())))}
 function noteBtn(row){
   var it=row.dataset.id?findItem(row.dataset.id):null;
-  return h('button',{class:'notebtn'+(hasNote(it)?' has':'')+((it&&it.pt&&!it.note)?' nomore':''),type:'button','aria-label':T.note,html:NOTE,onclick:function(){
+  return h('button',{class:'notebtn'+(hasNote(it)?' has':'')+((it&&it.im&&it.im.length)?' im':'')+((it&&it.pt&&!it.note&&!(it.im&&it.im.length))?' nomore':''),type:'button','aria-label':T.note,html:NOTE,onclick:function(){
     var cur=findItem(row.dataset.id);if(cur)openSheet(cur);
   }});
 }
 function refreshNote(it){
   var l=document.querySelectorAll('[data-id="'+it.id+'"] .notebtn');
-  var hn=hasNote(it);for(var i=0;i<l.length;i++){l[i].classList.toggle('has',hn);if(hn)l[i].classList.remove('nomore')}
+  var hn=hasNote(it),hi=!!(it.im&&it.im.length);for(var i=0;i<l.length;i++){l[i].classList.toggle('has',hn);l[i].classList.toggle('im',hi);if(hn)l[i].classList.remove('nomore')}
 }
 function ensureDraft(box,o){
   var last=box.lastElementChild;
@@ -3662,7 +3705,7 @@ function cleanNb(x){
     var tb=cleanTb(n.tb),hasTx=typeof n.text==='string'&&n.text.trim();
     if(!tb&&!hasTx)return;
     var id=(typeof n.id==='string'&&n.id&&!ns[n.id])?n.id:uid();ns[id]=1;
-    var no={id:id,text:hasTx?n.text.slice(0,4000):'',tab:(typeof n.tab==='string'&&ts[n.tab])?n.tab:''};if(tb)no.tb=tb;if(n.c===0||n.c===1)no.c=n.c;if(typeof n.d==='number'&&n.d>0)no.d=n.d;if(typeof n.t==='number'&&n.t>0)no.t=n.t;notes.push(no);
+    var no={id:id,text:hasTx?n.text.slice(0,4000):'',tab:(typeof n.tab==='string'&&ts[n.tab])?n.tab:''};if(tb)no.tb=tb;if(n.c===0||n.c===1)no.c=n.c;if(typeof n.d==='number'&&n.d>0)no.d=n.d;if(typeof n.t==='number'&&n.t>0)no.t=n.t;var imn=cleanIm(n.im);if(imn&&!tb)no.im=imn;notes.push(no);
   });
   return {tabs:tabs,notes:notes,sort:(x&&x.sort==='time')?'time':'manual'};
 }
@@ -4105,6 +4148,8 @@ function pageNb(){
         if(v!==n.text){n.text=v.slice(0,4000);queueSave()}
       });
       var tx=h('div',{class:'ntx'},[nv,ta]);row._apply=apply;
+      if(n.im&&n.im.length)tx.appendChild(imStrip(n,function(){nbRedraw()}));
+      imDropOn(row,n,function(){nbRedraw()});imPaste(ta,n,function(){nbRedraw()});
       var parts=[];
       if(n.tab){var tn=tabs.filter(function(t){return t.id===n.tab})[0];if(tn)parts.push(tn.name)}
       if(n.t)parts.push(nbWhen(n.t));
@@ -4112,7 +4157,8 @@ function pageNb(){
       row.appendChild(tx);
       var more=h('button',{class:'nmore',type:'button','aria-label':T.nbDrag,title:T.nbDrag,html:GRIP_I});
       nbDrag(more,row,n,false,function(){});
-      row.appendChild(h('div',{class:'nside'},[more,tog]));
+      var pkn=imPicker(n,function(){nbRedraw()},'nmore nimgb');
+      row.appendChild(h('div',{class:'nside'},[pkn[0],pkn[1],more,tog]));
       nl.appendChild(row);
     });
     body.appendChild(nl);
@@ -4873,6 +4919,159 @@ function openProject(id,focusTitle){
   body.mount();
   if(focusTitle||!pj.title.trim())ti.focus();
 }
+/* ---------- images inside notes: shrunk on this device, kept in the notebook data ---------- */
+var IMG_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><circle cx="9" cy="10.2" r="1.6"/><path d="M4.2 17l4.8-4.3 3.4 2.9 3-2.5 4.4 3.9"/></svg>';
+function imIsFile(f){return !!f&&(/^image\//.test(f.type||'')&&!/svg/.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name||''))}
+function imFiles(dt){var o=[];if(!dt)return o;var fl=dt.files||[];for(var i=0;i<fl.length;i++)if(imIsFile(fl[i]))o.push(fl[i]);return o}
+function imUsed(){try{return (localStorage.getItem(STORE)||'').length+(localStorage.getItem(SAFE_KEY)||'').length}catch(e){return 0}}
+function imLoad(file){
+  return new Promise(function(res,rej){
+    function viaImg(){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){URL.revokeObjectURL(u);res(im)};im.onerror=function(){URL.revokeObjectURL(u);rej('read')};im.src=u}
+    if(window.createImageBitmap){createImageBitmap(file).then(res,viaImg)}else viaImg();
+  });
+}
+function imDraw(src,W,H,side,q,square){
+  var c=document.createElement('canvas'),g=c.getContext('2d');
+  if(square){
+    var m=Math.min(W,H);c.width=c.height=side;g.fillStyle='#fff';g.fillRect(0,0,side,side);
+    g.drawImage(src,(W-m)/2,(H-m)/2,m,m,0,0,side,side);
+  }else{
+    var k=Math.min(1,side/Math.max(W,H));c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
+    g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);
+  }
+  return c.toDataURL('image/jpeg',q);
+}
+function imMake(file){
+  return imLoad(file).then(function(src){
+    var W=src.width||src.naturalWidth,H=src.height||src.naturalHeight;
+    if(!W||!H)throw 'read';
+    var side=Math.min(IM_SIDE,Math.max(W,H)),qs=[.78,.68,.58,.48],d='';
+    for(var k=0;k<6;k++){
+      for(var i=0;i<qs.length;i++){d=imDraw(src,W,H,side,qs[i],false);if(d.length<=IM_CH)break}
+      if(d.length<=IM_CH)break;
+      side=Math.round(side*.8);
+    }
+    var th=imDraw(src,W,H,96,.62,true);
+    if(src.close)try{src.close()}catch(e){}
+    if(d.indexOf(IM_PRE)!==0||d.length>IM_CH*1.4)throw 'read';
+    return {d:d,th:th};
+  });
+}
+function imAdd(owner,files,after){
+  var list=[].slice.call(files||[]);if(!list.length)return;
+  var chain=Promise.resolve(),flag={},extra=0;
+  list.forEach(function(f){chain=chain.then(function(){
+    if((owner.im||[]).length>=IM_MAX){flag.max=1;return}
+    return imMake(f).then(function(r){
+      if(imUsed()+extra+r.d.length+r.th.length>IM_CAP){flag.full=1;return}
+      extra+=r.d.length+r.th.length;
+      (owner.im=owner.im||[]).push({id:uid(),th:r.th,d:r.d});
+    },function(){flag.bad=1});
+  })});
+  return chain.then(function(){
+    queueSave();if(after)after();
+    if(flag.full)toast(T.imgFull);else if(flag.max)toast(T.imgMax);else if(flag.bad)toast(T.imgBad);
+  });
+}
+/* thumbnails row; the add button is optional (notes show it only while being edited) */
+function imStrip(owner,redo){
+  var wrap=h('div',{class:'imgs'});
+  (owner.im||[]).forEach(function(x,i){
+    wrap.appendChild(h('button',{type:'button',class:'imth','aria-label':T.imgOpen,title:T.imgOpen,onclick:function(e){e.stopPropagation();imView(owner,i,redo)}},[h('img',{src:x.th,alt:'',draggable:'false'})]));
+  });
+  return wrap;
+}
+function imPicker(owner,redo,cls){
+  var fi=h('input',{type:'file',accept:'image/*',multiple:'multiple',hidden:true,tabindex:'-1','aria-hidden':'true'});
+  fi.addEventListener('change',function(){var f=imFiles(fi);fi.value='';imAdd(owner,f,redo)});
+  var b=h('button',{type:'button',class:cls,'aria-label':T.imgAdd,title:T.imgAdd,html:IMG_I,onmousedown:function(e){e.preventDefault()},onclick:function(e){e.stopPropagation();if((owner.im||[]).length>=IM_MAX){toast(T.imgMax);return}fi.click()}});
+  return [b,fi];
+}
+/* files dropped from the desktop or pasted from the clipboard */
+function imDropOn(el,owner,redo){
+  var depth=0;
+  function has(e){var t=e.dataTransfer&&e.dataTransfer.types;return !!t&&[].indexOf.call(t,'Files')>=0}
+  el.addEventListener('dragenter',function(e){if(!has(e))return;e.preventDefault();depth++;el.classList.add('imdrop')});
+  el.addEventListener('dragover',function(e){if(!has(e))return;e.preventDefault();e.stopPropagation();try{e.dataTransfer.dropEffect='copy'}catch(x){}});
+  el.addEventListener('dragleave',function(e){if(!has(e))return;if(--depth<=0){depth=0;el.classList.remove('imdrop')}});
+  el.addEventListener('drop',function(e){
+    if(!has(e))return;e.preventDefault();e.stopPropagation();depth=0;el.classList.remove('imdrop');
+    imAdd(owner,imFiles(e.dataTransfer),redo);
+  });
+}
+function imPaste(el,owner,redo){
+  el.addEventListener('paste',function(e){
+    var f=imFiles(e.clipboardData);if(!f.length)return;
+    e.preventDefault();imAdd(owner,f,redo);
+  });
+}
+window.addEventListener('dragover',function(e){var t=e.dataTransfer&&e.dataTransfer.types;if(t&&[].indexOf.call(t,'Files')>=0)e.preventDefault()});
+window.addEventListener('drop',function(e){var t=e.dataTransfer&&e.dataTransfer.types;if(t&&[].indexOf.call(t,'Files')>=0)e.preventDefault()});
+function imView(owner,i,redo){
+  var list=owner.im||[];if(!list.length)return;
+  var box=h('div',{class:'imv',role:'dialog','aria-modal':'true','aria-label':T.imgOpen});
+  var img=h('img',{alt:'',draggable:'false'}),cnt=h('div',{class:'imcnt'});
+  var imz=h('div',{class:'imz'},[img]),zoomed=false;
+  var CH_L='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>',CH_R='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>';
+  var prv=h('button',{type:'button',class:'imb','aria-label':T.prev,title:T.prev,html:CH_L}),nxt=h('button',{type:'button',class:'imb','aria-label':T.next,title:T.next,html:CH_R});
+  var sure=false;
+  var del=h('button',{type:'button',class:'imb dng','aria-label':T.imgDel,title:T.imgDel,html:TRASH_I});
+  var cls=h('button',{type:'button',class:'imb','aria-label':T.close,title:T.close,html:X_I});
+  function show(){
+    list=owner.im||[];if(!list.length){close();return}
+    if(i>=list.length)i=list.length-1;
+    var x=list[i];setZoom(false);img.src=x.d||x.th;cnt.textContent=list.length>1?(i+1)+' / '+list.length:'';
+    prv.hidden=nxt.hidden=list.length<2;
+    sure=false;del.classList.remove('sure');del.setAttribute('aria-label',T.imgDel);del.title=T.imgDel;
+  }
+  function canZoom(){return img.naturalWidth>img.clientWidth+6||img.naturalHeight>img.clientHeight+6}
+  function setZoom(z){
+    zoomed=!!z;box.classList.toggle('imzoom',zoomed);
+    if(zoomed){
+      img.style.width=img.naturalWidth+'px';img.style.height=img.naturalHeight+'px';
+      imz.scrollLeft=(imz.scrollWidth-imz.clientWidth)/2;imz.scrollTop=(imz.scrollHeight-imz.clientHeight)/2;
+    }else{img.style.width='';img.style.height=''}
+  }
+  function close(){document.removeEventListener('keydown',key,true);box.remove()}
+  function step(d){if(list.length>1){i=(i+d+list.length)%list.length;show()}}
+  function key(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
+    else if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+  }
+  var pan=null,moved=false;
+  imz.addEventListener('mousedown',function(e){if(!zoomed||e.button!==0)return;pan={x:e.clientX,y:e.clientY,l:imz.scrollLeft,t:imz.scrollTop};moved=false;e.preventDefault()});
+  window.addEventListener('mousemove',function mm(e){
+    if(!box.isConnected){window.removeEventListener('mousemove',mm);return}
+    if(!pan)return;var dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+    if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+    imz.scrollLeft=pan.l-dx;imz.scrollTop=pan.t-dy;
+  });
+  window.addEventListener('mouseup',function mu(){if(!box.isConnected){window.removeEventListener('mouseup',mu);return}pan=null});
+  img.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(moved){moved=false;return}
+    if(zoomed){setZoom(false);return}
+    if(canZoom())setZoom(true);else close();
+  });
+  prv.addEventListener('click',function(e){e.stopPropagation();step(-1)});
+  nxt.addEventListener('click',function(e){e.stopPropagation();step(1)});
+  cls.addEventListener('click',function(e){e.stopPropagation();close()});
+  del.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!sure){sure=true;del.classList.add('sure');del.title=T.imgDelSure;del.setAttribute('aria-label',T.imgDelSure);return}
+    owner.im.splice(i,1);if(!owner.im.length)delete owner.im;
+    queueSave();if(redo)redo();show();
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target.classList.contains('imc'))close()});
+  var tx=null;
+  box.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  box.addEventListener('touchend',function(e){if(zoomed||tx===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  box.appendChild(h('div',{class:'imc'},[imz,h('div',{class:'imbt'},[del,prv,cnt,nxt,cls])]));
+  document.addEventListener('keydown',key,true);
+  document.body.appendChild(box);show();
+  try{cls.focus({preventScroll:true})}catch(x){}
+}
 function openSheet(it){
   var p=h('div',{class:'panel note',role:'dialog','aria-modal':'true'});
   var rec=it.pt?null:ensureRec(it);
@@ -4982,6 +5181,17 @@ function openSheet(it){
     p.appendChild(h('div',{class:'nbar under'},[clr]));
     p.appendChild(lkb);
   }
+  var imw=h('div',{class:'imbar'});
+  function imRedo(){
+    imw.innerHTML='';
+    imw.appendChild(imStrip(it,imRedo));
+    var pk=imPicker(it,imRedo,'imadd');
+    if((it.im||[]).length<IM_MAX){imw.firstChild.appendChild(pk[0])}
+    imw.appendChild(pk[1]);
+    refreshNote(it);
+  }
+  imRedo();p.appendChild(imw);
+  imDropOn(p,it,imRedo);imPaste(p,it,imRedo);
   /* compact actions */
   var curDay=it.layer==='day'?it.key:dkey(anchor);
   var rA=h('div',{class:'mvrow cmp'});
@@ -5250,10 +5460,10 @@ function openConflict(){
 function backupJson(){return JSON.stringify({app:'defter',v:1,savedAt:new Date().toISOString(),lang:S.lang,font:S.font,zoom:S.zoom,yrev:S.yrev,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()},null,1)}
 /* ---------- move the notebook between addresses (old window answers, new window asks) ---------- */
 var XFER_OLD='https://degerkaybi.github.io/yarindefteri/';
-function applyBackupObj(oo){
+function applyBackupObj(oo,why){
   var items=clean(oo);if(!items)return false;
   var pr=oo&&Array.isArray(oo.projects)?cleanProjects(oo.projects):null,ds=oo&&typeof oo.decadeStart==='number'?oo.decadeStart:null,pn=oo&&Array.isArray(oo.pins)?cleanPins(oo.pins):null,nbk=oo&&oo.nb?cleanNb(oo.nb):null;
-  safeSave('transfer');
+  safeSave(why||'transfer');
   S.items=items;if(ds)S.decadeStart=ds;if(pn)S.pins=pn;if(nbk){S.nb=nbk;lkResume()}if(pr)S.projects=pr;
   S.tours={_v:1};['day','week','month','year','decade','nb','pins'].forEach(function(x){S.tours[x]=1});
   S.dirty=true;editSeq++;persist();closeSheet();render();toast(T.restored);autoPushSoon();
@@ -5508,7 +5718,32 @@ function openSettings(){
   var rbox=h('div',{class:'rbox',hidden:true});
   function openBox(){rbox.hidden=false}
   btns.appendChild(h('button',{class:'sbtn',type:'button',text:T.restoreBtn,onclick:function(){rbox.hidden=!rbox.hidden;if(!rbox.hidden)ta.focus()}}));
-  bk.push(btns);
+  var ffi=h('input',{type:'file',accept:'.json,application/json,text/plain',hidden:true,tabindex:'-1','aria-hidden':'true'});
+  var fmsg=h('p',{class:'snote xmsg',role:'status'}),fact=h('div',{class:'sbtns'});
+  btns.appendChild(h('button',{class:'sbtn',type:'button',text:T.restoreFile,onclick:function(){ffi.click()}}));
+  btns.appendChild(ffi);
+  ffi.addEventListener('change',function(){
+    var f=ffi.files&&ffi.files[0];ffi.value='';fact.innerHTML='';fmsg.textContent='';
+    if(!f)return;
+    if(f.size>30*1024*1024){fmsg.textContent=T.bad;return}
+    var fr=new FileReader();
+    fr.onerror=function(){fmsg.textContent=T.bad};
+    fr.onload=function(){
+      var oo=null;try{oo=JSON.parse(String(fr.result||''))}catch(x){}
+      var it=oo&&clean(oo);
+      if(!it){fmsg.textContent=T.bad;return}
+      var nn=oo.nb&&Array.isArray(oo.nb.notes)?oo.nb.notes.length:0;
+      fmsg.textContent=T.xferGot.replace('{a}',String(it.length)).replace('{b}',String(nn));
+      var has=realItems().length||realNb().notes.length||S.projects.length,sure=false;
+      var ab=h('button',{class:'sbtn big',type:'button',text:T.xferApply,onclick:function(){
+        if(has&&!sure){sure=true;ab.textContent=T.confirmRestore;return}
+        applyBackupObj(oo,'restore');
+      }});
+      fact.appendChild(ab);
+    };
+    fr.readAsText(f);
+  });
+  bk.push(btns);bk.push(fmsg);bk.push(fact);
   var fsure=false,fb=h('button',{class:'sbtn dng',type:'button',text:T.freshBtn,onclick:function(){
     if(!fsure){fsure=true;fb.textContent=S.syncOn?T.freshSureSync:T.freshSure;return}
     S.items=[];S.projects=[];S.pins=[];S.nb={tabs:[],notes:[]};lkResume();
@@ -5721,6 +5956,7 @@ function toPin(it){
   var text=parts.filter(Boolean).join('\n').slice(0,4000);
   if(!text.trim()){toast(T.pinNoRep);return}
   var note={id:uid(),text:text,tab:'',t:Date.now()},idx=S.items.indexOf(it);
+  if(it.im&&it.im.length)note.im=it.im.map(function(m){return {id:m.id,th:m.th,d:m.d}});
   if(rc)stash(it,'trash');else S.items.splice(idx,1);
   S.nb.notes.unshift(note);queueSave();render();
   toast(T.moved+' \u00b7 '+T.nb,{label:T.undo,fn:function(){
