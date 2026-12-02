@@ -1015,6 +1015,11 @@ select option:disabled{color:var(--ink-faint)}
 .nrow .nimgb{display:none}
 .nrow .ntx.ed+.nside .nimgb{display:grid}
 .nimgb svg{width:18px;height:18px;display:block}
+.imgs[hidden],.nimc[hidden]{display:none}
+.nimc{display:flex;align-items:center;gap:4px;margin:3px 0 0;color:var(--ink-faint);font:500 12px/1 var(--sans)}
+.nimc .nimi{display:grid}.nimc svg{width:13px;height:13px;display:block}
+.imghost{position:fixed;left:0;top:0;z-index:2700;width:56px;height:56px;object-fit:cover;border-radius:10px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3);border:2px solid #fff;opacity:.95}
+body.imdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .imv{position:fixed;inset:0;z-index:2600;background:rgba(12,12,14,.66);display:grid;place-items:center;padding:16px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .imv .imc{display:flex;flex-direction:column;align-items:center;max-width:min(92vw,480px);max-height:100%}
 .imv img{display:block;max-width:100%;max-height:min(68vh,480px);width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:zoom-out;-webkit-user-drag:none;user-select:none}
@@ -1325,7 +1330,8 @@ var TX={
       ['Not yazmak','Üstteki kutuya yazın, <b>Enter</b> ile kaydedersiniz (yeni satır için Shift+Enter). Yazıp kaydetmediyseniz başka bir yere dokunsanız bile yazınız kutuda durur; siz kaydedene ya da silene kadar kaybolmaz.'],
       ['Sekmeler','<b>Katmanlı ikon</b> tüm sekmelerdeki notları bir arada gösterir; <b>Diğer</b> henüz bir sekmeye koymadığınız notları. Saat ikonlu <b>Arşiv</b> kenara koyduğunuzuz görevlerin yeridir. <b>+</b> ile kendi sekmelerinizi açarsınız (en fazla 12); bir sekme seçiliyken notların altında küçük ikonlar görünür: <b>kalem</b> adı değiştirir, <b>çöp</b> sekmeyi siler; sekmeye uzun basıp sürükleyerek sırasını değiştirirsiniz. Sekme silinince notlar Diğer’e döner.'],
       ['Şifreli sekme','Bir sekmeyi seçince notların altında <b>kilit ikonu</b> görünür; ona dokunup şifre koyarsınız. Şifrelediğiniz sekmeyi günlük gibi kullanabilirsiniz: kilitliyken yalnızca kilit görünür, notların başlığı da sayısı da gizlidir, <b>Tüm notlar</b>’da çıkmaz. Açıkken 5 dakika dokunmazsanız kendiliğinden kilitlenir; kilit ikonuyla siz de kilitleyebilirsiniz, anahtar ikonu şifreyi değiştirir, açık kilit şifreyi kaldırır. Notlar senkronda ve yedekte de şifreli taşınır. Şifre kısaysa tahmin edilebilir, uzun bir şifre daha güvenlidir. Unutursanız notlar geri getirilemez; kurtarma kodu yoktur.'],
-      ['Uzun notlar','Notun altındaki üçgen uzun yazıyı 4 satıra kısaltır ya da açar: <b>içi boş üçgen</b> kapalı, <b>dolu üçgen</b> açık demektir. 10 satırdan uzun notlar kapalı gelir.'],
+      ['Görsel eklemek','Bir notu düzenlerken yanında beliren <b>görsel ikonuyla</b> ya da masaüstünden sürükleyip bırakarak (Ctrl+V ile yapıştırarak da) en çok 6 görsel eklersiniz. Önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir. Önizlemeyi <b>basılı tutup</b> (bilgisayarda sürükleyerek) başka bir notun üstüne bırakırsanız görsel o nota taşınır.'],
+      ['Uzun notlar ve görseller','Notun yanındaki üçgen uzun yazıyı 4 satıra kısaltır ya da açar: <b>içi boş üçgen</b> kapalı, <b>dolu üçgen</b> açık demektir. 10 satırdan uzun notlar kapalı gelir. Görseli olan notlar da kapalı gelir: yalnız metin ve küçük bir görsel sayacı görünür, üçgene dokununca görseller açılır.'],
       ['Üç nokta, tarih ve taşımak','Notun sekmesi ve yazıldığı tarih varsayılan olarak gizlidir; üç noktalı tutamağa <b>dokununca</b> o notun altında görünür. Tutamaçtan <b>sürükleyerek</b> notu üstteki sekmelerden birine bırakırsınız, taşınmış olur. Sürüklerken tutamacı çöp ikonuna bırakırsanız not çöpe gider.'],
       ['Çöp','Yeni not kutusunun sağındaki çöp ikonuna dokununca silinen notlar açılır. Bir notu sekmeye sürükleyerek geri koyarsınız, notun yanındaki çöp ikonuyla kalıcı silersiniz, <b>Çöpü boşaltın</b> düğmesi hepsini siler. Çöpte sayaç yoktur; burası serbest alan.'],
       ['Arşiv: kenara konan görevler','Bir görevi sayfadan tutup alttaki defter simgesine bırakırsanız ya da satır menüsündeki <b>saat ikonuna</b> basarsanız <b>Arşiv</b> sekmesine gider; alt maddeleri ve notuyla birlikte bekler. Arşivdeki bir satırın yazısına ya da not ikonuna dokunarak notunu açar, düzenlersiniz; kilitli değildir. Aynı liste Ayarlar\u2019daki <b>Arşiv</b> düğmesinde de açılır. Sayaç yoktur. İstediğinizde <b>Geri koyun</b> düğmesiyle bugüne ya da başka bir sayfaya döndürürsünüz.']
@@ -1339,11 +1345,11 @@ var TX={
         ['Gününüzü planlayın','Bir satıra dokunun ve yazın. Enter yeni satır açar.\nSatırın içine [ ] yazarsanız her biri ayrı işaretlenen kutucuklar olur: “[ ] süt [ ] ekmek”. Kutucuğu basılı tutup sürükleyerek yerini değiştirirsiniz.\nYazıyı seçince klavyenin üstünde işaretçiler çıkar: {link} bağlantı, {bold} kalın, {hl} vurgu, {strike} üstü çizili, {box} kutucuk.\nSayfayı sağa sola kaydırarak günler arasında gezinebilirsiniz.'],
         ['Bu hafta içinde','Üstteki + satırı Bu hafta içinde, alttaki Bu ay içinde bölümüdür. Günü belli olmayan işleri buraya yazın ya da sürükleyin.\nİşinizi haftaya ya da aya erteleyebilir, daha geniş bir zaman aralığından yönetebilirsiniz.'],
         ['Tamamlayın, sürükleyin, taşıyın','Kutucuğa dokunun: iş tamam. Basılı tutup sürükleyin (bilgisayarda tıklayıp sürükleyin).\nBırakın: tarihin yanındaki {lr} oklara bırakırsanız bir gün ertelenir, alttaki Hafta, Ay, Yıl görünümlerine bırakırsanız o görünüme taşınır, en sağdaki Zamansız Notlar {nb} simgesine bırakırsanız nota dönüşür, sağ üstte beliren {trash} çöp kutusuna bırakırsanız silinir (alttaki “geri alın” ile vazgeçersiniz).'],
-        ['Not detayları','Üç noktaya {dots} dokunun, yazdığınız satırı detaylandırın.\nNota ayrıntı yazın, tarih ve saat verin, tekrar kurun, bağlantı ekleyin ya da silin.\nNot alınan satırlarda simge değişir: üç nokta yerine {note} not simgesi görünür.\nBir satıra bağlı alt maddelerde üç noktanın sonuncusu mavi yanar; açılan pencerede tarihin yanındaki {src} oku sizi bağlı olduğu satıra götürür.'],
+        ['Not detayları','Üç noktaya {dots} dokunun, satırı detaylandırın: not yazın, tarih ve saat verin, tekrar kurun, bağlantı ekleyin ya da silin.\nNotlu satırda üç nokta yerine {note} simgesi görünür. {img} ile görsel de ekleyebilirsiniz; bilgisayarda sürükleyip bırakın ya da yapıştırın. Görselli satırda simgenin köşesinde küçük turuncu bir nokta olur. Önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir.\nBir satıra bağlı alt maddelerde üç noktanın sonuncusu mavi yanar; açılan pencerede tarihin yanındaki {src} oku sizi bağlı olduğu satıra götürür.'],
         ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve şehrinizi seçin. Günün sıcaklığı yanında görünür; dokununca saat saat yağış özeti ve 10 günlük tahmin açılır.\nİsterseniz Ayarlar → Beta’dan kapatırsınız.'],
         ['Görünümler','Gün, Hafta, Ay, Yıl, 10 Yıl: aynı işe farklı ölçeklerden bakarsınız. En sağdaki {nb} simgesi Zamansız Notlar.\nBurası zamansız bir defter gibi çalışır.'],
         ['Kum saati','Kısa, hızlı notlar için. Kartları sağa sola kaydırarak değiştirirsiniz.\nBir kartı göreve taşıyabilirsiniz.'],
-        ['Ayarlar','Tema, dil (TR / EN), yazı boyutu ve yedek burada. Google senkronu ve hava durumu, deneme aşamasındaki Beta çekmecesinin içinde.\nTuru, Hakkında bölümündeki “Tura başlayın” bağlantısından istediğiniz zaman yeniden açabilirsiniz.']
+        ['Ayarlar','Tema, dil (TR / EN), yazı boyutu ve yedek burada; yedeği dosyadan yükleyerek başka cihaza taşıyabilirsiniz. Google senkronu ve hava durumu, deneme aşamasındaki Beta çekmecesinin içinde.\nTuru, Hakkında bölümündeki “Tura başlayın” bağlantısından istediğiniz zaman yeniden açabilirsiniz.']
       ],
       week:[
         ['Hafta','Haftanın yedi günü alt alta. Oklara dokunun ya da sayfayı sağa sola kaydırın: haftalar arasında gezersiniz.'],
@@ -1372,8 +1378,9 @@ var TX={
       nb:[
         ['Sekmeler','Notlarınızı sekmelere ayırın. + ile yeni sekme açın, sekme adını sürükleyerek sıralayın. Baştaki katmanlı ikon hepsini bir arada, Diğer ise henüz sekmesi olmayan notları gösterir.\nBir sekme seçiliyken notların altındaki kilit {lock} ikonuyla sekmeye şifre koyabilirsiniz: günlük gibi kullanın. Kilitliyken yalnızca kilit görünür; doğru şifreyi yazınca sekme kendiliğinden açılır.'],
         ['Not ekleyin','Yazın ve Enter’a basın: not en üste eklenir. Yanındaki tablo simgesi tablo notu ekler, çöp simgesi silinenleri gösterir.'],
+        ['Görsel ekleyin','Bir notu düzenlerken yanında beliren {img} ile görsel ekleyin; bilgisayarda masaüstünden sürükleyip bırakabilir ya da yapıştırabilirsiniz (en çok 6).\nGörseller notun üçgeninin içinde durur: kapalıyken yalnız metin ve küçük bir sayaç görünür. Önizlemeye dokununca büyür, tekrar dokununca tam boyuta gelir. Önizlemeyi basılı tutup başka bir notun üstüne bırakırsanız görsel oraya taşınır.'],
         ['Sürükleyin','Notun yanındaki tutamaçtan sürükleyin. İki notun arasına bırakırsanız sıra değişir. Bir sekmeye bırakırsanız o sekmeye, Çöp’e bırakırsanız çöpe gider. Sürüklerken sekmeler ve Çöp altta görünür. Kilitli bir sekmeye bıraktığınız not, şifreyi yazınca eklenir.'],
-        ['Biçim','Notlardaki bağlantılar tıklanır. **kalın** ve ==vurgu== yazabilirsiniz, [kelime](adres) kelimeye bağlantı verir. Uzun notlar üçgenle kısalır.']
+        ['Biçim','Notlardaki bağlantılar tıklanır. **kalın** ve ==vurgu== yazabilirsiniz, [kelime](adres) kelimeye bağlantı verir. Uzun notlar ve görseller üçgenle kısalır.']
       ],
       pins:[
         ['Kum saati','Hızlı, kısa notlar için kâğıtlar. + Yeni yeni kâğıt açar. Ay simgesi rengi değiştirir, çöp silinenleri gösterir.'],
@@ -1383,7 +1390,7 @@ var TX={
     },
     nbOrd:'Sıra değişti',fmtB:'Kalın',fmtH:'Vurgulayın',fmtS:'Üstünü çizin',fmtBox:'Kutucuk ekleyin',sbMove:'Taşıyın',pjAddNote:'Not ekleyin',secFold:'Daraltın',secUnfold:'Genişletin',goMonth:'Aya gidin',goYear:'Yıla gidin',tblAdd:'Tablo ekleyin',tblTitlePh:'Tablo adı',tblColPh:'Tarih',tblRowPh:'Ad',tblAddCol:'Sütun ekleyin',tblAddRow:'Satır ekleyin',tblEdit:'Düzenleyin',tblDone:'Bitti',tblDel:'Tabloyu silin',tblGone:'Tablo silindi',tblColGone:'Sütun silindi',tblRowGone:'Satır silindi',tblDelCol:'Sütunu silin',tblDelRow:'Satırı silin',tblWord:'Tablo',tblMissing:'Tablo bulunamadı',tblTrashed:'Bu tablo çöpte',lkSet:'Seçili sözcüğe bağlantı verin',lkPick:'Önce başlıkta bir sözcük seçin',lkUrl:'Bağlantı adresi',lkOk:'Tamam',lkCancel:'Vazgeçin',lkDone:'Bağlantı eklendi',tblOpen:'Tabloyu açın',tblClose:'Tabloyu daraltın',freshBtn:'Baştan başlayın: her şeyi silin',freshSure:'Emin misiniz? Tüm notlar silinir, dokunun',freshSureSync:'Emin misiniz? Tüm notlar ve Drive kopyası silinir, dokunun',freshDone:'Defter temizlendi',
     dragT:'Sürükle-bırak',
-    dragTx:'Görevi tutup başka bir güne, haftaya, aya ya da yıla bırakın; alttaki görünüme bırakırsanız o görünüme gider, defter ikonuna bırakırsanız Arşiv\u2019e kalkar, sağ üstte beliren çöp kutusuna bırakırsanız silinir. Satır içindeki kutucukları da basılı tutup sürükleyerek taşırsınız. Zamansız Notlar\u2019da notun üç nokta tutamacını sekmeye ya da çöpe sürükleyin.',
+    dragTx:'Görevi tutup başka bir güne, haftaya, aya ya da yıla bırakın; alttaki görünüme bırakırsanız o görünüme gider, defter ikonuna bırakırsanız Arşiv\u2019e kalkar, sağ üstte beliren çöp kutusuna bırakırsanız silinir. Satır içindeki kutucukları da basılı tutup sürükleyerek taşırsınız. Zamansız Notlar\u2019da notun üç nokta tutamacını sekmeye ya da çöpe sürükleyin; bir görsel önizlemesini de başka bir notun üstüne bırakıp görseli oraya taşıyabilirsiniz.',
     helpNoSync:'',
     help:[
       ['Yazmak ve işaretlemek','Bir satıra dokunup yazın, <b>Enter</b> yeni satır açar. Kutucuk satırın üstünü çizer, hiçbir şey silinmez. Notlardaki web adresleri tıklanabilir olur.'],
@@ -1394,9 +1401,9 @@ var TX={
       ['Ay sayfası','Takvimde her günün işleri başlık olarak görünür (biten soluk ve üstü çizili, fazlası <b>+2</b> gibi). Bir güne dokununca altta <b>Bu ay</b> bölümünde açılır; ikinci dokunuş ya da <b>Güne gidin</b> gün sayfasını açar. <b>Genişletin</b> bütün günleri alt alta gösterir. <b>Bu ay içinde</b> işlerini ya da takvimdeki başlıkları tutup başka bir güne bırakırsınız.'],
       ['Yıl ve 10 yıl','Uzun ve çok uzun vadeli planlar içindir.'],
       ['Taşımak ve ertelemek','Kutucuğa basılı tutun (bilgisayarda sürükleyin) ve başka bir güne, haftaya, aya ya da yıla bırakın. Alttaki görünümlere bırakırsanız görev o görünüme (gün, hafta, ay, yıl, 10 yıl) gider; gün sayfasında üstteki <b>‹ ›</b> oklarına bırakırsanız önceki ya da sonraki güne gider; alttaki <b>defter ikonuna</b> bırakırsanız Arşiv\u2019e kalkar; sağ üstte beliren <b>çöp kutusuna</b> bırakırsanız silinir (30 gün çöpte durur). Ya da satırı açıp <b>üç nokta</b> menüsünden <b>Yarına</b>, <b>Haftaya</b>, <b>Aya</b> deyin, tarih seçin ya da tekrar kurun.'],
-      ['Not sayfası','Satırın sağındaki ikon not sayfasını açar: başlık, madde listesi ve serbest bir not alanı. Maddeleri basılı tutup sürükleyerek sıralar, takvim ikonuyla tarih verirsiniz; tarihli madde o günün sayfasına da düşer. İlerleme (örneğin 2/5) başlığın yanında görünür. Biten maddeyi <b>Arşivlemek için buraya bırakın</b> alanına sürüklerseniz <b>Arşiv</b> bölümüne gider, ilerlemede sayılmaya devam eder. Not eklenen satırlarda üç nokta yerine not simgesi görünür.'],
+      ['Not sayfası','Satırın sağındaki ikon not sayfasını açar: başlık, madde listesi ve serbest bir not alanı. Maddeleri basılı tutup sürükleyerek sıralar, takvim ikonuyla tarih verirsiniz; tarihli madde o günün sayfasına da düşer. İlerleme (örneğin 2/5) başlığın yanında görünür. Biten maddeyi <b>Arşivlemek için buraya bırakın</b> alanına sürüklerseniz <b>Arşiv</b> bölümüne gider, ilerlemede sayılmaya devam eder. Not eklenen satırlarda üç nokta yerine not simgesi görünür.\nNot sayfasının altındaki <b>görsel ikonuyla</b> en çok 6 görsel eklersiniz; bilgisayarda masaüstünden sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz. Görseller küçültülerek defterin içine kaydedilir; yedeğe, senkrona ve şifreli sekmelere dahildir. Küçük önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir; <b>‹ ›</b> ya da kaydırmayla görseller arasında gezer, çöp ikonuna iki kez dokunarak silersiniz. Görselli satırda not simgesinin köşesinde küçük turuncu bir nokta olur.'],
       ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve bir kez şehrinizi seçin (ya da konumunuzu kullanın). Günün sıcaklığı tarihin yanında görünür; dokununca o günün özeti açılır: saat saat yağmur, kar ya da fırtına aralıkları, en yüksek, en düşük ve hissedilen sıcaklık, yağış, rüzgâr, UV, gün doğumu ve batımı. <b>10 günlük tahmin</b> yeni bir sayfa açar, geri okuyla özete dönersiniz; yenile düğmesi tahmini günceller. Hafta sayfasında günlerin altında da görünür. Ayarlar’daki <b>Beta</b> çekmecesinde <b>Hava durumu</b> bölümünden kapatır ya da şehri değiştirirsiniz. Veri Open-Meteo’dan gelir; yalnızca şehrin koordinatı gönderilir, notlarınız hiçbir yere gitmez.'],
-      ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler; ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 4 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz ve sildiğiniz satırları geri koyar (silinenler 30 gün durur); Göz ikonu (tema ve tam ekran düğmelerinin yanında) üstü çizili satırları saklar. <b>Beta</b> çekmecesindeki <b>Senkron</b> ile Google hesabınıza bağlanıp aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız; defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur, değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik olursa <b>Birleştirin</b> ikisini de tutar; Drive\u2019dan veri geldiğinde çıkan <b>geri alın</b> ile eski haline dönebilirsiniz. Gönderilmesi gereken bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; Senkron bölümünden <b>Senkronize edin</b> demeniz yeterli.']
+      ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Dosyadan yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız; adresi değiştirdiyseniz <b>Başka bir adresten veri alın</b> eski adresteki defteri onayınızla getirir); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 4 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz ve sildiğiniz satırları geri koyar (silinenler 30 gün durur); Göz ikonu (tema ve tam ekran düğmelerinin yanında) üstü çizili satırları saklar. <b>Beta</b> çekmecesindeki <b>Senkron</b> ile Google hesabınıza bağlanıp aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız; defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur, değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik olursa <b>Birleştirin</b> ikisini de tutar; Drive\u2019dan veri geldiğinde çıkan <b>geri alın</b> ile eski haline dönebilirsiniz. Gönderilmesi gereken bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; Senkron bölümünden <b>Senkronize edin</b> demeniz yeterli.']
     ],
     credit:['Verimli, düzenli ve organize olmuş günler için ',' tarafından tasarlandı, Claude ile birlikte geliştirildi.'],
     wxTen:'10 günlük tahmin',wxTenTitle:'10 günlük',wxBack:'Geri',wxRefresh:'Güncelleyin',wxRefFail:'Güncellenemedi, bağlantıyı kontrol edin.',wxTitle:'Hava durumu',wxSet:'Hava durumu için şehir seçin',wxOnL:'Açık',wxOffL:'Kapalı',wxCityL:'Şehir',wxNoCity:'Henüz şehir seçilmedi.',wxPickBtn:'Şehir seçin',wxChange:'Şehri değiştirin',
@@ -1453,7 +1460,8 @@ var TX={
       ['Writing a note','Type in the box at the top and press <b>Enter</b> to save (Shift+Enter for a new line). If you wrote something and did not save it, it stays in the box even when you tap elsewhere, until you save or delete it.'],
       ['Tabs','The <b>stacked-layers icon</b> shows every note together; <b>Other</b> shows notes that are not in a tab yet. <b>Archive</b>, with the clock icon, is where tasks you set aside wait. <b>+</b> makes your own tabs (up to 12); with a tab selected, small icons appear below the notes: the <b>pencil</b> renames, the <b>trash</b> deletes the tab; long-press a tab and drag it to reorder. When a tab is deleted its notes return to Other.'],
       ['Locked tab','With a tab selected, a <b>lock icon</b> appears below the notes; tap it to set a password. A tab you encrypt can be used like a diary: while locked only a lock shows, the note titles and the count are hidden, and its notes do not appear in <b>All notes</b>. It locks itself after 5 minutes without a touch, and the lock icon locks it yourself; the key icon changes the password, the open lock removes it. Notes also travel encrypted in sync and backups. A short password can be guessed, a long one is safer. If you forget it the notes cannot be recovered; there is no recovery code.'],
-      ['Long notes','The triangle under a note shortens a long text to 4 lines or opens it: a <b>hollow triangle</b> means folded, a <b>filled triangle</b> means open. Notes longer than 10 lines start folded.'],
+      ['Adding images','While editing a note, add up to 6 images with the <b>image icon</b> beside it, or by dragging them in from the desktop (pasting with Ctrl+V works too). Tap a preview to enlarge it, tap again for full size. <b>Press and hold</b> a preview (drag it on a computer) and drop it on another note to move the image there.'],
+      ['Long notes and images','The triangle beside a note shortens a long text to 4 lines or opens it: a <b>hollow triangle</b> means folded, a <b>filled triangle</b> means open. Notes longer than 10 lines start folded. Notes with images start folded too: only the text and a small image counter show, and the triangle opens the images.'],
       ['Three dots, date and moving','A note’s tab and the date it was written stay hidden; <b>tap</b> its three-dot handle to show them under the note. <b>Drag</b> the handle onto one of the tabs above to move the note there, or onto the trash icon to delete it.'],
       ['Trash','Tap the trash icon at the right of the new-note box to open deleted notes. Drag a note onto a tab to put it back, use the trash icon next to a note to delete it forever, or <b>Empty trash</b> to clear all. The trash has no counter; this is a free space.'],
       ['Archive: tasks set aside','Hold a task and drop it on the notebook icon at the bottom, or tap the <b>clock icon</b> in its menu, and it goes to the <b>Archive</b> tab, waiting with its sub-items and note. Tap an archived line\u2019s text or its note icon to open and edit its note; nothing is locked. The same list opens from <b>Archive</b> in Settings. There is no counter. <b>Put back</b> returns it to today or any other page when you want.']
@@ -1467,11 +1475,11 @@ var TX={
         ['Plan your day','Tap a line and write. Enter opens a new line.\nType [ ] inside a line and each one becomes its own checkbox: “[ ] milk [ ] bread”. Hold a checkbox and drag to change its place.\nSelect some text and a bar of markers appears above the keyboard: {link} link, {bold} bold, {hl} highlight, {strike} strikethrough, {box} checkbox.\nSwipe the page left or right to browse between days.'],
         ['Sometime this week','The + line on top is Sometime this week, the one at the bottom is Sometime this month. Write tasks without a day here, or drag them in.\nYou can postpone a task to the week or the month, and manage it from a wider span of time.'],
         ['Done, drag, move','Tap the box: task done. Press and hold it, then drag (on a computer, click and drag).\nDrop it: on the arrows next to the date {lr} to postpone a day, on the Week, Month or Year view below to move it there, on the Timeless Notes {nb} icon at the far right to make it a note, or on the bin {trash} that appears at the top right to delete it (\u201cundo\u201d at the bottom takes it back).'],
-        ['Note details','Tap the three dots {dots} to detail the line you wrote.\nAdd a note, give a date and time, set a repeat, attach a link or delete.\nOn lines with a note the icon changes: a {note} note icon appears instead of the three dots.\nOn sub-items that belong to a line, the last of the three dots glows blue; in its sheet the {src} arrow next to the date takes you back to the line it belongs to.'],
+        ['Note details','Tap the three dots {dots} to detail the line: write a note, give a date and time, set a repeat, attach a link or delete.\nOn a line with a note a {note} icon replaces the three dots. You can add images with {img}; on a computer drag them in or paste. A line with an image gets a small orange dot on the icon. Tap a preview to enlarge it, tap again for full size.\nOn sub-items that belong to a line, the last of the three dots glows blue; in its sheet the {src} arrow next to the date takes you back to the line it belongs to.'],
         ['Weather','Tap the small cloud next to the date and pick your city. The day\u2019s temperature shows beside it; tapping it opens an hour-by-hour rain summary and a 10-day forecast.\nYou can turn it off in Settings → Beta.'],
         ['Views','Day, Week, Month, Year, 10 Yr: look at the same work at different scales. The {nb} icon at the far right is Timeless Notes.\nIt works like a timeless notebook.'],
         ['Hourglass','For quick, short notes. Swipe the cards left and right to switch.\nA card can move to a task.'],
-        ['Settings','Theme, language (TR / EN), text size and backup are here. Google sync and weather are inside the Beta drawer.\nYou can open this tour again any time from \u201cStart the tour\u201d in the About section.']
+        ['Settings','Theme, language (TR / EN), text size and backup are here; load a backup file to move to another device. Google sync and weather are inside the Beta drawer.\nYou can open this tour again any time from \u201cStart the tour\u201d in the About section.']
       ],
       week:[
         ['Week','The seven days of the week, one under another. Tap the arrows or swipe the main area to move between weeks.'],
@@ -1500,8 +1508,9 @@ var TX={
       nb:[
         ['Tabs','Sort your notes into tabs. + opens a new tab, and you can drag tab names to reorder them. The first icon shows all notes together; Other shows notes that are not in a tab yet.\nWith a tab selected, the lock {lock} icon below the notes sets a password for it: use it like a diary. While locked only a lock shows; type the right password and the tab opens by itself.'],
         ['Add a note','Write and press Enter: the note is added on top. The table icon next to it adds a table note; the bin icon shows deleted notes.'],
+        ['Add images','While editing a note, add an image with the {img} that appears beside it; on a computer you can also drag one in from the desktop or paste it (up to 6).\nImages live inside the note\u2019s triangle: when it is closed only the text and a small counter show. Tap a preview to enlarge it, tap again for full size. Press and hold a preview and drop it on another note to move the image there.'],
         ['Drag','Drag from the handle beside a note. Drop between two notes to reorder. Drop on a tab to move it there, or on the Bin to delete it. Tabs and the Bin appear at the bottom while you drag. A note dropped on a locked tab is added once you type its password.'],
-        ['Formatting','Links in notes are clickable. Write **bold** and ==highlight==; [word](address) links a word. Long notes fold with the triangle.']
+        ['Formatting','Links in notes are clickable. Write **bold** and ==highlight==; [word](address) links a word. Long notes and images fold with the triangle.']
       ],
       pins:[
         ['Hourglass','Paper for quick, short notes. + New opens a new sheet. The moon changes the colour, the bin shows deleted notes.'],
@@ -1511,7 +1520,7 @@ var TX={
     },
     nbOrd:'Order changed',fmtB:'Bold',fmtH:'Highlight',fmtS:'Strikethrough',fmtBox:'Add a checkbox',sbMove:'Move',pjAddNote:'Add a note',secFold:'Collapse',secUnfold:'Expand',goMonth:'Open month',goYear:'Open year',tblAdd:'Add table',tblTitlePh:'Table name',tblColPh:'Date',tblRowPh:'Name',tblAddCol:'Add column',tblAddRow:'Add row',tblEdit:'Edit',tblDone:'Done',tblDel:'Delete table',tblGone:'Table deleted',tblColGone:'Column deleted',tblRowGone:'Row deleted',tblDelCol:'Delete column',tblDelRow:'Delete row',tblWord:'Table',tblMissing:'Table not found',tblTrashed:'That table is in the trash',lkSet:'Link the selected word',lkPick:'Select a word in the title first',lkUrl:'Link address',lkOk:'OK',lkCancel:'Cancel',lkDone:'Link added',tblOpen:'Expand table',tblClose:'Collapse table',freshBtn:'Start fresh: delete everything',freshSure:'Are you sure? All notes are deleted, tap',freshSureSync:'Are you sure? All notes and the Drive copy are deleted, tap',freshDone:'Notebook cleared',
     dragT:'Drag and drop',
-    dragTx:'Hold a task and drop it on another day, week, month or year; drop it on a view at the bottom and it goes to that view, drop it on the notebook icon and it goes to the Archive, drop it on the bin at the top right and it is deleted. Checkboxes inside a line can be held and dragged too. In Timeless Notes, drag a note\u2019s three-dot handle onto a tab or the trash.',
+    dragTx:'Hold a task and drop it on another day, week, month or year; drop it on a view at the bottom and it goes to that view, drop it on the notebook icon and it goes to the Archive, drop it on the bin at the top right and it is deleted. Checkboxes inside a line can be held and dragged too. In Timeless Notes, drag a note\u2019s three-dot handle onto a tab or the trash; you can also drop an image preview on another note to move the image there.',
     helpNoSync:'',
     help:[
       ['Writing and ticking off','Tap a line and write, <b>Enter</b> opens a new line. The box crosses a line out, nothing is ever deleted. Web addresses in notes become tappable.'],
@@ -1522,9 +1531,9 @@ var TX={
       ['Month page','Each day shows its items as small titles (done ones are faded and crossed out, extras become <b>+2</b>). Tap a day and it opens in the <b>This month</b> section below; a second tap or <b>Go to day</b> opens the day page. <b>Expand</b> lists every day. Hold a <b>Sometime this month</b> item or a title in the calendar and drop it on another day.'],
       ['Year and 10 years','These pages are for long and very long-term plans.'],
       ['Moving and postponing','Hold the box (drag on a computer) and drop a line on another day, week, month or year. Dropping it on a view at the bottom sends it to that view (day, week, month, year, 10 years); on the day page, the <b>‹ ›</b> arrows at the top send it to the previous or next day; the <b>notebook icon</b> at the bottom sends it to the Archive; the <b>bin</b> that appears at the top right deletes it (it stays 30 days in the Bin). Or open a line and use the <b>three dots</b> to choose <b>Tomorrow</b>, <b>Week</b> or <b>Month</b>, pick a date or set a repeat.'],
-      ['Note page','The icon at the right of a line opens its note page: a title, a list of items and a free note field. Hold an item to drag it into order, and give it a date with the calendar icon; a dated item also shows up on that day. Progress (for example 2/5) appears next to the title. Drag a finished item to <b>Drop here to archive</b> and it moves to the <b>Archive</b> section, still counted in the progress. Lines that have a note show a note icon instead of the three dots.'],
+      ['Note page','The icon at the right of a line opens its note page: a title, a list of items and a free note field. Hold an item to drag it into order, and give it a date with the calendar icon; a dated item also shows up on that day. Progress (for example 2/5) appears next to the title. Drag a finished item to <b>Drop here to archive</b> and it moves to the <b>Archive</b> section, still counted in the progress. Lines that have a note show a note icon instead of the three dots.\nWith the <b>image icon</b> under the note page you add up to 6 images; on a computer you can also drag them in from the desktop or paste with Ctrl+V. Images are shrunk and saved inside the notebook, so they are part of the backup, sync and locked tabs. Tap a small preview to enlarge it, tap again for full size; move between images with <b>‹ ›</b> or by swiping, and delete with two taps on the bin icon. A line with an image gets a small orange dot on its note icon.'],
       ['Weather','Tap the small cloud icon next to the date and pick your city once (or use your location). The day\u2019s temperature shows beside the date; tapping it opens that day\u2019s summary: hour-by-hour spans of rain, snow or storm, the high, low and feels-like temperature, rain, wind, UV, sunrise and sunset. <b>10-day forecast</b> opens a new page, and the back arrow returns to the summary; the refresh button updates the forecast. It also shows under the days on the week page. In Settings, the <b>Weather</b> section inside <b>Beta</b> turns it off or changes the city. The data comes from Open-Meteo; only the city\u2019s coordinates are sent, your notes never leave your device.'],
-      ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it; the last 4 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived or deleted (deleted ones stay for 30 days); The eye icon (next to the theme and full-screen buttons) tucks away crossed-out lines. With <b>Sync</b>, inside the <b>Beta</b> drawer, you connect your Google account and use the same notebook on your phone and computer; it lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. If both devices changed things, <b>Merge</b> keeps both; after data arrives from Drive, <b>undo</b> takes you back. When something still needs sending, a small blue dot appears on the Settings icon; tap <b>Sync now</b> in the Sync section.']
+      ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Load from file</b> opens a backup file you brought from another device; if you changed the address, <b>Bring data from another address</b> fetches the notebook from the old one after you approve); the last 4 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived or deleted (deleted ones stay for 30 days); The eye icon (next to the theme and full-screen buttons) tucks away crossed-out lines. With <b>Sync</b>, inside the <b>Beta</b> drawer, you connect your Google account and use the same notebook on your phone and computer; it lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. If both devices changed things, <b>Merge</b> keeps both; after data arrives from Drive, <b>undo</b> takes you back. When something still needs sending, a small blue dot appears on the Settings icon; tap <b>Sync now</b> in the Sync section.']
     ],
     credit:['Designed for productive, orderly and organized days by ',', built together with Claude.'],
     wxTen:'10-day forecast',wxTenTitle:'10 days',wxBack:'Back',wxRefresh:'Refresh',wxRefFail:'Could not refresh, check your connection.',wxTitle:'Weather',wxSet:'Choose a city for weather',wxOnL:'On',wxOffL:'Off',wxCityL:'City',wxNoCity:'No city chosen yet.',wxPickBtn:'Choose a city',wxChange:'Change city',
@@ -4126,16 +4135,19 @@ function pageNb(){
         ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(x){}
       }});
       nv._bx=function(i){ta.value=toggleBox(ta.value,i);ta.dispatchEvent(new Event('input',{bubbles:true}));apply()};
+      var hasIm=!!(n.im&&n.im.length),imEl=null,imChip=null;
       function apply(){
         var ed=document.activeElement===ta;
         tx.classList.toggle('ed',ed);
         var lh=parseFloat(getComputedStyle(ta).lineHeight)||27,lines;
         if(ed){nbFit(ta);lines=Math.round(ta.scrollHeight/lh)}
         else{nbFit(ta);renderRich(nv,ta.value);nv.style.maxHeight='';lines=Math.round(nv.scrollHeight/lh)}
-        var long=lines>4;
-        var col=long&&(n.c===1||(n.c===undefined&&lines>10))&&!ed;
-        if(col)nv.style.maxHeight=(lh*4)+'px';
-        tog._col=col;tog.hidden=!long;tog.innerHTML=col?TRI_DN:TRI_UP;tog.setAttribute('aria-label',col?T.nbMoreTx:T.nbLess);tog.title=col?T.nbMoreTx:T.nbLess;
+        var long=lines>4,can=long||hasIm;
+        var col=can&&(n.c===1||(n.c===undefined&&(lines>10||hasIm)))&&!ed;
+        if(col&&long)nv.style.maxHeight=(lh*4)+'px';
+        if(imEl)imEl.hidden=col;
+        if(imChip)imChip.hidden=!col;
+        tog._col=col;tog.hidden=!can;tog.innerHTML=col?TRI_DN:TRI_UP;tog.setAttribute('aria-label',col?T.nbMoreTx:T.nbLess);tog.title=col?T.nbMoreTx:T.nbLess;
         tog.setAttribute('aria-expanded',String(!col));
       }
       ta.addEventListener('input',apply);
@@ -4148,11 +4160,12 @@ function pageNb(){
         if(v!==n.text){n.text=v.slice(0,4000);queueSave()}
       });
       var tx=h('div',{class:'ntx'},[nv,ta]);row._apply=apply;
-      if(n.im&&n.im.length)tx.appendChild(imStrip(n,function(){nbRedraw()}));
+      if(hasIm){imEl=imStrip(n,function(){nbRedraw()},{drag:true});tx.appendChild(imEl)}
       imDropOn(row,n,function(){nbRedraw()});imPaste(ta,n,function(){nbRedraw()});
       var parts=[];
       if(n.tab){var tn=tabs.filter(function(t){return t.id===n.tab})[0];if(tn)parts.push(tn.name)}
       if(n.t)parts.push(nbWhen(n.t));
+      if(hasIm){imChip=h('div',{class:'nimc',hidden:true,'aria-hidden':'true'},[h('span',{class:'nimi',html:IMG_I}),document.createTextNode(String(n.im.length))]);tx.appendChild(imChip)}
       if(parts.length)tx.appendChild(h('div',{class:'ntag',text:parts.join(' · ')}));
       row.appendChild(tx);
       var more=h('button',{class:'nmore',type:'button','aria-label':T.nbDrag,title:T.nbDrag,html:GRIP_I});
@@ -4974,12 +4987,81 @@ function imAdd(owner,files,after){
   });
 }
 /* thumbnails row; the add button is optional (notes show it only while being edited) */
-function imStrip(owner,redo){
+var imSuppress=false;
+function imStrip(owner,redo,opts){
   var wrap=h('div',{class:'imgs'});
   (owner.im||[]).forEach(function(x,i){
-    wrap.appendChild(h('button',{type:'button',class:'imth','aria-label':T.imgOpen,title:T.imgOpen,onclick:function(e){e.stopPropagation();imView(owner,i,redo)}},[h('img',{src:x.th,alt:'',draggable:'false'})]));
+    var b=h('button',{type:'button',class:'imth','aria-label':T.imgOpen,title:T.imgOpen,onclick:function(e){e.stopPropagation();if(imSuppress)return;imView(owner,i,redo)}},[h('img',{src:x.th,alt:'',draggable:'false'})]);
+    if(opts&&opts.drag)imDragAttach(b,owner,i,redo);
+    wrap.appendChild(b);
   });
   return wrap;
+}
+/* carry an image from one note to another: press and drag the thumbnail onto the other note */
+function imMove(from,idx,to){
+  if(!from||!to||from===to||!from.im||!from.im[idx]||to.tb)return false;
+  if((to.im||[]).length>=IM_MAX){toast(T.imgMax);return false}
+  var x=from.im.splice(idx,1)[0];if(!from.im.length)delete from.im;
+  (to.im=to.im||[]).push(x);to.c=0;queueSave();return true;
+}
+function imDragAttach(btn,owner,idx,redo){
+  var pend=null,drag=null,timer=0,raf=0,hot=null;
+  btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+  function rowAt(x,y){
+    var el=document.elementFromPoint(x,y),r=el&&el.closest?el.closest('.nrow[data-nid]'):null;
+    if(!r)return null;
+    var id=r.getAttribute('data-nid'),n=S.nb.notes.filter(function(q){return q.id===id})[0];
+    return (n&&n!==owner&&!n.tb)?{row:r,note:n}:null;
+  }
+  function begin(x,y){
+    if(!pend)return;
+    drag={x:x,y:y};pend=null;imSuppress=true;
+    var g=h('img',{class:'imghost',src:owner.im[idx].th,alt:''});document.body.appendChild(g);drag.g=g;
+    document.body.classList.add('imdragging');
+    try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
+    place();raf=requestAnimationFrame(loop);
+  }
+  function place(){
+    if(!drag)return;
+    drag.g.style.transform='translate('+(drag.x-28)+'px,'+(drag.y-28)+'px)';
+    var t=rowAt(drag.x,drag.y);
+    if(hot&&(!t||t.row!==hot)){hot.classList.remove('imdrop');hot=null}
+    if(t&&t.row!==hot){hot=t.row;hot.classList.add('imdrop')}
+  }
+  function loop(){
+    if(!drag)return;
+    var vh=window.innerHeight;
+    if(drag.y<90)window.scrollBy(0,-Math.min(18,(90-drag.y)/4+4));
+    else if(drag.y>vh-120)window.scrollBy(0,Math.min(18,(drag.y-(vh-120))/4+4));
+    place();raf=requestAnimationFrame(loop);
+  }
+  function end(drop){
+    clearTimeout(timer);cancelAnimationFrame(raf);
+    if(!drag){pend=null;return}
+    var t=drop?rowAt(drag.x,drag.y):null;
+    if(hot){hot.classList.remove('imdrop');hot=null}
+    drag.g.remove();document.body.classList.remove('imdragging');
+    drag=null;pend=null;
+    setTimeout(function(){imSuppress=false},350);
+    if(t&&imMove(owner,idx,t.note)){if(redo)redo()}
+  }
+  btn.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    pend={x:e.clientX,y:e.clientY,mouse:e.pointerType==='mouse'};
+    try{btn.setPointerCapture(e.pointerId)}catch(x){}
+    clearTimeout(timer);
+    if(!pend.mouse)timer=setTimeout(function(){if(pend&&!drag)begin(pend.x,pend.y)},320);
+  });
+  btn.addEventListener('pointermove',function(e){
+    if(drag){drag.x=e.clientX;drag.y=e.clientY;place();return}
+    if(!pend)return;
+    var dx=e.clientX-pend.x,dy=e.clientY-pend.y,d=Math.sqrt(dx*dx+dy*dy);
+    if(pend.mouse){if(d>6)begin(e.clientX,e.clientY)}
+    else if(d>10){clearTimeout(timer);pend=null}
+  });
+  btn.addEventListener('pointerup',function(){end(true)});
+  btn.addEventListener('pointercancel',function(){end(false)});
+  btn.addEventListener('touchmove',function(e){if(drag&&e.cancelable)e.preventDefault()},{passive:false});
 }
 function imPicker(owner,redo,cls){
   var fi=h('input',{type:'file',accept:'image/*',multiple:'multiple',hidden:true,tabindex:'-1','aria-hidden':'true'});
@@ -6060,6 +6142,7 @@ var TOUR_INL={
   trash:TRASH_I,
   src:SRC_I,
   lock:LKNOW_I,
+  img:IMG_I,
   link:LINK_I,
   bold:BOLD_I,
   hl:HL_I,
