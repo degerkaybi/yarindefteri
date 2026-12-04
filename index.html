@@ -373,8 +373,8 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .wxpanel .wxday{margin-top:-4px}
 .wxhead{display:flex;align-items:center;gap:8px}.wxhead .sheet-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wxsp{display:none}
 .wxcity{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0;padding:0;margin:0;background:none;border:0;color:inherit;text-align:left;cursor:pointer}.wxhead .wxcity .sheet-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wxdayrow{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;row-gap:2px;margin:0 0 2px}.wxdayrow .wxday{margin-bottom:0}
-.wxgo{display:inline-flex;align-items:center;gap:4px;padding:6px 2px;margin:0;background:none;border:0;color:var(--blue);font:500 13.5px/1 var(--sans);cursor:pointer}.wxgo:hover{text-decoration:underline}.wxgo i{display:grid;place-items:center}
+.wxdayrow{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:14px;row-gap:2px;margin:0 0 2px}.wxpanel .wxdayrow .wxday{margin:0;line-height:20px}.wxdayrow{margin-top:-4px}
+.wxgo{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 2px;margin:0;background:none;border:0;color:var(--blue);font:500 13.5px/20px var(--sans);cursor:pointer}.wxgo:hover{text-decoration:underline}.wxgo i{display:grid;place-items:center;align-self:center}
 .wxcv{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:var(--ink-soft);margin-top:2px}.wxcity:hover .wxcv,.wxcity:focus-visible .wxcv{background:var(--chip)}.wxhead .sheet-title{flex:1 1 auto}
 .wxref,.wxback{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:none;color:var(--ink-soft);border:0}.wxref:hover,.wxback:hover{background:var(--chip)}
 .wxref svg{display:block}.wxref.spin svg{animation:spin 1s linear infinite}
@@ -992,6 +992,16 @@ select option:disabled{color:var(--ink-faint)}
 .seg button{padding:8px 14px;border-radius:9px;font:500 13.5px/1 var(--sans);color:var(--ink-soft);white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--sheet);color:var(--blue);box-shadow:var(--lift)}
 .sdrawer{border-top:1px solid var(--rule)}
+.stabs{display:flex;gap:2px;margin:16px 0 14px;border-bottom:1px solid var(--rule)}
+.stab{flex:1 1 0;min-width:0;padding:11px 4px 12px;margin-bottom:-1px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-soft);font:600 13px/1 var(--sans);text-align:center;white-space:nowrap;cursor:pointer}
+.stab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.stab:not([aria-selected="true"]):hover{color:var(--ink)}
+.stab.pend::after{content:'';display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--blue);vertical-align:middle}
+.stabp[hidden]{display:none}
+.bsec{border-top:1px solid var(--rule)}.bsec:first-child{border-top:0}
+.bhead{font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--blue);padding:16px 0 12px}
+.bhead.pend::after{content:'';display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--blue);vertical-align:middle}
+.bbody{padding-bottom:6px}.bbody>.snote:first-child{margin-top:0}
 .dhead{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--blue);padding:16px 4px 14px}
 .dhead::after{content:"";flex:none;width:7px;height:7px;margin:-3px 6px 0 0;border:solid var(--ink-soft);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
 .dhead[aria-expanded="true"]::after{transform:rotate(-135deg);margin-top:3px}
@@ -1331,7 +1341,7 @@ var TX={
     merge:'Birleştirin, ikisini de tutun',takeRemote:'Drive’dakini alın',takeLocal:'Bu cihazdakini gönderin',
     about:'Hakkında',
     aboutIntro:'Yarın Defteri, zamanı ve günleri daha iyi algılamak ve yönetebilmek için ortaya çıktı. Dağınık dikkat deneyimi olanlar bilir, gözünün önünde olmayan şey yok gibidir.\nBu yüzden Yarın Defteri\u2019nde bir girdiyi hem bir gün içinden, hem hafta, hem ay, hem de yıl ya da yıllar içinden görebilirsiniz. Böylece unutmazsınız. Ve kolayca erteleyebileceğiniz için stres de yaratmaz.\nGün, hafta, ay, yıl ve 10 yıl, aynı işe farklı ölçeklerden bakmanızı sağlayan birbirine bağlı görünümlerdir; böylece bugünü daha geniş bir zaman bağlamında görürsünüz. Her işin bir güne sığması gerekmez; ne zaman yapacağını bilmediğiniz görevleri uygun zaman aralığına (\u201cbu hafta\u201d, \u201cbu ay\u201d, \u201cbu yıl\u201d) bırakıp vakti gelince bir güne taşıyabilirsiniz. Böylece işleri tek güne sıkıştırmak yerine zamana yayar, yetişemediklerinizi ertelersiniz.\nSürükleme bu işin kalbidir: görevi tutup farklı bir zamana ya da alttaki bir görünüme bırakarak ilgili tarihe taşıyabilir ya da defter ikonuna bırakıp arşivleyebilirsiniz. Benzer şekilde, Zamansız Notlar\u2019daki notları da sürükleyerek sekmelere veya çöpe taşıyabilirsiniz.\nBir zamanı olmayan notlar için kum saati notları ve Zamansız Notlar var; fikirler, hatırlanacaklar ve kenara koyduğunuzuz işler orada bekler.',
-    howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
+    howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',selbarT:'Biçim çubuğu',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
     helpIntro:'Yarın Defteri, kâğıt defterin boş bıraktığı yerleri tamamlamak için yapıldı: yazın, işaretleyin, yetişmeyeni yarına bırakın. Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; hepsinde hem liste hem takvim gibi planlayabilirsiniz. Tarihi belli olmayan işi \u201cbu hafta\u201d ya da \u201cbu ay içinde\u201d diye yazarsınız; kâğıt parçası gibi kullan-at notlar için kum saati notu, kalıcı fikirler için Zamansız Notlar var.',
     helpTabs:['Yarın Defteri','Kum saati','Zamansız Notlar'],
     helpPin:[
@@ -1365,7 +1375,7 @@ var TX={
         ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve şehrinizi seçin. Günün sıcaklığı yanında görünür; dokununca saat saat yağış özeti ve altında bir haftalık tahmin açılır.\nİsterseniz Ayarlar → Beta’dan kapatırsınız.'],
         ['Görünümler','Gün, Hafta, Ay, Yıl, 10 Yıl: aynı işe farklı ölçeklerden bakarsınız. En sağdaki {nb} simgesi Zamansız Notlar.\nBurası zamansız bir defter gibi çalışır.'],
         ['Kum saati','Kısa, hızlı notlar için. Kartları sağa sola kaydırarak değiştirirsiniz.\nBir kartı göreve taşıyabilirsiniz.'],
-        ['Ayarlar','Tema, dil (TR / EN), yazı boyutu ve yedek burada; yedeği dosyadan yükleyerek başka cihaza taşıyabilirsiniz. Google senkronu ve hava durumu, deneme aşamasındaki Beta çekmecesinin içinde.\nTuru, Hakkında bölümündeki “Tura başlayın” bağlantısından istediğiniz zaman yeniden açabilirsiniz.']
+        ['Ayarlar','Tema, dil (TR / EN), yazı boyutu ve yedek burada; yedeği dosyadan yükleyerek başka cihaza taşıyabilirsiniz. Google senkronu ve hava durumu, deneme aşamasındaki Beta sekmesinin içinde.\nTuru, Hakkında sekmesindeki “Tura başlayın” bağlantısından istediğiniz zaman yeniden açabilirsiniz.']
       ],
       week:[
         ['Hafta','Haftanın yedi günü alt alta. Oklara dokunun ya da sayfayı sağa sola kaydırın: haftalar arasında gezersiniz.'],
@@ -1418,8 +1428,8 @@ var TX={
       ['Yıl ve 10 yıl','Uzun ve çok uzun vadeli planlar içindir.'],
       ['Taşımak ve ertelemek','Kutucuğa basılı tutun (bilgisayarda sürükleyin) ve başka bir güne, haftaya, aya ya da yıla bırakın. Alttaki görünümlere bırakırsanız görev o görünüme (gün, hafta, ay, yıl, 10 yıl) gider; gün sayfasında üstteki <b>‹ ›</b> oklarına bırakırsanız önceki ya da sonraki güne gider; alttaki <b>defter ikonuna</b> bırakırsanız Arşiv\u2019e kalkar; sağ üstte beliren <b>çöp kutusuna</b> bırakırsanız silinir (30 gün çöpte durur). Ya da satırı açıp <b>üç nokta</b> menüsünden <b>Yarına</b>, <b>Haftaya</b>, <b>Aya</b> deyin, tarih seçin ya da tekrar kurun.'],
       ['Not sayfası','Satırın sağındaki ikon not sayfasını açar: başlık, madde listesi ve serbest bir not alanı. Maddeleri basılı tutup sürükleyerek sıralar, takvim ikonuyla tarih verirsiniz; tarihli madde o günün sayfasına da düşer. İlerleme (örneğin 2/5) başlığın yanında görünür. Biten maddeyi <b>Arşivlemek için buraya bırakın</b> alanına sürüklerseniz <b>Arşiv</b> bölümüne gider, ilerlemede sayılmaya devam eder. Not eklenen satırlarda üç nokta yerine not simgesi görünür.\nNot sayfasının altındaki <b>görsel ikonuyla</b> en çok 10 görsel eklersiniz; bilgisayarda masaüstünden sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz. Görseller küçültülerek defterin içine kaydedilir; yedeğe, senkrona ve şifreli sekmelere dahildir. Küçük önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir; <b>‹ ›</b> ya da kaydırmayla görseller arasında gezer, çöp ikonuna iki kez dokunarak silersiniz. Görselli satırda not simgesinin köşesinde küçük turuncu bir nokta olur.'],
-      ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve bir kez şehrinizi seçin (ya da konumunuzu kullanın). Günün sıcaklığı tarihin yanında görünür; dokununca o günün özeti açılır: saat saat yağmur, kar ya da fırtına aralıkları, en yüksek, en düşük ve hissedilen sıcaklık, yağış, rüzgâr, UV, gün doğumu ve batımı. Başlıktaki şehir adına dokunarak şehri değiştirirsiniz; tarihin yanındaki <b>Git →</b> bağlantısı o günün sayfasını açar, orada plan yaparsınız. Aynı sayfanın altında <b>7 günlük tahmin</b> küçük kutular halinde yan yana durur (gün, ikon, en yüksek ve en düşük sıcaklık, yağış ihtimali); bir güne dokununca o günün özeti açılır. Yenile düğmesi tahmini günceller. Hafta sayfasında günlerin altında da görünür. Ayarlar’daki <b>Beta</b> çekmecesinde <b>Hava durumu</b> bölümünden kapatır ya da şehri değiştirirsiniz. Veri Open-Meteo’dan gelir; yalnızca şehrin koordinatı gönderilir, notlarınız hiçbir yere gitmez.'],
-      ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Dosyadan yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız; adresi değiştirdiyseniz <b>Başka bir adresten veri alın</b> eski adresteki defteri onayınızla getirir); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 4 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz ve sildiğiniz satırları geri koyar (silinenler 30 gün durur); Göz ikonu (tema ve tam ekran düğmelerinin yanında) üstü çizili satırları saklar. <b>Beta</b> çekmecesindeki <b>Senkron</b> ile Google hesabınıza bağlanıp aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız; defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur, değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik olursa <b>Birleştirin</b> ikisini de tutar; Drive\u2019dan veri geldiğinde çıkan <b>geri alın</b> ile eski haline dönebilirsiniz. Gönderilmesi gereken bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; Senkron bölümünden <b>Senkronize edin</b> demeniz yeterli.']
+      ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve bir kez şehrinizi seçin (ya da konumunuzu kullanın). Günün sıcaklığı tarihin yanında görünür; dokununca o günün özeti açılır: saat saat yağmur, kar ya da fırtına aralıkları, en yüksek, en düşük ve hissedilen sıcaklık, yağış, rüzgâr, UV, gün doğumu ve batımı. Başlıktaki şehir adına dokunarak şehri değiştirirsiniz; tarihin yanındaki <b>Git →</b> bağlantısı o günün sayfasını açar, orada plan yaparsınız. Aynı sayfanın altında <b>7 günlük tahmin</b> küçük kutular halinde yan yana durur (gün, ikon, en yüksek ve en düşük sıcaklık, yağış ihtimali); bir güne dokununca o günün özeti açılır. Yenile düğmesi tahmini günceller. Hafta sayfasında günlerin altında da görünür. Ayarlar’daki <b>Beta</b> sekmesinde <b>Hava durumu</b> bölümünden kapatır ya da şehri değiştirirsiniz. Veri Open-Meteo’dan gelir; yalnızca şehrin koordinatı gönderilir, notlarınız hiçbir yere gitmez.'],
+      ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Dosyadan yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız; adresi değiştirdiyseniz <b>Başka bir adresten veri alın</b> eski adresteki defteri onayınızla getirir); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 4 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz ve sildiğiniz satırları geri koyar (silinenler 30 gün durur); Göz ikonu (tema ve tam ekran düğmelerinin yanında) üstü çizili satırları saklar. <b>Beta</b> sekmesindeki <b>Senkron</b> ile Google hesabınıza bağlanıp aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız; defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur, değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik olursa <b>Birleştirin</b> ikisini de tutar; Drive\u2019dan veri geldiğinde çıkan <b>geri alın</b> ile eski haline dönebilirsiniz. Gönderilmesi gereken bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; Senkron bölümünden <b>Senkronize edin</b> demeniz yeterli.']
     ],
     credit:['Verimli, düzenli ve organize olmuş günler için ',' tarafından tasarlandı, Claude ile birlikte geliştirildi.'],
     wxTen:'7 günlük tahmin',wxGo:'Git',wxTenTitle:'10 günlük',wxBack:'Geri',wxRefresh:'Güncelleyin',wxRefFail:'Güncellenemedi, bağlantıyı kontrol edin.',wxTitle:'Hava durumu',wxSet:'Hava durumu için şehir seçin',wxOnL:'Açık',wxOffL:'Kapalı',wxCityL:'Şehir',wxNoCity:'Henüz şehir seçilmedi.',wxPickBtn:'Şehir seçin',wxChange:'Şehri değiştirin',
@@ -1461,7 +1471,7 @@ var TX={
     merge:'Merge, keep both',takeRemote:'Use the one in Drive',takeLocal:'Send this device’s',
     about:'About',
     aboutIntro:'Yarın Defteri (Tomorrow\u2019s Notebook) came about to perceive and manage time and days better. If you know what scattered attention is like, you know that what is out of sight might as well not exist.\nThat is why, in Yarın Defteri, you can see one entry from within a day, a week, a month, and a year or several years. So you don\u2019t forget it. And because you can postpone it easily, it doesn\u2019t create stress.\nThe day, week, month, year and 10-year pages are connected views of the same work: you look at the same task at different scales and see today in a wider context of time. Not every task has to fit into a day; tasks you don\u2019t know when to do can wait in a suitable stretch of time (\u201cthis week\u201d, \u201cthis month\u201d, \u201cthis year\u201d) and move to a day when their time comes. That way you spread work across time instead of squeezing it into one day, and you postpone what you couldn\u2019t get to.\nDragging is the heart of it: hold a task and drop it on another time or on a view below to move it to that date, or drop it on the notebook icon to archive it. In the same way, you can drag notes in Timeless Notes onto tabs or the trash.\nFor notes that have no time attached there are hourglass notes and Timeless Notes; ideas, things to remember and tasks you set aside wait there.',
-    howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
+    howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',selbarT:'Format bar',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
     helpIntro:'Tomorrow\u2019s Notebook was made to fill the gaps a paper notebook leaves: write, tick things off, and leave what did not fit for tomorrow. The day, week, month, year and 10-year pages are connected, and on all of them you can plan like in a list and a calendar at once. An item with no date can be noted as \u201csometime this week\u201d or \u201cthis month\u201d; there are hourglass notes for throwaway notes, Timeless Notes for ideas you want to keep.',
     helpTabs:['Notebook','Hourglass','Timeless Notes'],
     helpPin:[
@@ -1495,7 +1505,7 @@ var TX={
         ['Weather','Tap the small cloud next to the date and pick your city. The day\u2019s temperature shows beside it; tapping it opens an hour-by-hour rain summary with a one-week forecast below it.\nYou can turn it off in Settings → Beta.'],
         ['Views','Day, Week, Month, Year, 10 Yr: look at the same work at different scales. The {nb} icon at the far right is Timeless Notes.\nIt works like a timeless notebook.'],
         ['Hourglass','For quick, short notes. Swipe the cards left and right to switch.\nA card can move to a task.'],
-        ['Settings','Theme, language (TR / EN), text size and backup are here; load a backup file to move to another device. Google sync and weather are inside the Beta drawer.\nYou can open this tour again any time from \u201cStart the tour\u201d in the About section.']
+        ['Settings','Theme, language (TR / EN), text size and backup are here; load a backup file to move to another device. Google sync and weather are inside the Beta tab.\nYou can open this tour again any time from \u201cStart the tour\u201d in the About tab.']
       ],
       week:[
         ['Week','The seven days of the week, one under another. Tap the arrows or swipe the main area to move between weeks.'],
@@ -1549,7 +1559,7 @@ var TX={
       ['Moving and postponing','Hold the box (drag on a computer) and drop a line on another day, week, month or year. Dropping it on a view at the bottom sends it to that view (day, week, month, year, 10 years); on the day page, the <b>‹ ›</b> arrows at the top send it to the previous or next day; the <b>notebook icon</b> at the bottom sends it to the Archive; the <b>bin</b> that appears at the top right deletes it (it stays 30 days in the Bin). Or open a line and use the <b>three dots</b> to choose <b>Tomorrow</b>, <b>Week</b> or <b>Month</b>, pick a date or set a repeat.'],
       ['Note page','The icon at the right of a line opens its note page: a title, a list of items and a free note field. Hold an item to drag it into order, and give it a date with the calendar icon; a dated item also shows up on that day. Progress (for example 2/5) appears next to the title. Drag a finished item to <b>Drop here to archive</b> and it moves to the <b>Archive</b> section, still counted in the progress. Lines that have a note show a note icon instead of the three dots.\nWith the <b>image icon</b> under the note page you add up to 10 images; on a computer you can also drag them in from the desktop or paste with Ctrl+V. Images are shrunk and saved inside the notebook, so they are part of the backup, sync and locked tabs. Tap a small preview to enlarge it, tap again for full size; move between images with <b>‹ ›</b> or by swiping, and delete with two taps on the bin icon. A line with an image gets a small orange dot on its note icon.'],
       ['Weather','Tap the small cloud icon next to the date and pick your city once (or use your location). The day\u2019s temperature shows beside the date; tapping it opens that day\u2019s summary: hour-by-hour spans of rain, snow or storm, the high, low and feels-like temperature, rain, wind, UV, sunrise and sunset. Tap the city name at the top to change the city; the <b>Go →</b> link beside the date opens that day\u2019s page so you can plan it. The <b>7-day forecast</b> sits further down the same page as small side-by-side boxes (day, icon, high and low, chance of rain); tap a day to see its summary. The refresh button updates the forecast. It also shows under the days on the week page. In Settings, the <b>Weather</b> section inside <b>Beta</b> turns it off or changes the city. The data comes from Open-Meteo; only the city\u2019s coordinates are sent, your notes never leave your device.'],
-      ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Load from file</b> opens a backup file you brought from another device; if you changed the address, <b>Bring data from another address</b> fetches the notebook from the old one after you approve); the last 4 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived or deleted (deleted ones stay for 30 days); The eye icon (next to the theme and full-screen buttons) tucks away crossed-out lines. With <b>Sync</b>, inside the <b>Beta</b> drawer, you connect your Google account and use the same notebook on your phone and computer; it lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. If both devices changed things, <b>Merge</b> keeps both; after data arrives from Drive, <b>undo</b> takes you back. When something still needs sending, a small blue dot appears on the Settings icon; tap <b>Sync now</b> in the Sync section.']
+      ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Load from file</b> opens a backup file you brought from another device; if you changed the address, <b>Bring data from another address</b> fetches the notebook from the old one after you approve); the last 4 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived or deleted (deleted ones stay for 30 days); The eye icon (next to the theme and full-screen buttons) tucks away crossed-out lines. With <b>Sync</b>, inside the <b>Beta</b> tab, you connect your Google account and use the same notebook on your phone and computer; it lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. If both devices changed things, <b>Merge</b> keeps both; after data arrives from Drive, <b>undo</b> takes you back. When something still needs sending, a small blue dot appears on the Settings icon; tap <b>Sync now</b> in the Sync section.']
     ],
     credit:['Designed for productive, orderly and organized days by ',', built together with Claude.'],
     wxTen:'7-day forecast',wxGo:'Go',wxTenTitle:'10 days',wxBack:'Back',wxRefresh:'Refresh',wxRefFail:'Could not refresh, check your connection.',wxTitle:'Weather',wxSet:'Choose a city for weather',wxOnL:'On',wxOffL:'Off',wxCityL:'City',wxNoCity:'No city chosen yet.',wxPickBtn:'Choose a city',wxChange:'Change city',
@@ -5449,7 +5459,7 @@ function syncBtnUpdate(){
   syncWarnUpdate();
   var on=!!(SYNC_OK&&S.syncOn&&S.dirty&&!syncBusy);
   var g=document.getElementById('gear');if(g)g.classList.toggle('pend',on);
-  [].forEach.call(document.querySelectorAll('.dhead[data-k="sync"],.dhead[data-k="adv"]'),function(d){d.classList.toggle('pend',on)});
+  [].forEach.call(document.querySelectorAll('.bhead[data-k="sync"],.stab[data-k="beta"]'),function(d){d.classList.toggle('pend',on)});
   var si=document.getElementById('syncIco');if(si){si.classList.toggle('pend',on);si.classList.toggle('spin',!!(syncBusy&&syncSpin))}
 }
 function setStatus(){var e=document.getElementById('syncStatus');if(e)e.textContent=syncStatusText();syncBtnUpdate()}
@@ -5650,13 +5660,16 @@ function setZoom(z){
   S.zoom=z;document.documentElement.style.setProperty('--zm',String(z));persist();
   render();openSettings();
 }
-var drOpen={};
+var drOpen={},settab='about';
 function drawer(key,title,kids){
   var body=h('div',{class:'dbody'},kids);body.hidden=!drOpen[key];
   var hd=h('button',{class:'dhead','data-k':key,type:'button','aria-expanded':String(!!drOpen[key]),text:title,onclick:function(){
     drOpen[key]=!drOpen[key];body.hidden=!drOpen[key];hd.setAttribute('aria-expanded',String(!!drOpen[key]));
   }});
   return h('div',{class:'sdrawer'},[hd,body]);
+}
+function bsec(key,title,kids){
+  return h('section',{class:'bsec','data-k':key},[h('div',{class:'bhead','data-k':key,text:title}),h('div',{class:'bbody'},kids)]);
 }
 function openHelp(){
   var p=h('div',{class:'panel',role:'dialog','aria-modal':'true','aria-label':T.howTitle});
@@ -5766,7 +5779,7 @@ function openSettings(){
       sb.appendChild(h('button',{class:'sbtn',type:'button',text:T.syncNow,onclick:function(){syncNow(false)}}));
       sb.appendChild(h('button',{class:'sbtn',type:'button',text:T.disconnect,onclick:syncOff}));
     }
-    sk.push(sb);var syncDrawer=drawer('sync',T.sync,sk);syncDrawer.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
+    sk.push(sb);var syncDrawer=bsec('sync',T.sync,sk);syncDrawer.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
   }
   function seg(l,name){return h('button',{type:'button',text:name,'aria-pressed':String(S.lang===l),onclick:function(){if(S.lang!==l)setLang(l)}})}
   var fe=document.documentElement,fsOK=!!(fe.requestFullscreen||fe.webkitRequestFullscreen);
@@ -5915,34 +5928,48 @@ function openSettings(){
     wk.push(h('div',{class:'sbtns'},[h('button',{class:'sbtn',type:'button',text:W.city?T.wxChange:T.wxPickBtn,onclick:function(){wxPicker()}})]));
   }
   wk.push(wxCredit());
-  p.appendChild(h('div',{class:'slabel',text:T.about}));
+  var tabAbout=h('div',{class:'stabp',role:'tabpanel'}),tabBk=h('div',{class:'stabp',role:'tabpanel'}),tabBeta=h('div',{class:'stabp',role:'tabpanel'});
   T.aboutIntro.split('\n').forEach(function(t,n){
-    p.appendChild(h('p',{class:'snote',text:t}));
+    tabAbout.appendChild(h('p',{class:'snote',text:t}));
     if(n===1){
       var lk=[];
       if(!S.lite)lk.push(h('button',{class:'slink',type:'button',onclick:function(){var k=view;closeSheet();setTimeout(function(){tourStart(k)},260)}},[T.tourMore+' \u203a']));
       lk.push(h('button',{class:'slink',type:'button',onclick:openHelp,text:T.howTitle+' \u203a'}));
-      p.appendChild(h('p',{class:'snote slinks slrow'},lk));
-      if(!S.lite)p.appendChild(h('p',{class:'snote tourhint',text:T.tourHint}));
+      tabAbout.appendChild(h('p',{class:'snote slinks slrow'},lk));
+      if(!S.lite)tabAbout.appendChild(h('p',{class:'snote tourhint',text:T.tourHint}));
     }
   });
-  var sbSw=h('button',{class:'slink',type:'button',role:'switch','aria-checked':String(S.selbar!==false),onclick:function(){
-    S.selbar=!(S.selbar!==false);persist();sbHide();
-    sbSw.textContent=(S.selbar?T.selbarOn:T.selbarOff);sbSw.setAttribute('aria-checked',String(S.selbar));
-  }});sbSw.textContent=(S.selbar!==false?T.selbarOn:T.selbarOff);
-  p.appendChild(drawer('backup',T.backup,bk));
+  bk.forEach(function(e){tabBk.appendChild(e)});
   var advK=[];
   if(typeof syncDrawer!=='undefined'&&syncDrawer)advK.push(syncDrawer);
-  advK.push(drawer('wx',T.wxTitle,wk));
-  advK.push(h('p',{class:'snote slinks'},[h('button',{class:'slink',type:'button',onclick:function(){setLite(!S.lite)}},[(S.lite?T.liteOff:T.liteGo)+' \u203a'])]));
-  advK.push(h('p',{class:'snote slinks'},[sbSw]));
-  var advD=drawer('adv',T.advTitle,advK);
-  advD.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
-  p.appendChild(advD);
+  advK.push(bsec('wx',T.wxTitle,wk));
+  function onOff(on,fn){
+    return h('div',{class:'seg wxseg'},[true,false].map(function(v){return h('button',{type:'button',text:v?T.wxOnL:T.wxOffL,'aria-pressed':String(!!on===v),onclick:function(e){var sg=e.currentTarget.parentNode,cur=sg.children[0].getAttribute('aria-pressed')==='true';if(cur!==v)fn(v,sg)}})}));
+  }
+  advK.push(bsec('lite',T.liteMode,[onOff(S.lite,function(v){setLite(v)})]));
+  advK.push(bsec('sb',T.selbarT,[onOff(S.selbar!==false,function(v,seg){
+    S.selbar=v;persist();sbHide();
+    [].forEach.call(seg.children,function(b,i){b.setAttribute('aria-pressed',String((i===0)===v))});
+  })]));
+  advK.forEach(function(e){tabBeta.appendChild(e)});
+  var TABS=[['about',T.about,tabAbout],['backup',T.backup,tabBk],['beta',T.advTitle,tabBeta]];
+  if(!TABS.some(function(t){return t[0]===settab}))settab='about';
+  var tbar=h('div',{class:'stabs',role:'tablist'}),tbtn={};
+  function showTab(k){
+    settab=k;
+    TABS.forEach(function(t){var on=t[0]===k;t[2].hidden=!on;tbtn[t[0]].setAttribute('aria-selected',String(on));tbtn[t[0]].tabIndex=on?0:-1});
+  }
+  TABS.forEach(function(t){
+    tbtn[t[0]]=h('button',{class:'stab'+(t[0]==='beta'&&S.syncOn&&S.dirty&&!syncBusy?' pend':''),'data-k':t[0],type:'button',role:'tab',text:t[1],onclick:function(){showTab(t[0])}});
+    tbar.appendChild(tbtn[t[0]]);
+  });
+  p.appendChild(tbar);
+  TABS.forEach(function(t){p.appendChild(t[2])});
+  showTab(settab);
   p.appendChild(h('p',{class:'snote acredit'},[T.credit[0],h('a',{href:'https://www.instagram.com/kaybid/',target:'_blank',rel:'noopener noreferrer',text:'@kaybid'}),T.credit[1]]));
   showSheet(p,true);
 }
-document.getElementById('gear').addEventListener('click',openSettings);
+document.getElementById('gear').addEventListener('click',function(){settab='about';openSettings()});
 document.getElementById('pinBtn').addEventListener('click',openPins);
 document.getElementById('backBtn').addEventListener('click',function(){go(view,today())});
 
