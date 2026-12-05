@@ -1090,7 +1090,7 @@ select option:disabled{color:var(--ink-faint)}
 .nimc .nimi{display:grid}.nimc svg{width:13px;height:13px;display:block}
 .imghost{position:fixed;left:0;top:0;z-index:2700;width:56px;height:56px;object-fit:cover;border-radius:10px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3);border:2px solid #fff;opacity:.95}
 body.imdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
-.imv{position:fixed;inset:0;z-index:2600;background:rgba(12,12,14,.66);display:grid;place-items:center;padding:16px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.imv{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);box-sizing:border-box;z-index:2600;background:rgba(12,12,14,.66);display:grid;place-items:center;padding:16px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .imv .imc{display:flex;flex-direction:column;align-items:center;max-width:min(92vw,480px);max-height:100%}
 .imv img{display:block;max-width:100%;max-height:min(68vh,480px);width:auto;height:auto;border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:zoom-out;-webkit-user-drag:none;user-select:none}
 .imv .imz{max-width:100%;border-radius:12px;line-height:0}
@@ -1099,7 +1099,23 @@ body.imdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .imv.imzoom .imz::-webkit-scrollbar{display:none}
 .imv.imzoom img{max-width:none;max-height:none;cursor:zoom-out;border-radius:0}
 .imv img{cursor:zoom-in}
-.imv .imbt{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.imv .imbt{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex:none}
+.imv .imcm{width:100%;margin-top:12px}
+.imv .imcm[hidden]{display:none}
+.imv .imcmt,.imv .imcmv{display:block;width:100%;box-sizing:border-box;margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:400 15px/1.4 var(--sans);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;border:0;outline:0;resize:none}
+.imv .imcmt{-webkit-text-fill-color:#fff;caret-color:#fff;max-height:150px}
+.imv .imcmt::placeholder{color:rgba(255,255,255,.55);-webkit-text-fill-color:rgba(255,255,255,.55)}
+.imv .imcmt:focus{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.imv .imcmv{cursor:text}.imv .imcmv[hidden]{display:none}
+.imv .imcmv a{color:#bcd4ff}
+.imv .imcmv mark.hl{background:rgba(255,205,40,.45);color:#fff}
+.imv .imb.imcmb{position:relative}.imv .imb.imcmb[aria-pressed=true]{background:rgba(255,255,255,.34)}
+.imv .imb.imcmb.has::after{content:'';position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#7fb0ff}
+.imv.cmopen .imc{overflow-y:auto;overscroll-behavior:contain}
+.imv.cmopen img{max-height:min(40vh,340px)}
+.imv.cmfoc{padding-bottom:52px}
+body:has(.imv) .selbar{z-index:2700}
+body:has(.imv) .mkmir{z-index:2650}
 .imv .imcnt{min-width:34px;text-align:center;color:#fff;font:500 13px/1 var(--sans);opacity:.85}
 .imv .imb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
 .imv .imb svg{width:19px;height:19px;display:block}
@@ -1124,6 +1140,9 @@ body.imdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .syncico.hd.pend::after{content:'';position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--sheet)}
 .syncico.hd.spin svg{animation:syncspin 1s linear infinite}
 .icobox{display:flex;gap:6px;flex:none}
+.icobox2{display:none}
+@media(max-width:600px){.phg>.icobox,.phg>.phsep{display:none}.srow2.hasico{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto}.icobox2{display:flex;gap:6px}.icobox2 .fsbtn{width:40px;height:100%;min-height:40px;border-radius:12px;background:none;box-shadow:inset 0 0 0 1px var(--rule-strong)}.icobox2 .fsbtn:hover{background:var(--chip)}.icobox2 .fsbtn svg{width:19px;height:19px}}
+@media(max-width:340px){.srow2.hasico{gap:6px}.icobox2{gap:4px}.icobox2 .fsbtn{width:34px}}
 .phg .icobox{gap:3px}.phg .icobox .fsbtn{width:30px;height:32px;border-radius:10px}.phg .icobox .fsbtn svg{width:18px;height:18px}
 .phsep{flex:none;width:1px;height:20px;margin:0 6px 0 5px;background:var(--rule-strong)}
 .icorow{display:flex;justify-content:flex-end;padding:4px 0 6px}
@@ -1453,7 +1472,7 @@ var TX={
     askCopyT:'Yedeği metin olarak kopyalayın',askCopyB:'Aynı yedek, dosya yerine <b>metin</b> olarak panoya kopyalanır; bir yere yapıştırıp saklayabilirsiniz. Defterde bir şey değişmez.',askCopyGo:'Metni kopyalayın',
     askRestT:'Yapıştırdığınız metinden yükleyin',askRestB:'Kopyaladığınız yedek metnini yapıştıracağınız bir kutu açılır. Yüklenirse <b>mevcut defterinizin yerine geçer</b>; önce otomatik kopya alınır.',askRestGo:'Kutuyu açın',
     askFileT:'Yedek dosyasından yükleyin',askFileB:'Daha önce kaydettiğiniz yedek dosyasını seçersiniz. Yüklenirse <b>mevcut defterinizin yerine geçer</b>; önce otomatik kopya alınır.',askFileGo:'Dosya seçin',pasteHere:'Yedek metnini yapıştırın',
-    restoreBtn:'Yapıştırın',restoreGo:'Yükleyin',confirmRestore:'Mevcut defterinizin yerine geçecek. Onaylayın',restoreFile:'Yükleyin',imgAdd:'Görsel ekleyin',imgOpen:'Görseli açın',imgDel:'Görseli silin',imgDelSure:'Silmek için tekrar dokunun',imgFull:'Defterde yer doldu; görsel eklenemedi. Önce birkaç görseli silin.',imgMax:'Bir nota en fazla 10 görsel eklenir.',imgBad:'Bu dosya görsel olarak okunamadı.',imgDrop:'Görseli buraya bırakın',xferTitle:'Başka bir adresten veri alın',xferNote:'Adres değiştirdiyseniz, eski adresteki defterinizi buraya taşıyın. Eski adres bu sürüme güncellenmiş olmalı; açılan pencerede “Gönderin”e dokunmanız yeterli.',xferBtn:'Verileri alın',xferWait:'Eski adres açıldı, orada onaylayın…',xferNoWin:'Pencere açılamadı. Bu siteye açılır pencere izni verin.',xferDenied:'Eski adreste gönderim onaylanmadı.',xferTimeout:'Eski adresten yanıt gelmedi. Orası güncel sürümde mi?',xferBadUrl:'Adres geçerli değil.',xferSame:'Bu zaten bu adres; başka bir adres yazın.',xferGot:'{a} satır, {b} not bulundu.',xferApply:'Bu cihaza yükleyin',xferHead:'Veri aktarımı',xferWaitOld:'İstek bekleniyor…',xferAsk:'{o} adresi bu defterdeki verileri istiyor. Göndermek istiyor musunuz?',xferSend:'Gönderin',xferNo:'Vazgeçin',xferSentOk:'Gönderildi. Bu pencereyi kapatabilirsiniz.',xferNoOpener:'Bu pencere başka bir Yarın Defteri sayfasından açılmadı. Yeni adresteki Ayarlar → Yedek bölümünden başlatın.',xferClose:'Defteri açın',
+    restoreBtn:'Yapıştırın',restoreGo:'Yükleyin',confirmRestore:'Mevcut defterinizin yerine geçecek. Onaylayın',restoreFile:'Yükleyin',imgAdd:'Görsel ekleyin',imgOpen:'Görseli açın',imgCm:'Yorum ekleyin',imgCmPh:'Görsele yorum yazın…',imgDel:'Görseli silin',imgDelSure:'Silmek için tekrar dokunun',imgFull:'Defterde yer doldu; görsel eklenemedi. Önce birkaç görseli silin.',imgMax:'Bir nota en fazla 10 görsel eklenir.',imgBad:'Bu dosya görsel olarak okunamadı.',imgDrop:'Görseli buraya bırakın',xferTitle:'Başka bir adresten veri alın',xferNote:'Defteriniz eski bir adreste kaldıysa buraya taşıyabilirsiniz. Yalnızca aynı cihazda ve aynı tarayıcıda çalışır: eski adres açılır, orada “Gönderin”e dokunursunuz. Başka bir cihazdan taşımak için Kaydedin ve Yükleyin’i kullanın.',xferBtn:'Verileri alın',xferWait:'Eski adres açıldı, orada onaylayın…',xferNoWin:'Pencere açılamadı. Bu siteye açılır pencere izni verin.',xferDenied:'Eski adreste gönderim onaylanmadı.',xferTimeout:'Eski adresten yanıt gelmedi. Orası güncel sürümde mi?',xferBadUrl:'Adres geçerli değil.',xferSame:'Bu zaten bu adres; başka bir adres yazın.',xferGot:'{a} satır, {b} not bulundu.',xferApply:'Bu cihaza yükleyin',xferHead:'Veri aktarımı',xferWaitOld:'İstek bekleniyor…',xferAsk:'{o} adresi bu defterdeki verileri istiyor. Göndermek istiyor musunuz?',xferSend:'Gönderin',xferNo:'Vazgeçin',xferSentOk:'Gönderildi. Bu pencereyi kapatabilirsiniz.',xferNoOpener:'Bu pencere başka bir Yarın Defteri sayfasından açılmadı. Yeni adresteki Ayarlar → Yedek bölümünden başlatın.',xferClose:'Defteri açın',
     restored:'Yedek yüklendi',nbN:'not',safeTitle:'Otomatik yedekler',safeNote:'Bu cihazdaki veri, üzerine yazılmadan önce otomatik saklanır (son 3 kopya).',safeGo:'Geri yükleyin',safeWhy:{pull:'Drive’dan güncellemeden önce',drive:'Drive’daki sürüm',restore:'Yedek yüklemeden önce',undo:'Geri yüklemeden önce'},syncWarn:'Değişiklikler henüz Drive’a yüklenmedi · Şimdi yükleyin',bad:'Yedek okunamadı',copied:'Kopyalandı',saved:'Kaydedildi',
     noStore:'Bu tarayıcı kayıt tutmuyor, yedek almayı unutmayın.',close:'Kapatın',size:'Yazı boyutu',order:'Yıl sırası',fwd:'Ocak → Aralık',rev:'Aralık → Ocak',past:'Geçmiş aylar',noteDel:'Notu silin',noteAdd:'Not ekleyin',noteEdit:'Notu düzenleyin',weekof:'haftası',
     check:'Yaptım',more:'Seçenekler',prev:'Önceki',next:'Sonraki',pick:'Tarih seçin',
@@ -1588,7 +1607,7 @@ var TX={
     askCopyT:'Copy the backup as text',askCopyB:'The same backup is copied to the clipboard as <b>text</b> instead of a file, so you can paste it somewhere to keep. Nothing changes in your notebook.',askCopyGo:'Copy the text',
     askRestT:'Restore from pasted text',askRestB:'A box opens where you paste the backup text you copied. If loaded, it <b>replaces your current notebook</b>; an automatic copy is made first.',askRestGo:'Open the box',
     askFileT:'Restore from a backup file',askFileB:'You pick a backup file you saved earlier. If loaded, it <b>replaces your current notebook</b>; an automatic copy is made first.',askFileGo:'Choose a file',pasteHere:'Paste backup text',
-    restoreBtn:'Paste',restoreGo:'Load',confirmRestore:'This replaces your current notebook. Confirm',restoreFile:'Upload',imgAdd:'Add an image',imgOpen:'Open the image',imgDel:'Delete the image',imgDelSure:'Tap again to delete',imgFull:'The notebook is full; the image was not added. Delete a few images first.',imgMax:'A note holds up to 10 images.',imgBad:'This file could not be read as an image.',imgDrop:'Drop the image here',xferTitle:'Bring data from another address',xferNote:'If you changed the address, move your notebook from the old one to here. The old address must be on this version; just tap \u201cSend\u201d in the window that opens.',xferBtn:'Bring the data',xferWait:'The old address opened, confirm there\u2026',xferNoWin:'The window could not open. Allow pop-ups for this site.',xferDenied:'Sending was not confirmed at the old address.',xferTimeout:'No answer from the old address. Is it on the latest version?',xferBadUrl:'That address is not valid.',xferSame:'This is the same address; enter a different one.',xferGot:'{a} lines, {b} notes found.',xferApply:'Load onto this device',xferHead:'Data transfer',xferWaitOld:'Waiting for the request\u2026',xferAsk:'{o} is asking for the data in this notebook. Send it?',xferSend:'Send',xferNo:'Cancel',xferSentOk:'Sent. You can close this window.',xferNoOpener:'This window was not opened from another Yarın Defteri page. Start from Settings \u2192 Backup at the new address.',xferClose:'Open the notebook',
+    restoreBtn:'Paste',restoreGo:'Load',confirmRestore:'This replaces your current notebook. Confirm',restoreFile:'Upload',imgAdd:'Add an image',imgOpen:'Open the image',imgCm:'Add a comment',imgCmPh:'Write a comment on this image…',imgDel:'Delete the image',imgDelSure:'Tap again to delete',imgFull:'The notebook is full; the image was not added. Delete a few images first.',imgMax:'A note holds up to 10 images.',imgBad:'This file could not be read as an image.',imgDrop:'Drop the image here',xferTitle:'Bring data from another address',xferNote:'If your notebook stayed on an old address, you can bring it here. It only works on the same device and in the same browser: the old address opens and you tap \u201cSend\u201d there. To move data from another device, use Save and Upload.',xferBtn:'Bring the data',xferWait:'The old address opened, confirm there\u2026',xferNoWin:'The window could not open. Allow pop-ups for this site.',xferDenied:'Sending was not confirmed at the old address.',xferTimeout:'No answer from the old address. Is it on the latest version?',xferBadUrl:'That address is not valid.',xferSame:'This is the same address; enter a different one.',xferGot:'{a} lines, {b} notes found.',xferApply:'Load onto this device',xferHead:'Data transfer',xferWaitOld:'Waiting for the request\u2026',xferAsk:'{o} is asking for the data in this notebook. Send it?',xferSend:'Send',xferNo:'Cancel',xferSentOk:'Sent. You can close this window.',xferNoOpener:'This window was not opened from another Yarın Defteri page. Start from Settings \u2192 Backup at the new address.',xferClose:'Open the notebook',
     restored:'Backup restored',nbN:'notes',safeTitle:'Automatic copies',safeNote:'The data on this device is kept automatically before it can be overwritten (last 3 copies).',safeGo:'Restore',safeWhy:{pull:'Before updating from Drive',drive:'Version in Drive',restore:'Before restoring a backup',undo:'Before restoring'},syncWarn:'Changes are not uploaded to Drive yet · Upload now',bad:'Could not read backup',copied:'Copied',saved:'Saved',
     noStore:'This browser is not saving anything. Remember to back up.',close:'Close',size:'Text size',order:'Year order',fwd:'Jan → Dec',rev:'Dec → Jan',past:'Past months',noteDel:'Delete note',noteAdd:'Add note',noteEdit:'Edit note',weekof:'week of',
     check:'Done',more:'Options',prev:'Previous',next:'Next',pick:'Pick a date',
@@ -1743,6 +1762,7 @@ function cleanIm(a){
     if(!x||typeof x.th!=='string'||x.th.indexOf(IM_PRE)!==0||x.th.length>40000)return;
     var r={id:(typeof x.id==='string'&&x.id)?x.id.slice(0,24):uid(),th:x.th};
     if(typeof x.d==='string'&&x.d.indexOf(IM_PRE)===0&&x.d.length<=400000)r.d=x.d;
+    if(typeof x.c==='string'&&x.c.trim())r.c=x.c.slice(0,600);
     o.push(r);
   });
   return o.length?o:null;
@@ -1833,7 +1853,7 @@ function realItems(){return S.items.filter(function(x){return !x._tour})}
 /* ---- safety copies: before anything on this device can be overwritten, keep the last few versions ---- */
 var SAFE_KEY=STORE+'.safe',lastSafeAt=0;
 function safeList(){try{var a=JSON.parse(localStorage.getItem(SAFE_KEY)||'[]');return Array.isArray(a)?a.slice(0,3):[]}catch(e){return []}}
-function imLite(a){return a.map(function(x){if(!x.im)return x;var c={};for(var k in x)c[k]=x[k];c.im=x.im.map(function(m){return {id:m.id,th:m.th}});return c})}
+function imLite(a){return a.map(function(x){if(!x.im)return x;var c={};for(var k in x)c[k]=x[k];c.im=x.im.map(function(m){var q={id:m.id,th:m.th};if(m.c)q.c=m.c;return q});return c})}
 function safeSnap(){var nb=realNb();nb.notes=imLite(nb.notes);return {items:imLite(realItems()),pins:S.pins,nb:nb,projects:S.projects,ds:S.decadeStart}}
 function safeHas(d){return !!(d&&((d.items&&d.items.length)||(d.pins&&d.pins.length)||(d.projects&&d.projects.length)||(d.nb&&((d.nb.notes||[]).length||(d.nb.tabs||[]).length))))}
 function safeSave(why,d){
@@ -3744,7 +3764,7 @@ function openPins(){
       h('button',{type:'button',class:'pi',onmousedown:function(e){e.preventDefault()},onclick:bul.chk,'aria-label':T.check2,html:'<span>☐</span>'}),
       fbBtn,hlBtn,stBtn,lkBtn,mvBtn,nbBtn])]);
     pvSync();
-    el.dataset.pid=c.id;
+    el.dataset.pid=c.id;el.setAttribute('data-nosel','');
     el.addEventListener('click',function(){
       var i=cards.indexOf(c);
       if(i>=0&&i!==act){blurNow();act=i;layout()}
@@ -5276,11 +5296,41 @@ function imView(owner,i,redo){
   var sure=false;
   var del=h('button',{type:'button',class:'imb dng','aria-label':T.imgDel,title:T.imgDel,html:TRASH_I});
   var cls=h('button',{type:'button',class:'imb','aria-label':T.close,title:T.close,html:X_I});
+  var CM_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a7.5 7.5 0 0 1-10.9 6.7L4 20l1.4-4.6A7.5 7.5 0 1 1 20.5 12z"/><path d="M8.5 10.5h7M8.5 14h4"/></svg>';
+  var cmb=h('button',{type:'button',class:'imb imcmb','aria-label':T.imgCm,title:T.imgCm,'aria-pressed':'false',html:CM_I});
+  var cmt=h('textarea',{class:'imcmt',rows:'2',maxlength:'600',spellcheck:'false',placeholder:T.imgCmPh,'aria-label':T.imgCm,enterkeyhint:'done'});
+  var cmv=h('div',{class:'imcmv',tabindex:'0',role:'button','aria-label':T.imgCm});
+  var cmbox=h('div',{class:'imcm'},[cmt,cmv]);cmbox.hidden=true;
+  var cmOpen=false;
+  function cmFit(){cmt.style.height='auto';cmt.style.height=Math.min(cmt.scrollHeight+2,150)+'px'}
+  function cmPaint(){/* formatted read view when the field is not being edited */
+    var v=cmt.value;
+    if(v.trim()&&document.activeElement!==cmt){renderRich(cmv,v);cmv.hidden=false;cmt.hidden=true}
+    else{cmv.hidden=true;cmt.hidden=false}
+  }
+  function cmSet(o,focus){
+    cmOpen=o;cmbox.hidden=!o;box.classList.toggle('cmopen',o);cmb.setAttribute('aria-pressed',String(o));
+    if(o){cmPaint();if(focus){cmv.hidden=true;cmt.hidden=false;cmFit();try{cmt.focus()}catch(x){}}else if(!cmt.hidden)cmFit()}
+    else{try{cmt.blur()}catch(x){}}
+    if(!o)box.classList.remove('cmfoc');
+  }
+  cmb.addEventListener('click',function(e){e.stopPropagation();cmSet(!cmOpen,!cmOpen)});
+  cmt.addEventListener('input',function(){
+    var x=list[i];if(!x)return;
+    var v=cmt.value;if(v.trim())x.c=v.slice(0,600);else delete x.c;
+    cmb.classList.toggle('has',!!x.c);cmFit();queueSave();
+  });
+  cmt.addEventListener('focus',function(){box.classList.add('cmfoc')});
+  cmt.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===cmt)return;box.classList.remove('cmfoc');if(cmOpen)cmPaint()},120)});
+  cmv.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))return;e.stopPropagation();cmv.hidden=true;cmt.hidden=false;cmFit();try{cmt.focus()}catch(x){}});
+  cmv.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();cmv.click()}});
+  cmbox.addEventListener('click',function(e){e.stopPropagation()});
   function show(){
     list=owner.im||[];if(!list.length){close();return}
     if(i>=list.length)i=list.length-1;
     var x=list[i];setZoom(false);img.src=x.d||x.th;cnt.textContent=list.length>1?(i+1)+' / '+list.length:'';
     prv.hidden=nxt.hidden=list.length<2;
+    cmt.value=x.c||'';cmb.classList.toggle('has',!!x.c);cmSet(!!x.c,false);
     sure=false;del.classList.remove('sure');del.setAttribute('aria-label',T.imgDel);del.title=T.imgDel;
   }
   function canZoom(){return img.naturalWidth>img.clientWidth+6||img.naturalHeight>img.clientHeight+6}
@@ -5295,8 +5345,8 @@ function imView(owner,i,redo){
   function step(d){if(list.length>1){i=(i+d+list.length)%list.length;show()}}
   function key(e){
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
-    else if(e.key==='ArrowRight'){e.preventDefault();step(1)}
-    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+    else if(e.key==='ArrowRight'&&e.target!==cmt){e.preventDefault();step(1)}
+    else if(e.key==='ArrowLeft'&&e.target!==cmt){e.preventDefault();step(-1)}
   }
   var pan=null,moved=false;
   imz.addEventListener('mousedown',function(e){if(!zoomed||e.button!==0)return;pan={x:e.clientX,y:e.clientY,l:imz.scrollLeft,t:imz.scrollTop};moved=false;e.preventDefault()});
@@ -5326,7 +5376,7 @@ function imView(owner,i,redo){
   var tx=null;
   box.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
   box.addEventListener('touchend',function(e){if(zoomed||tx===null||!e.changedTouches.length)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
-  box.appendChild(h('div',{class:'imc'},[imz,h('div',{class:'imbt'},[del,prv,cnt,nxt,cls])]));
+  box.appendChild(h('div',{class:'imc'},[imz,cmbox,h('div',{class:'imbt'},[del,cmb,prv,cnt,nxt,cls])]));
   document.addEventListener('keydown',key,true);
   document.body.appendChild(box);show();
   try{cls.focus({preventScroll:true})}catch(x){}
@@ -5590,7 +5640,7 @@ function syncBtnUpdate(){
   syncWarnUpdate();
   var on=!!(SYNC_OK&&S.syncOn&&S.dirty&&!syncBusy);
   var g=document.getElementById('gear');if(g)g.classList.toggle('pend',on);
-  [].forEach.call(document.querySelectorAll('.bhead[data-k="sync"],.stab[data-k="set"],.sbtn[data-k="syncgo"]'),function(d){d.classList.toggle('pend',on)});
+  [].forEach.call(document.querySelectorAll('.dhead[data-k="sync"],.stab[data-k="set"],.sbtn[data-k="syncgo"]'),function(d){d.classList.toggle('pend',on)});
   var si=document.getElementById('syncIco');if(si){si.classList.toggle('pend',on);si.classList.toggle('spin',!!(syncBusy&&syncSpin))}
 }
 function setStatus(){var e=document.getElementById('syncStatus');if(e)e.textContent=syncStatusText();syncBtnUpdate()}
@@ -6160,7 +6210,15 @@ function openHelp(){
       if(o){accs=accs.filter(function(a){return a.btn.isConnected||a.btn===btn});accs.forEach(function(a){if(a.btn!==btn)a.close()})}
       btn.setAttribute('aria-expanded',String(o));pn.hidden=!o;
       if(o&&demo)dm=demo(),pn.appendChild(dm);else if(!o&&dm){dm.remove();dm=null}
-      if(o)setTimeout(function(){try{(dm||btn).scrollIntoView({block:dm?'center':'nearest',behavior:'smooth'})}catch(e){}},60);
+      if(o)setTimeout(function(){try{
+        var sc=btn.parentNode;while(sc&&sc!==document.body){var oy=getComputedStyle(sc).overflowY;if((oy==='auto'||oy==='scroll')&&sc.scrollHeight>sc.clientHeight+2)break;sc=sc.parentNode}
+        if(!sc||sc===document.body){btn.scrollIntoView({block:'start',behavior:'smooth'});return}
+        var cr=sc.getBoundingClientRect(),br=btn.getBoundingClientRect(),pr=pn.getBoundingClientRect();
+        var pad=10,d=0;
+        if(pr.bottom>cr.bottom-pad)d=pr.bottom-cr.bottom+pad;
+        if(br.top-d<cr.top+pad)d=br.top-cr.top-pad;
+        if(d)sc.scrollBy({top:d,behavior:'smooth'});
+      }catch(e){}},60);
     });
     return h('div',{class:'hx'},[btn,pn]);
   }
@@ -6262,7 +6320,7 @@ function openSettings(){
       sb.appendChild(h('button',{class:'sbtn'+(S.dirty&&!syncBusy?' pend':''),'data-k':'syncgo',type:'button',text:T.syncNow,onclick:function(){syncNow(false)}}));
       sb.appendChild(h('button',{class:'sbtn',type:'button',text:T.disconnect,onclick:syncOff}));
     }
-    sk.push(sb);var syncDrawer=bsec('sync',T.sync,sk);syncDrawer.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
+    sk.push(sb);var syncDrawer=drawer('sync',T.sync,sk);syncDrawer.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
   }
   function seg(l,name){return h('button',{type:'button',text:name,'aria-pressed':String(S.lang===l),onclick:function(){if(S.lang!==l)setLang(l)}})}
   var fe=document.documentElement,fsOK=!!(fe.requestFullscreen||fe.webkitRequestFullscreen);
@@ -6271,23 +6329,27 @@ function openSettings(){
   var langCell=h('div',{class:'scell lang'},[h('div',{class:'seg'},[seg('tr','TR'),seg('en','EN')])]);
   var icoBox=h('div',{class:'icobox'}),icoSep=h('span',{class:'phsep','aria-hidden':'true'});
   var dark=isDark();
-  icoBox.appendChild(h('button',{class:'fsbtn thm',type:'button','aria-label':dark?T.themeLight:T.themeDark,title:dark?T.themeLight:T.themeDark,html:dark?SUN_I:MOON_I,onclick:function(){
-    S.theme=dark?'light':'dark';applyTheme();persist();openSettings();
-  }}));
   var showFs=!standaloneApp&&fsOK;
-  if(showFs){
-    var inFs=fsNow();
-    icoBox.appendChild(h('button',{class:'fsbtn',type:'button','aria-label':T.fs,title:T.fs,'aria-pressed':String(inFs),
-      html:inFs?FS_OFF:FS_ON,onclick:function(){
-        if(fsNow()){
-          try{var ex=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(ex&&ex.then)ex.then(openSettings,function(){})}catch(e){}
-          return;
-        }
-        var rq=(fe.requestFullscreen||fe.webkitRequestFullscreen).call(fe);
-        var done=function(){closeSheet()},fail=function(){toast(T.fsFail)};
-        if(rq&&rq.then)rq.then(done,fail);else setTimeout(function(){fsNow()?done():fail()},250);
-      }}));
+  function fillIco(box){
+    box.appendChild(h('button',{class:'fsbtn thm',type:'button','aria-label':dark?T.themeLight:T.themeDark,title:dark?T.themeLight:T.themeDark,html:dark?SUN_I:MOON_I,onclick:function(){
+      S.theme=dark?'light':'dark';applyTheme();persist();openSettings();
+    }}));
+    if(showFs){
+      var inFs=fsNow();
+      box.appendChild(h('button',{class:'fsbtn',type:'button','aria-label':T.fs,title:T.fs,'aria-pressed':String(inFs),
+        html:inFs?FS_OFF:FS_ON,onclick:function(){
+          if(fsNow()){
+            try{var ex=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(ex&&ex.then)ex.then(openSettings,function(){})}catch(e){}
+            return;
+          }
+          var rq=(fe.requestFullscreen||fe.webkitRequestFullscreen).call(fe);
+          var done=function(){closeSheet()},fail=function(){toast(T.fsFail)};
+          if(rq&&rq.then)rq.then(done,fail);else setTimeout(function(){fsNow()?done():fail()},250);
+        }}));
+    }
   }
+  fillIco(icoBox);
+  var icoBox2=h('div',{class:'icobox icobox2'});fillIco(icoBox2);
   if(SYNC_OK){
     var sIco=h('button',{class:'syncico hd'+(S.syncOn&&S.dirty&&!syncBusy?' pend':'')+(syncBusy&&syncSpin?' spin':''),id:'syncIco',type:'button','aria-label':S.syncOn?T.syncNow:T.connect,title:S.syncOn?T.syncNow:T.connect,html:SYNC_I,onclick:function(){syncNow(false)}});
     xb0.parentNode.insertBefore(sIco,xb0);
@@ -6306,7 +6368,7 @@ function openSettings(){
   
   var archB=h('button',{class:'hopen',type:'button',onclick:function(){openArchive('arch')}},[h('span',{text:T.archive}),h('span',{html:ARCH_I})]);
   var trashB=h('button',{class:'hopen',type:'button',onclick:function(){openArchive('trash')}},[h('span',{text:T.trashS}),h('span',{html:TRASH_I})]);
-  p.appendChild(h('div',{class:'srow2 btnrow'},[archB,trashB]));
+  p.appendChild(h('div',{class:'srow2 btnrow hasico'},[archB,trashB,icoBox2]));
   var bk=[];
   bk.push(h('p',{class:'snote',text:T.backupNote}));
   if(!storageOK)bk.push(h('p',{class:'snote',text:T.noStore}));
@@ -6419,7 +6481,6 @@ function openSettings(){
       bcell(T.liteMode,'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17.5l-1.9-5.8L4.5 10l5.6-1.6z"/><path d="M18.5 16.5v3M17 18h3"/>',S.lite,function(v){setLite(v)})
     ])
   ]));
-  if(typeof syncDrawer!=='undefined'&&syncDrawer)advK.push(syncDrawer);
   advK.forEach(function(e){tabSet.appendChild(e)});
   (function(){
     var g=h('div',{class:'gbtns'});
@@ -6431,6 +6492,7 @@ function openSettings(){
     }
     tabSet.appendChild(g);
   })();
+  if(typeof syncDrawer!=='undefined'&&syncDrawer)tabSet.appendChild(syncDrawer);
   var TICO={about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>',backup:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
   var TABS=[['set',T.settings,tabSet],['backup',T.backup,tabBk],['about',T.about,tabAbout]];
   if(!TABS.some(function(t){return t[0]===settab}))settab='set';
@@ -6592,7 +6654,7 @@ function toPin(it){
   var text=parts.filter(Boolean).join('\n').slice(0,4000);
   if(!text.trim()){toast(T.pinNoRep);return}
   var note={id:uid(),text:text,tab:'',t:Date.now()},idx=S.items.indexOf(it);
-  if(it.im&&it.im.length)note.im=it.im.map(function(m){return {id:m.id,th:m.th,d:m.d}});
+  if(it.im&&it.im.length)note.im=it.im.map(function(m){var q={id:m.id,th:m.th,d:m.d};if(m.c)q.c=m.c;return q});
   if(rc)stash(it,'trash');else S.items.splice(idx,1);
   S.nb.notes.unshift(note);queueSave();render();
   toast(T.moved+' \u00b7 '+T.nb,{label:T.undo,fn:function(){
