@@ -4242,6 +4242,8 @@ function pageNb(){
       row.appendChild(h('div',{class:'atxt'},[atEl,h('div',{class:'am',text:meta})].concat(kids.slice(2))));
       row.appendChild(h('button',{class:'abtn ic anb'+(hasNote(it)?' has':''),type:'button','aria-label':T.note,title:T.note,html:NOTE,onclick:function(){openSheet(it)}}));
       row.appendChild(h('button',{class:'abtn',type:'button',text:T.putBack,onclick:function(){
+        var lb=origLabel(it),hasOrig=LAYERS.indexOf(it.ol)>=0&&typeof it.ok==='string';
+        if(hasOrig){unstash(it);render();toast(T.backed+(lb?' · '+lb:''));nbRedraw();return}
         var k=hereKey();delete it.ol;delete it.ok;delete it.dt;it.layer='day';it.key=k;queueSave();render();
         toast(T.backed+' · '+shortDate(pd(k)));nbRedraw();
       }}));
