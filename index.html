@@ -215,15 +215,15 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 .ncenter{display:flex;align-items:flex-start;justify-content:center;min-width:0}
 .ncenter .t{flex:1 1 auto;max-width:calc(300px*var(--hs))}
 .nslot.r{display:flex;justify-content:flex-end;width:36px;min-width:36px;position:relative}
-.rmbtn{position:absolute;right:3px;top:41px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;padding:0}
-.rmbtn[hidden]{display:none}
-.rmdot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--blue-soft,var(--blue))}
-.rmdot svg{width:16px;height:16px;display:block}
-.rmbtn.due .rmdot{background:var(--blue);color:var(--paper);box-shadow:none}
+.rmbtn{position:fixed;z-index:35;left:0;top:0;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.rmbtn[hidden]{display:none}.rmbtn:focus{outline:none}.rmbtn:focus-visible .rmdot{outline:2px solid var(--blue);outline-offset:2px}
+.rmbtn.drag{cursor:grabbing}.rmbtn.drag .rmdot{transform:scale(1.08)}
+.rmdot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--blue-soft,var(--blue)),0 3px 10px rgba(0,0,0,.2);transition:transform .15s}
+.rmdot svg{width:20px;height:20px;display:block}
+.rmbtn.due .rmdot{background:var(--blue);color:var(--paper);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .rmbtn.ring .rmdot{animation:rmring 1s ease 2}
 @keyframes rmring{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
-.lt-nav{position:relative}.lt-rm{position:absolute;right:4px;top:42px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue-soft,var(--blue))}
-.lt-rm[hidden]{display:none}.lt-rm.due{background:var(--blue);color:var(--paper);box-shadow:none}.lt-rm svg{width:16px;height:16px;display:block}
+.rmhide{margin-top:18px}
 .rmp .rmgo{cursor:pointer}.rmp .am.rmdue{color:var(--blue);font-weight:600}
 .rmp .arow .abtn{padding:8px 11px}
 .rmpop{min-width:250px}
@@ -770,7 +770,14 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .updp .uph{margin:22px 0 8px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .updp .upl{display:flex;flex-direction:column;gap:2px}
 .updp .upi{padding:10px 0;border-bottom:1px solid var(--rule)}
-.updp .upi b{display:block;font:600 15px/1.3 system-ui,sans-serif;color:var(--ink)}
+.updp .upi.wi{display:flex;gap:12px;align-items:flex-start}
+.updp .upx{min-width:0;flex:1 1 auto}
+.updp .upic{flex:none;width:32px;height:32px;margin-top:1px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--ink-soft)}
+.updp .upic svg{width:18px;height:18px;display:block}
+.updp .upic.rnd{border-radius:50%;background:var(--blue);color:var(--paper)}
+.updp .upi b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.updp .upi b .rpn{margin-left:0;font-weight:500}
+.updp .upi b{font:600 15px/1.3 system-ui,sans-serif;color:var(--ink)}
 .updp .upi p{margin:3px 0 0;font:400 13.5px/1.5 system-ui,sans-serif;color:var(--ink-soft)}
 .dhead.dlink::after{transform:rotate(-45deg);margin-top:-2px}
 .rpn{display:inline-flex;align-items:center;gap:3px;max-width:92px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:middle;margin-left:6px;font:500 10px/1.2 var(--ui,system-ui,sans-serif);color:var(--ink-soft);opacity:.85}
@@ -1051,16 +1058,13 @@ select option:disabled{color:var(--ink-faint)}
 .bhead{font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--blue);padding:16px 0 12px}
 .sbtn.pend::after{content:'';display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--blue);vertical-align:5px}
 .bhead.pend::after{content:'';display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--blue);vertical-align:middle}
-.bcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:16px 0 8px}
-.bcell{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;min-width:0;padding:12px 4px 12px;border-radius:14px;background:var(--chip);text-align:center}
-.bci{display:grid;place-items:center;color:var(--ink-soft)}
-.bct.hs{flex-direction:column;align-items:center;gap:2px}
-.bsub{font:500 10px/1 var(--sans);letter-spacing:.02em;color:var(--ink-faint)}
-.bctl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:auto}
-.bctl .bci svg{width:22px;height:22px}
-@media(max-width:380px){.bctl{gap:3px}.bctl .bci svg{width:20px;height:20px}.bcell{padding-left:2px;padding-right:2px}.bcell .bsw{width:36px;height:22px}.bcell .bsw::after{width:16px;height:16px}.bcell .bsw[aria-checked="true"]::after{transform:translateX(14px)}}
-.bct{flex:1 1 auto;display:flex;align-items:flex-start;justify-content:center;font:600 11.5px/1.2 var(--sans);color:var(--blue);overflow-wrap:break-word;hyphens:manual}
-@media(max-width:340px){.bctl{gap:2px}.bctl .bci svg{width:16px;height:16px}.bct{font-size:10.5px}.bcell{padding-left:2px;padding-right:2px}.bcell .bsw{width:32px;height:20px}.bcell .bsw::after{top:3px;left:3px;width:14px;height:14px}.bcell .bsw[aria-checked="true"]::after{transform:translateX(12px)}}
+.bcells{display:block;margin:14px 0 8px;padding:0 14px;border-radius:14px;background:var(--chip)}
+.bcell{display:flex;align-items:center;gap:12px;min-width:0;min-height:36px;padding:5px 0;border-bottom:1px solid var(--rule);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bcell:last-child{border-bottom:0}
+.bci{display:grid;place-items:center;flex:none;color:var(--ink-soft)}
+.bci svg{width:20px;height:20px}
+.bct{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font:600 13.5px/1.25 var(--sans);color:var(--blue);overflow-wrap:break-word}
+.bsub{font:500 11px/1 var(--sans);letter-spacing:.02em;color:var(--ink-faint)}
 .bsw{position:relative;flex:none;width:40px;height:24px;padding:0;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 20%,transparent);cursor:pointer;transition:background .2s}
 .bsw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--sheet);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
 .bsw[aria-checked="true"]{background:var(--blue)}.bsw[aria-checked="true"]::after{transform:translateX(16px)}
@@ -1510,7 +1514,7 @@ var TX={
     deleted:'Silindi',undo:'geri alın',moved:'Taşındı',archive:'Arşiv',arch:'Arşivleyin',archived:'Arşivlendi',trashT:'Çöp',archEmpty:'Arşivde madde yok.',trashEmpty:'Silinen madde yok.',archNote:'Arşivlenenler sayfalardan kalkar; Zamansız Notlar\u2019daki Arşiv sekmesiyle aynı yerdir.',trashNote:'Çöpteki maddeler 30 gün burada kalır, sonra kalıcı olarak silinir.',putBack:'Geri koyun',delForever:'Kalıcı silin',emptyTrash:'Çöpü boşaltın',emptySure:'Emin misiniz? Tekrar dokunun',backed:'Geri konuldu',hideDone:'Bitenleri gizleyin',hidS:'biten gizli',hideAgain:'Bitenleri gizleyin',hideDoneL:'Biten yok',
     settings:'Ayarlar',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek',
     backupNote:'Defteriniz bu tarayıcıda saklanır. Arada bir yedek alın.',
-    saveBackup:'Kaydedin',copyBackup:'Kopyalayın',aboutHow:'Nasıl Kullanılır',aboutTour:'Tura Başlayın',updTitle:'Güncellemeler',betaTag:'(beta)',betaNote:'Yarın Defteri erken aşamada (beta) bir tasarımdır: yeni özellikler eklenirken bazı şeyler değişebilir ya da aksayabilir. Verilerinizi arada Yedek sekmesinden kaydetmenizi öneririz.',updHint:'Yenilikler ve değişiklikler, yeniden eskiye.',howHint:'Her özelliği küçük canlı örneklerle anlatır.',askCancel:'Vazgeçin',
+    saveBackup:'Kaydedin',copyBackup:'Kopyalayın',aboutHow:'Nasıl Kullanılır',aboutTour:'Tura Başlayın',updTitle:'Güncellemeler',rmBubble:'Hatırlatıcı balonu',rmHide:'Balonu gizleyin',rmHideNote:'Ayarlar’dan yeniden açabilirsiniz.',rmHidden:'Balon gizlendi',rmHintOff:'Hatırlatıcı kuruldu, ama balon gizli',rmHintOn:'Açın',betaTag:'(beta)',betaNote:'Yarın Defteri erken aşamada (beta) bir tasarımdır: yeni özellikler eklenirken bazı şeyler değişebilir ya da aksayabilir. Verilerinizi arada Yedek sekmesinden kaydetmenizi öneririz.',updHint:'Yenilikler ve değişiklikler, yeniden eskiye.',howHint:'Her özelliği küçük canlı örneklerle anlatır.',askCancel:'Vazgeçin',
     askSaveT:'Yedeği dosya olarak kaydedin',askSaveB:'Defteriniz tek bir yedek dosyası olarak cihazınıza iner. Defterde bir şey değişmez.',askSaveGo:'Dosyayı kaydedin',
     askCopyT:'Yedeği metin olarak kopyalayın',askCopyB:'Aynı yedek, dosya yerine <b>metin</b> olarak panoya kopyalanır; bir yere yapıştırıp saklayabilirsiniz. Defterde bir şey değişmez.',askCopyGo:'Metni kopyalayın',
     askRestT:'Yapıştırdığınız metinden yükleyin',askRestB:'Kopyaladığınız yedek metnini yapıştıracağınız bir kutu açılır. Yüklenirse <b>mevcut defterinizin yerine geçer</b>; önce otomatik kopya alınır.',askRestGo:'Kutuyu açın',
@@ -1556,7 +1560,7 @@ var TX={
         ['Gününüzü planlayın','Bir satıra dokunun ve yazın. Enter yeni satır açar.\nSatırın içine [ ] yazarsanız her biri ayrı işaretlenen kutucuklar olur: “[ ] süt [ ] ekmek”. Kutucuğu basılı tutup sürükleyerek yerini değiştirirsiniz.\nYazıyı seçince klavyenin üstünde işaretçiler çıkar: {link} bağlantı, {bold} kalın, {hl} vurgu, {strike} üstü çizili, {box} kutucuk.\nSayfayı sağa sola kaydırarak günler arasında gezinebilirsiniz.'],
         ['Bu hafta içinde','Üstteki + satırı Bu hafta içinde, alttaki Bu ay içinde bölümüdür. Günü belli olmayan işleri buraya yazın ya da sürükleyin.\nİşinizi haftaya ya da aya erteleyebilir, daha geniş bir zaman aralığından yönetebilirsiniz.'],
         ['Tamamlayın, sürükleyin, taşıyın','Kutucuğa dokunun: iş tamam. Basılı tutup sürükleyin (bilgisayarda tıklayıp sürükleyin).\nBırakın: tarihin yanındaki {lr} oklara bırakırsanız bir gün ertelenir, alttaki Hafta, Ay, Yıl görünümlerine bırakırsanız o görünüme taşınır, en sağdaki Zamansız Notlar {nb} simgesine bırakırsanız nota dönüşür, altta beliren {trash} çöp kutusuna bırakırsanız silinir (alttaki “geri alın” ile vazgeçersiniz).'],
-        ['Not detayları','Üç noktaya {dots} dokunun, satırı detaylandırın: not yazın, tarih ve saat verin, tekrar kurun, çalar saat simgesiyle hatırlatıcı ekleyin (bugünse başlıkta küçük bir balon belirir), bağlantı ekleyin ya da silin.\nNotlu satırda üç nokta yerine {note} simgesi görünür. {img} ile görsel de ekleyebilirsiniz; bilgisayarda sürükleyip bırakın ya da yapıştırın. Görselli satırda simgenin köşesinde küçük turuncu bir nokta olur. Önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir.\nBir satıra bağlı alt maddelerde üç noktanın sonuncusu mavi yanar; açılan pencerede tarihin yanındaki {src} oku sizi bağlı olduğu satıra götürür.'],
+        ['Not detayları','Üç noktaya {dots} dokunun, satırı detaylandırın: not yazın, tarih ve saat verin, tekrar kurun, çalar saat simgesiyle hatırlatıcı ekleyin (bugünse ekranda sürükleyebileceğiniz küçük bir balon belirir), bağlantı ekleyin ya da silin.\nNotlu satırda üç nokta yerine {note} simgesi görünür. {img} ile görsel de ekleyebilirsiniz; bilgisayarda sürükleyip bırakın ya da yapıştırın. Görselli satırda simgenin köşesinde küçük turuncu bir nokta olur. Önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir.\nBir satıra bağlı alt maddelerde üç noktanın sonuncusu mavi yanar; açılan pencerede tarihin yanındaki {src} oku sizi bağlı olduğu satıra götürür.'],
         ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve şehrinizi seçin. Günün sıcaklığı yanında görünür; dokununca saat saat yağış özeti ve altında bir haftalık tahmin açılır.\nİsterseniz Ayarlar → Ayarlar sekmesinden kapatırsınız.'],
         ['Görünümler','Gün, Hafta, Ay, Yıl, 10 Yıl: aynı işe farklı ölçeklerden bakarsınız. En sağdaki {nb} simgesi Zamansız Notlar.\nBurası zamansız bir defter gibi çalışır.'],
         ['Hızlı notlar','Aklınıza geleni hemen yazmak için. Kartları sağa sola kaydırarak değiştirirsiniz.\nBir kartı göreve taşıyabilirsiniz.'],
@@ -1615,7 +1619,7 @@ var TX={
       ['Not sayfası','Satırın sağındaki ikon not sayfasını açar: başlık, madde listesi ve serbest bir not alanı. Maddeleri basılı tutup sürükleyerek sıralar, takvim ikonuyla tarih verirsiniz; tarihli madde o günün sayfasına da düşer. İlerleme (örneğin 2/5) başlığın yanında görünür. Biten maddeyi <b>Arşivlemek için buraya bırakın</b> alanına sürüklerseniz <b>Arşiv</b> bölümüne gider, ilerlemede sayılmaya devam eder. Not eklenen satırlarda üç nokta yerine not simgesi görünür.\nNot sayfasının altındaki <b>görsel ikonuyla</b> en çok 10 görsel eklersiniz; bilgisayarda masaüstünden sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz. Görseller küçültülerek defterin içine kaydedilir; yedeğe, senkrona ve şifreli sekmelere dahildir. Küçük önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir; <b>‹ ›</b> ya da kaydırmayla görseller arasında gezer, çöp ikonuna iki kez dokunarak silersiniz. Görselli satırda not simgesinin köşesinde küçük turuncu bir nokta olur.'],
       ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve bir kez şehrinizi seçin (ya da konumunuzu kullanın). Günün sıcaklığı tarihin yanında görünür; dokununca o günün özeti açılır: saat saat yağmur, kar ya da fırtına aralıkları, en yüksek, en düşük ve hissedilen sıcaklık, yağış, rüzgâr, UV, gün doğumu ve batımı. Başlıktaki şehir adına dokunarak şehri değiştirirsiniz; tarihin yanındaki <b>Git →</b> bağlantısı o günün sayfasını açar, orada plan yaparsınız. Aynı sayfanın altında <b>7 günlük tahmin</b> küçük kutular halinde yan yana durur (gün, ikon, en yüksek ve en düşük sıcaklık, yağış ihtimali); bir güne dokununca o günün özeti açılır. Yenile düğmesi tahmini günceller. Hafta sayfasında günlerin altında da görünür. Ayarlar penceresinin <b>Ayarlar</b> sekmesinde <b>Hava durumu</b> anahtarıyla kapatırsınız. Veri Open-Meteo’dan gelir; yalnızca şehrin koordinatı gönderilir, notlarınız hiçbir yere gitmez.'],
       ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız; adresi değiştirdiyseniz <b>Başka bir adresten veri alın</b> eski adresteki defteri onayınızla getirir); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 3 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz, <b>Çöp</b> sildiğiniz satırları geri koyar (çöptekiler 30 gün durur); <b>Ayarlar</b> sekmesindeki <b>Bitenleri gizleyin</b> anahtarı üstü çizili satırları saklar. <b>Ayarlar</b> sekmesindeki <b>Senkron</b> ile Google hesabınıza bağlanıp aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız; defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur, değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik olursa <b>Birleştirin</b> ikisini de tutar; Drive\u2019dan veri geldiğinde çıkan <b>geri alın</b> ile eski haline dönebilirsiniz. Gönderilmesi gereken bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; Senkron bölümünden <b>Senkronize edin</b> demeniz yeterli.'],
-      ['Tekrar ve hatırlatıcı','Üç noktaya dokunup <b>tekrar</b> ikonuyla görevi her hafta, her ay, her yıl, “her … günde bir” ya da haftanın seçtiğiniz günlerinde (örneğin hafta içi) tekrarlatırsınız; satırda küçük bir not görünür: “her hafta”, “3 günde bir”. Serinin bir satırının metnini değiştirince hepsi değişir.<br><br><b>Alarm ikonu</b> göreve tarih ve saat verir. Bugün için bir hatırlatıcı varsa başlıkta küçük yuvarlak bir balon belirir; dokununca liste açılır, bir satıra dokunmak sizi göreve götürür. <b>+1 sa</b> bir saat erteler, <b>Tamam</b> kapatır. Uygulama kapalıyken bildirim gelmez, açtığınızda balon sizi bekler.<br><br>Yenilikleri Ayarlar\u2019ın en altındaki <b>Güncellemeler</b> bağlantısında görürsünüz.'],
+      ['Tekrar ve hatırlatıcı','Üç noktaya dokunup <b>tekrar</b> ikonuyla görevi her hafta, her ay, her yıl, “her … günde bir” ya da haftanın seçtiğiniz günlerinde (örneğin hafta içi) tekrarlatırsınız; satırda küçük bir not görünür: “her hafta”, “3 günde bir”. Serinin bir satırının metnini değiştirince hepsi değişir.<br><br><b>Alarm ikonu</b> göreve tarih ve saat verir. Bugün için bir hatırlatıcı varsa ekranda küçük yuvarlak bir balon belirir; basılı tutup istediğiniz köşeye sürükleyebilirsiniz. Dokununca liste açılır, bir satıra dokunmak sizi göreve götürür; <b>Balonu gizleyin</b> balonu kaldırır, Ayarlar\u2019daki <b>Hatırlatıcı balonu</b> anahtarı geri açar. <b>+1 sa</b> bir saat erteler, <b>Tamam</b> kapatır. Uygulama kapalıyken bildirim gelmez, açtığınızda balon sizi bekler.<br><br>Yenilikleri Ayarlar\u2019ın en altındaki <b>Güncellemeler</b> bağlantısında görürsünüz.'],
     ],
     credit:['Ertelenebilir, verimli ve organize olmuş günler için ',' tarafından tasarlandı, Claude ile birlikte geliştirildi.'],
     dm:{dayRow:'dişçi',wkRow:'toplantı',yrRow:'pasaport',mvRow:'faturayı öde',open:'Açın',fold:'Daraltın',nt1:'süt',nt2:'ekmek',nt3:'zeytin',nt4:'peynir',nt5:'çay',ntT:'Alışveriş',imAdd:'Görsel ekleyin',p2Ti:'Telefon',p2Tx:'Ayşe 0532 000 00 00',p3Ti:'Fikir',p3Tx:'duvar için yeni kolaj',tr1:'eski liste',tr2:'hatalı not',ar1:'pasaport yenile',ar1m:'Yıl · Ocak',ar2:'sergi başvurusu',ar2m:'Ay · Mart',tab1:'Örnek',tab2:'Fikirler',tabN:'Sekme',clear:'Örnekleri silin',lockOn:'Kilitli: notların başlığı da sayısı da gizli.',lockOff:'Açık: notlar görünür. Dokununca yeniden kilitlenir.',nbTx:'duvar için yeni kolaj fikri',nbImgTx:'sergi için referanslar',nbLong:'Uzun bir not buraya sığmaz, bu yüzden dört satırda kısalır.\nİkinci satır.\nÜçüncü satır.\nDördüncü satır.\nBeşinci satır.\nAltıncı satır.',row:'metin yaz',boxes:'[ ] süt [ ] çay [ ] su',sample:'Örnek değerler',pPh:'Başlık',pTi:'Alışveriş',pTx:'süt\nekmek\nzeytin',moon:'Koyu yapın',sun:'Sarıya döndürün'},
@@ -1646,7 +1650,7 @@ var TX={
     deleted:'Deleted',undo:'undo',moved:'Moved',archive:'Archive',arch:'Archive',archived:'Archived',trashT:'Trash',archEmpty:'Nothing archived.',trashEmpty:'Nothing deleted.',archNote:'Archived items leave the pages; this is the same place as the Archive tab in Timeless Notes.',trashNote:'Items in the trash stay here for 30 days, then are removed for good.',putBack:'Put back',delForever:'Delete for good',emptyTrash:'Empty trash',emptySure:'Sure? Tap again',backed:'Put back',hideDone:'Hide done',hidS:'done hidden',hideAgain:'Hide done',hideDoneL:'No done items',
     settings:'Settings',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup',
     backupNote:'Your notebook is stored in this browser. A backup now and then is a good idea.',
-    saveBackup:'Save',copyBackup:'Copy',aboutHow:'How to Use',aboutTour:'Start the Tour',updTitle:'Updates',betaTag:'(beta)',betaNote:'Tomorrow\u2019s Notebook is an early-stage (beta) design: while new features are added, some things may change or break. We suggest saving your data from the Backup tab now and then.',updHint:'What is new and changed, newest first.',howHint:'Explains every feature with small live examples.',askCancel:'Cancel',
+    saveBackup:'Save',copyBackup:'Copy',aboutHow:'How to Use',aboutTour:'Start the Tour',updTitle:'Updates',rmBubble:'Reminder bubble',rmHide:'Hide the bubble',rmHideNote:'You can turn it back on in Settings.',rmHidden:'Bubble hidden',rmHintOff:'Reminder set, but the bubble is hidden',rmHintOn:'Show',betaTag:'(beta)',betaNote:'Tomorrow\u2019s Notebook is an early-stage (beta) design: while new features are added, some things may change or break. We suggest saving your data from the Backup tab now and then.',updHint:'What is new and changed, newest first.',howHint:'Explains every feature with small live examples.',askCancel:'Cancel',
     askSaveT:'Save the backup as a file',askSaveB:'Your notebook is downloaded to this device as a single backup file. Nothing changes in your notebook.',askSaveGo:'Save the file',
     askCopyT:'Copy the backup as text',askCopyB:'The same backup is copied to the clipboard as <b>text</b> instead of a file, so you can paste it somewhere to keep. Nothing changes in your notebook.',askCopyGo:'Copy the text',
     askRestT:'Restore from pasted text',askRestB:'A box opens where you paste the backup text you copied. If loaded, it <b>replaces your current notebook</b>; an automatic copy is made first.',askRestGo:'Open the box',
@@ -1692,7 +1696,7 @@ var TX={
         ['Plan your day','Tap a line and write. Enter opens a new line.\nType [ ] inside a line and each one becomes its own checkbox: “[ ] milk [ ] bread”. Hold a checkbox and drag to change its place.\nSelect some text and a bar of markers appears above the keyboard: {link} link, {bold} bold, {hl} highlight, {strike} strikethrough, {box} checkbox.\nSwipe the page left or right to browse between days.'],
         ['Sometime this week','The + line on top is Sometime this week, the one at the bottom is Sometime this month. Write tasks without a day here, or drag them in.\nYou can postpone a task to the week or the month, and manage it from a wider span of time.'],
         ['Done, drag, move','Tap the box: task done. Press and hold it, then drag (on a computer, click and drag).\nDrop it: on the arrows next to the date {lr} to postpone a day, on the Week, Month or Year view below to move it there, on the Timeless Notes {nb} icon at the far right to make it a note, or on the trash {trash} that appears at the bottom to delete it (\u201cundo\u201d at the bottom takes it back).'],
-        ['Note details','Tap the three dots {dots} to detail the line: write a note, give a date and time, set a repeat, add a reminder with the alarm icon (a small bubble appears in the header when it is due today), attach a link or delete.\nOn a line with a note a {note} icon replaces the three dots. You can add images with {img}; on a computer drag them in or paste. A line with an image gets a small orange dot on the icon. Tap a preview to enlarge it, tap again for full size.\nOn sub-items that belong to a line, the last of the three dots glows blue; in its sheet the {src} arrow next to the date takes you back to the line it belongs to.'],
+        ['Note details','Tap the three dots {dots} to detail the line: write a note, give a date and time, set a repeat, add a reminder with the alarm icon (a small bubble you can drag around appears on the screen when it is due today), attach a link or delete.\nOn a line with a note a {note} icon replaces the three dots. You can add images with {img}; on a computer drag them in or paste. A line with an image gets a small orange dot on the icon. Tap a preview to enlarge it, tap again for full size.\nOn sub-items that belong to a line, the last of the three dots glows blue; in its sheet the {src} arrow next to the date takes you back to the line it belongs to.'],
         ['Weather','Tap the small cloud next to the date and pick your city. The day\u2019s temperature shows beside it; tapping it opens an hour-by-hour rain summary with a one-week forecast below it.\nYou can turn it off in Settings → Settings tab.'],
         ['Views','Day, Week, Month, Year, 10 Yr: look at the same work at different scales. The {nb} icon at the far right is Timeless Notes.\nIt works like a timeless notebook.'],
         ['Quick notes','For things you want to jot down fast. Swipe the cards left and right to switch.\nA card can move to a task.'],
@@ -1751,7 +1755,7 @@ var TX={
       ['Note page','The icon at the right of a line opens its note page: a title, a list of items and a free note field. Hold an item to drag it into order, and give it a date with the calendar icon; a dated item also shows up on that day. Progress (for example 2/5) appears next to the title. Drag a finished item to <b>Drop here to archive</b> and it moves to the <b>Archive</b> section, still counted in the progress. Lines that have a note show a note icon instead of the three dots.\nWith the <b>image icon</b> under the note page you add up to 10 images; on a computer you can also drag them in from the desktop or paste with Ctrl+V. Images are shrunk and saved inside the notebook, so they are part of the backup, sync and locked tabs. Tap a small preview to enlarge it, tap again for full size; move between images with <b>‹ ›</b> or by swiping, and delete with two taps on the trash icon. A line with an image gets a small orange dot on its note icon.'],
       ['Weather','Tap the small cloud icon next to the date and pick your city once (or use your location). The day\u2019s temperature shows beside the date; tapping it opens that day\u2019s summary: hour-by-hour spans of rain, snow or storm, the high, low and feels-like temperature, rain, wind, UV, sunrise and sunset. Tap the city name at the top to change the city; the <b>Go →</b> link beside the date opens that day\u2019s page so you can plan it. The <b>7-day forecast</b> sits further down the same page as small side-by-side boxes (day, icon, high and low, chance of rain); tap a day to see its summary. The refresh button updates the forecast. It also shows under the days on the week page. In the <b>Settings</b> tab of the Settings window, the <b>Weather</b> switch turns it off. The data comes from Open-Meteo; only the city\u2019s coordinates are sent, your notes never leave your device.'],
       ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Upload</b> opens a backup file you brought from another device; if you changed the address, <b>Bring data from another address</b> fetches the notebook from the old one after you approve); the last 3 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived, <b>Trash</b> those you deleted (items in the trash stay for 30 days); The <b>Hide done</b> switch in the <b>Settings</b> tab tucks away crossed-out lines. With <b>Sync</b>, inside the <b>Settings</b> tab, you connect your Google account and use the same notebook on your phone and computer; it lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. If both devices changed things, <b>Merge</b> keeps both; after data arrives from Drive, <b>undo</b> takes you back. When something still needs sending, a small blue dot appears on the Settings icon; tap <b>Sync now</b> in the Sync section.'],
-      ['Repeat and reminders','Tap the three dots, then the <b>repeat</b> icon to repeat a task every week, month, year, \u201cevery \u2026 days\u201d or on the days of the week you pick (weekdays, for example); a small note shows on the line: \u201cevery week\u201d, \u201cevery 3 days\u201d. Editing the text of one line in a series changes them all.<br><br>The <b>alarm icon</b> gives a task a date and time. When a reminder is due today, a small round bubble appears in the header; tap it to open the list, and tap a row to jump to the task. <b>+1 h</b> postpones by an hour, <b>Done</b> dismisses it. No notification arrives while the app is closed; the bubble waits for you when you open it.<br><br>You can see what is new in the <b>Updates</b> link at the bottom of Settings.'],
+      ['Repeat and reminders','Tap the three dots, then the <b>repeat</b> icon to repeat a task every week, month, year, \u201cevery \u2026 days\u201d or on the days of the week you pick (weekdays, for example); a small note shows on the line: \u201cevery week\u201d, \u201cevery 3 days\u201d. Editing the text of one line in a series changes them all.<br><br>The <b>alarm icon</b> gives a task a date and time. When a reminder is due today, a small round bubble floats on the screen; press and drag it to any corner. Tap it to open the list, and tap a row to jump to the task; <b>Hide the bubble</b> removes it, and the <b>Reminder bubble</b> switch in Settings brings it back. <b>+1 h</b> postpones by an hour, <b>Done</b> dismisses it. No notification arrives while the app is closed; the bubble waits for you when you open it.<br><br>You can see what is new in the <b>Updates</b> link at the bottom of Settings.'],
     ],
     credit:['Designed for postponable, productive and organized days by ',', built together with Claude.'],
     dm:{dayRow:'dentist',wkRow:'meeting',yrRow:'passport',mvRow:'pay the bill',open:'Open',fold:'Collapse',nt1:'milk',nt2:'bread',nt3:'olives',nt4:'cheese',nt5:'tea',ntT:'Shopping',imAdd:'Add an image',p2Ti:'Phone',p2Tx:'Anna 555 000 00 00',p3Ti:'Idea',p3Tx:'new collage for the wall',tr1:'old list',tr2:'typo note',ar1:'renew passport',ar1m:'Year · January',ar2:'exhibition application',ar2m:'Month · March',tab1:'Sample',tab2:'Ideas',tabN:'Tab',clear:'Clear examples',lockOn:'Locked: the notes, their titles and their count are hidden.',lockOff:'Open: notes are visible. It locks again when you tap.',nbTx:'new collage idea for the wall',nbImgTx:'references for the exhibition',nbLong:'A long note does not fit here, so it folds to four lines.\nSecond line.\nThird line.\nFourth line.\nFifth line.\nSixth line.',row:'write text',boxes:'[ ] tea [ ] jam [ ] egg',sample:'Sample values',pPh:'Title',pTi:'Shopping',pTx:'milk\nbread\nolives',moon:'Make dark',sun:'Make yellow again'},
@@ -1885,14 +1889,14 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:o&&o.font==='hand'?'hand':'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:o&&o.font==='hand'?'hand':'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
   return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,yrev:false,hideDone:false,syncOn:false,syncEmail:'',syncRev:null,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
 }
 function persist(){
   clearTimeout(saveTimer);saveTimer=null;
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,lite:S.lite,selbar:S.selbar,hideDone:S.hideDone,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,lite:S.lite,selbar:S.selbar,hideDone:S.hideDone,rmOn:S.rmOn!==false,rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
 }
 function realItems(){return S.items.filter(function(x){return !x._tour})}
@@ -3559,7 +3563,7 @@ function render(){
   purgeTrash();ensureReps();syncProjects();hidN=0;doneN=0;
   var page=document.getElementById('page'),hold=document.getElementById('topHold');
   var pinB=document.getElementById('pinBtn'),gearB=document.getElementById('gear');
-  var rmB=rmBtnEl();hold.appendChild(pinB);hold.appendChild(gearB);hold.appendChild(rmB);
+  hold.appendChild(pinB);hold.appendChild(gearB);
   page.innerHTML='';
   page.appendChild({day:pageDay,week:pageWeek,month:pageMonth,year:pageYear,decade:pageDecade,nb:pageNb}[view]());
   /* only the main block (list / week / calendar / year card) slides on swipe; headings and quiet sections stay put */
@@ -3569,7 +3573,7 @@ function render(){
     if(pbn.length){var pc=h('div',{class:'pclip'}),pb=h('div',{id:'pbody'});pc.appendChild(pb);proot.insertBefore(pc,pbn[0]);for(var pi=0;pi<pbn.length;pi++)pb.appendChild(pbn[pi])}
   }
   var sl=page.querySelector('.nslot.l'),sr=page.querySelector('.nslot.r');
-  if(sl){sl.appendChild(pinB)}if(sr){sr.appendChild(gearB);sr.appendChild(rmB)}
+  if(sl){sl.appendChild(pinB)}if(sr){sr.appendChild(gearB)}
   rmUpdate();
   var bb=document.getElementById('backBtn');bb.hidden=view==='nb'||isCur();bb.textContent=T.back;
   var tabs=document.querySelectorAll('.tab');
@@ -5005,18 +5009,54 @@ function rmLabel(x){
   var d=x.rmd.slice(0,10),tm=x.rmd.slice(11);
   return d===dkey(today())?tm:shortDate(pd(d))+' · '+tm;
 }
+function rmPosOk(v){return(v&&typeof v==='object'&&isFinite(v.x)&&isFinite(v.y))?{x:Math.min(1,Math.max(0,+v.x)),y:Math.min(1,Math.max(0,+v.y))}:null}
+var RM_SZ=46,RM_M=6,rmDrag=null,rmSkip=false;
+function rmClamp(x,y){var vw=window.innerWidth,vh=window.innerHeight;return{x:Math.min(Math.max(x,RM_M),Math.max(RM_M,vw-RM_SZ-RM_M)),y:Math.min(Math.max(y,RM_M),Math.max(RM_M,vh-RM_SZ-RM_M))}}
+function rmPlace(){
+  var b=rmEl0;if(!b||b.hidden)return;
+  var vw=window.innerWidth,vh=window.innerHeight,pp=S.rmPos||{x:1,y:.45};
+  var c=rmClamp(pp.x*(vw-RM_SZ),pp.y*(vh-RM_SZ));b.style.left=c.x+'px';b.style.top=c.y+'px';
+}
+function rmSavePos(){
+  var b=rmEl0,vw=window.innerWidth,vh=window.innerHeight,r=b.getBoundingClientRect();
+  S.rmPos={x:Math.min(1,Math.max(0,r.left/Math.max(1,vw-RM_SZ))),y:Math.min(1,Math.max(0,r.top/Math.max(1,vh-RM_SZ)))};persist();
+}
 function rmBtnEl(){
   if(!rmEl0){
-    rmEl0=h('button',{class:'gear rmbtn',id:'rmBtn',type:'button',hidden:'','aria-label':T.rmTitle,title:T.rmTitle,onclick:function(){openReminders()}},[h('span',{class:'rmdot',html:ALARM_I})]);
+    var b=rmEl0=h('button',{class:'rmbtn',id:'rmBtn',type:'button',hidden:'','aria-label':T.rmTitle,title:T.rmTitle},[h('span',{class:'rmdot',html:ALARM_I})]);
+    b.addEventListener('pointerdown',function(e){
+      if(e.button>0)return;var r=b.getBoundingClientRect();
+      rmDrag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:r.left,oy:r.top,moved:false};
+      try{b.setPointerCapture(e.pointerId)}catch(_){}
+    });
+    b.addEventListener('pointermove',function(e){
+      if(!rmDrag||e.pointerId!==rmDrag.id)return;
+      var dx=e.clientX-rmDrag.sx,dy=e.clientY-rmDrag.sy;
+      if(!rmDrag.moved&&Math.abs(dx)+Math.abs(dy)<8)return;
+      rmDrag.moved=true;b.classList.add('drag');
+      var c=rmClamp(rmDrag.ox+dx,rmDrag.oy+dy);b.style.left=c.x+'px';b.style.top=c.y+'px';e.preventDefault();
+    });
+    function end(e){
+      if(!rmDrag||e.pointerId!==rmDrag.id)return;
+      var mv=rmDrag.moved;rmDrag=null;b.classList.remove('drag');
+      if(mv){rmSavePos();rmSkip=true;setTimeout(function(){rmSkip=false},80)}
+    }
+    b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+    b.addEventListener('click',function(){if(rmSkip)return;openReminders()});
+    b.addEventListener('keydown',function(e){
+      var d={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(!d)return;
+      e.preventDefault();var r=b.getBoundingClientRect(),c=rmClamp(r.left+d[0],r.top+d[1]);b.style.left=c.x+'px';b.style.top=c.y+'px';rmSavePos();
+    });
+    window.addEventListener('resize',rmPlace);
   }
+  if(!rmEl0.parentNode)document.body.appendChild(rmEl0);
   return rmEl0;
 }
 function rmUpdate(ring){
   var b=rmBtnEl(),L=rmPending(),now=rmStamp(new Date()),due=L.some(function(x){return x.rmd<=now});
-  b.hidden=!L.length;b.classList.toggle('due',due);
+  b.hidden=S.rmOn===false||!L.length;b.classList.toggle('due',due);
   b.setAttribute('aria-label',T.rmTitle+' ('+L.length+')');
-  if(ring){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
-  var lb=document.getElementById('ltRm');if(lb){lb.hidden=!L.length;lb.classList.toggle('due',due)}
+  if(!b.hidden){rmPlace();if(ring){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}}
 }
 function rmTick(){
   var now=rmStamp(new Date()),fresh=null;
@@ -5026,7 +5066,7 @@ function rmTick(){
     if(!rmSeen[k]){rmSeen[k]=1;if(!fresh)fresh=x;}
   });
   rmUpdate(!!fresh);
-  if(fresh&&rmFresh)toast(T.rmTitle+' · '+dispText(fresh.text).slice(0,60),{label:T.rmSee,fn:function(){openReminders()}});
+  if(fresh&&rmFresh&&S.rmOn!==false)toast(T.rmTitle+' · '+dispText(fresh.text).slice(0,60),{label:T.rmSee,fn:function(){openReminders()}});
 }
 var rmFresh=false;
 function rmInit(){
@@ -5058,6 +5098,8 @@ function openReminders(){
     rmUpdate();
   }
   draw();
+  p.appendChild(h('div',{class:'sbtns rmhide'},[h('button',{class:'sbtn',type:'button',text:T.rmHide,onclick:function(){S.rmOn=false;persist();rmUpdate();closeSheet();toast(T.rmHidden,{label:T.undo,fn:function(){S.rmOn=true;persist();rmUpdate()}})}})]));
+  p.appendChild(h('p',{class:'snote',text:T.rmHideNote}));
   showSheet(p,true);
 }
 function rmEdit(anchor,it,done){
@@ -5740,7 +5782,7 @@ function openSheet(it){
   var calB=h('button',{class:'ibtn',type:'button',title:T.moveTo,'aria-label':T.moveTo,onclick:function(){popCal(calB,curDay,function(k){moveToDay(it,k)})}},[h('span',{class:'ico',html:CAL_I})]);
   var rmB0=h('button',{class:'ibtn'+(it.rmd&&!it.rmx?' on':''),type:'button',title:T.rmBtn,'aria-label':T.rmBtn,onclick:function(){
     rmEdit(rmB0,it,function(v){
-      if(v){it.rmd=v;delete it.rmx;toast(T.rmOn+' · '+rmLabel(it))}else{delete it.rmd;delete it.rmx;toast(T.rmOff)}
+      if(v){it.rmd=v;delete it.rmx;if(S.rmOn===false)toast(T.rmHintOff,{label:T.rmHintOn,fn:function(){S.rmOn=true;persist();rmUpdate()}});else toast(T.rmOn+' · '+rmLabel(it))}else{delete it.rmd;delete it.rmx;toast(T.rmOff)}
       queueSave();rmB0.classList.toggle('on',!!v);rmSeen[it.id+'|'+v]=rmStamp(new Date())>=v?1:0;rmUpdate();
     });
   }},[h('span',{class:'ico',html:ALARM_I})]);
@@ -6283,7 +6325,7 @@ function demoNote(){
 }
 function dmSw(title,ico,on,fn){
   var sw=h('button',{class:'bsw',type:'button',role:'switch','aria-checked':String(!!on),'aria-label':title,onclick:function(){var v=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(v));if(fn)fn(v)}});
-  return h('div',{class:'bcell'},[h('span',{class:'bct',text:title}),h('div',{class:'bctl'},[h('i',{class:'bci',html:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico+'</svg>'}),sw])]);
+  var row=h('div',{class:'bcell',onclick:function(e){if(e.target!==sw&&!sw.contains(e.target))sw.click()}},[h('i',{class:'bci',html:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico+'</svg>'}),h('span',sub?{class:'bct'}:{class:'bct',text:title},sub?[h('span',{text:title}),h('span',{class:'bsub',text:sub})]:null),sw]);return row;
 }
 function demoSettings(){
   var tb=h('div',{class:'stabs',role:'tablist'}),svg=function(d){return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
@@ -6296,6 +6338,7 @@ function demoSettings(){
     dmSw(T.wxTitle,'<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',true),
     dmSw(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',true),
     dmSw(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',false),
+    dmSw(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',true),
     dmSw(T.liteMode,'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17.5l-1.9-5.8L4.5 10l5.6-1.6z"/><path d="M18.5 16.5v3M17 18h3"/>',false)
   ]);
   return dmBox([tb,h('section',{class:'bsec bgrid hsw'},[cells])]);
@@ -6424,7 +6467,8 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Hatırlatıcı','Görevin menüsündeki alarm ikonuyla tarih ve saat verin. Bugün için hatırlatıcı varsa başlıkta küçük yuvarlak bir balon çıkar; dokununca liste açılır, satıra dokununca göreve gidersiniz. “+1 sa” erteler, “Tamam” kapatır.'],
+['Hatırlatıcı','Görevin menüsündeki alarm ikonuyla tarih ve saat verin. Bugün için hatırlatıcı varsa ekranda küçük yuvarlak bir balon çıkar; dokununca liste açılır, satıra dokununca göreve gidersiniz. “+1 sa” erteler, “Tamam” kapatır.'],
+['Yüzen balon, yeni Ayarlar düzeni','Hatırlatıcı balonu artık ekranda yüzer: basılı tutup istediğiniz köşeye ya da yukarı aşağı sürükleyebilirsiniz, yeri hatırlanır. Listedeki “Balonu gizleyin” ile kaldırır, Ayarlar’daki “Hatırlatıcı balonu” anahtarıyla geri açarsınız. Ayarlar’daki anahtarlar yer kaplamayan sıkı bir listeye döndü; satırın herhangi bir yerine dokunmanız yeter.'],
 ['Tekrar notu','Tekrarlı görevlerin satırında küçük bir not görünür: “her hafta”, “3 günde bir”, “hafta içi”.'],
 ['Daha geniş tablolar','Zamansız Notlar tablolarında hücre ve sütun başlığı 60, satır adı ve tablo başlığı 120 karaktere çıktı.'],
 ['Güncellemeler','Ayarlar’ın en altındaki bu bağlantı yenilikleri sıralar; Nasıl Kullanılır ve tur da buna göre güncellendi.']
@@ -6441,7 +6485,8 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Reminders','Give a task a date and time with the alarm icon in its menu. When a reminder is due today, a small round bubble appears in the header; tap it to open the list, and tap a row to jump to the task. \u201c+1 h\u201d postpones, \u201cDone\u201d dismisses.'],
+['Reminders','Give a task a date and time with the alarm icon in its menu. When a reminder is due today, a small round bubble appears on the screen; tap it to open the list, and tap a row to jump to the task. \u201c+1 h\u201d postpones, \u201cDone\u201d dismisses.'],
+['Floating bubble, new Settings layout','The reminder bubble now floats on the screen: press and drag it to any corner or up and down, and it remembers its place. \u201cHide the bubble\u201d in the list removes it, and the \u201cReminder bubble\u201d switch in Settings brings it back. The switches in Settings became a tight list that takes less room; tap anywhere on a row.'],
 ['Repeat note','Repeating tasks show a small note on the line: \u201cevery week\u201d, \u201cevery 3 days\u201d, \u201cweekdays\u201d.'],
 ['Wider tables','In Timeless Notes tables, cells and column headers now take 60 characters, row names and table titles 120.'],
 ['Updates','This link at the bottom of Settings lists what is new; How to Use and the tour were updated too.']
@@ -6456,6 +6501,14 @@ en:[
 ['Small fixes','An opened drawer title in How to Use no longer scrolls away; the icons at the bottom of a quick note no longer shift.']
 ]]
 ]};
+var UPD_IC=[['rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+function upIc(k){
+  var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
+  return {rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,
+    tbl:G('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),
+    upd:G('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>'),
+    set:G('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}[k]||'';
+}
 function openUpdates(){
   var p=h('div',{class:'panel updp',role:'dialog','aria-modal':'true','aria-label':T.updTitle});
   p.appendChild(h('div',{class:'phead'},[
@@ -6463,10 +6516,19 @@ function openUpdates(){
     xBtn()
   ]));
   p.appendChild(h('div',{class:'htitle',text:T.updTitle}));
-  (UPD[S.lang]||UPD.en).forEach(function(g){
+  (UPD[S.lang]||UPD.en).forEach(function(g,gi){
     p.appendChild(h('h3',{class:'uph',text:g[0]}));
     var ul=h('div',{class:'upl'});
-    g[1].forEach(function(r){ul.appendChild(h('div',{class:'upi'},[h('b',{text:r[0]}),h('p',{text:r[1]})]))});
+    g[1].forEach(function(r,ri){
+      var k=(UPD_IC[gi]||[])[ri],ic=k?upIc(k):'';
+      var head=[h('span',{text:r[0]})];
+      if(k==='rpn'){var pill=h('small',{class:'rpn'});pill.innerHTML=REP_S;pill.appendChild(document.createTextNode(S.lang==='tr'?'her hafta':'every week'));head.push(pill)}
+      var row=h('div',{class:'upi'+(ic?' wi':'')},[
+        ic?h('i',{class:'upic'+(k==='rm'||k==='bub'?' rnd':''),'aria-hidden':'true',html:ic}):null,
+        h('div',{class:'upx'},[h('b',{},head),h('p',{text:r[1]})])
+      ]);
+      ul.appendChild(row);
+    });
     p.appendChild(ul);
   });
   showSheet(p,true);
@@ -6755,13 +6817,14 @@ function openSettings(){
   var advK=[];
   function bcell(title,ico,on,fn,sub){
     var sw=h('button',{class:'bsw',type:'button',role:'switch','aria-checked':String(!!on),'aria-label':title,onclick:function(){var v=sw.getAttribute('aria-checked')!=='true';fn(v,sw)}});
-    return h('div',{class:'bcell'},[h('span',sub?{class:'bct hs'}:{class:'bct',text:title},sub?[h('span',{text:title}),h('span',{class:'bsub',text:sub})]:null),h('div',{class:'bctl'},[h('i',{class:'bci',html:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico+'</svg>'}),sw])]);
+    var row=h('div',{class:'bcell',onclick:function(e){if(e.target!==sw&&!sw.contains(e.target))sw.click()}},[h('i',{class:'bci',html:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico+'</svg>'}),h('span',sub?{class:'bct'}:{class:'bct',text:title},sub?[h('span',{text:title}),h('span',{class:'bsub',text:sub})]:null),sw]);return row;
   }
   advK.push(h('section',{class:'bsec bgrid'},[
     h('div',{class:'bcells'},[
       bcell(T.wxTitle,'<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',W.on,function(v){W.on=v;wxSave();render();openSettings();if(v)wxFetch(false)}),
       bcell(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',S.selbar!==false,function(v,sw){S.selbar=v;persist();sbHide();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',S.hideDone,function(v){S.hideDone=v;revealDone=false;justDone={};persist();queueSave();render();openSettings()}),
+      bcell(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',S.rmOn!==false,function(v){S.rmOn=v;persist();rmUpdate()}),
       bcell(T.liteMode,'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17.5l-1.9-5.8L4.5 10l5.6-1.6z"/><path d="M18.5 16.5v3M17 18h3"/>',S.lite,function(v){setLite(v)},T.betaTag)
     ])
   ]));
@@ -7434,7 +7497,6 @@ function ltNav(){
   n.appendChild(l);n.appendChild(c);n.appendChild(r);
   var gb=lh('button','lt-gear');gb.type='button';gb.setAttribute('aria-label',T.settings);gb.title=T.settings;
   var g0=document.getElementById('gear');gb.innerHTML=g0?g0.innerHTML:'';gb.onclick=openSettings;n.appendChild(gb);
-  var lr=lh('button','lt-rm');lr.type='button';lr.id='ltRm';lr.setAttribute('aria-label',T.rmTitle);lr.title=T.rmTitle;lr.innerHTML=ALARM_I;lr.hidden=!rmPending().length;lr.onclick=function(){openReminders()};n.appendChild(lr);
   return n;
 }
 function ltDay(app){
