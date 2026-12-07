@@ -214,7 +214,23 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:0;margin:0 0 20px}
 .ncenter{display:flex;align-items:flex-start;justify-content:center;min-width:0}
 .ncenter .t{flex:1 1 auto;max-width:calc(300px*var(--hs))}
-.nslot.r{display:flex;justify-content:flex-end;width:36px;min-width:36px}
+.nslot.r{display:flex;justify-content:flex-end;width:36px;min-width:36px;position:relative}
+.rmbtn{position:absolute;right:3px;top:41px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;padding:0}
+.rmbtn[hidden]{display:none}
+.rmdot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--blue);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--blue-soft,var(--blue))}
+.rmdot svg{width:16px;height:16px;display:block}
+.rmbtn.due .rmdot{background:var(--blue);color:var(--paper);box-shadow:none}
+.rmbtn.ring .rmdot{animation:rmring 1s ease 2}
+@keyframes rmring{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+.lt-nav{position:relative}.lt-rm{position:absolute;right:4px;top:42px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue-soft,var(--blue))}
+.lt-rm[hidden]{display:none}.lt-rm.due{background:var(--blue);color:var(--paper);box-shadow:none}.lt-rm svg{width:16px;height:16px;display:block}
+.rmp .rmgo{cursor:pointer}.rmp .am.rmdue{color:var(--blue);font-weight:600}
+.rmp .arow .abtn{padding:8px 11px}
+.rmpop{min-width:250px}
+.rmrow{display:flex;gap:8px;margin-bottom:10px}
+.rmin{flex:1;min-width:0;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:0;background:var(--chip);color:var(--ink);font:500 14.5px/1.2 var(--sans)}
+.rmnote{margin:0 2px 12px;font:12px/1.35 var(--sans);color:var(--ink-soft)}
+.rmacts{display:flex;gap:8px}.rmacts .rcok{flex:1}.rcno{padding:10px 12px;border-radius:11px;background:var(--chip);color:var(--danger);font:600 14px/1 var(--sans)}
 .nslot.l{display:flex;justify-content:flex-start;width:36px;min-width:36px}
 .pinbtn{width:36px;margin-left:-1.5px}
 .nbp{display:flex;flex-direction:column}
@@ -630,6 +646,17 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .pmi{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:11px 12px;border-radius:11px;font:500 14.5px/1.1 var(--sans);color:var(--ink);text-align:left}
 .pmi:hover{background:var(--chip)}
 .pmi.on{color:var(--blue);background:var(--blue-wash);font-weight:600}
+.pmenu.rcust{min-width:236px;padding:12px}
+.rct{font:600 13.5px/1.2 var(--sans);color:var(--ink);margin:0 2px 10px}
+.rcs{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rcb{width:38px;height:38px;border-radius:11px;background:var(--chip);color:var(--ink);font:500 20px/1 var(--sans)}
+.rcb:hover{background:var(--line-soft,var(--chip))}
+.rcn{min-width:34px;text-align:center;font:600 22px/1 var(--sans);color:var(--ink)}
+.rcu{font:500 14px/1 var(--sans);color:var(--ink-soft)}
+.rcw{display:flex;gap:5px;margin-bottom:12px}
+.rcd{flex:1;min-width:0;height:36px;padding:0;border-radius:10px;background:var(--chip);color:var(--ink-soft);font:500 12px/1 var(--sans)}
+.rcd.on{background:var(--blue);color:var(--paper)}
+.rcok{width:100%;padding:10px 12px;border-radius:11px;background:var(--blue);color:var(--paper);font:600 14px/1 var(--sans)}
 .pmk{width:16px;height:16px;display:block}
 .pmk svg{width:16px;height:16px;display:block}
 .ibg{display:flex;align-items:center;gap:2px;margin-left:auto}
@@ -740,6 +767,8 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .qrow.done .notebtn.has~.more{display:grid}
 .row .notebtn.has,.qrow .notebtn{width:34px;min-width:34px}
 .row .notebtn.has~.more{display:none}
+.rpn{display:inline-flex;align-items:center;gap:3px;max-width:92px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:middle;margin-left:6px;font:500 10px/1.2 var(--ui,system-ui,sans-serif);color:var(--ink-soft);opacity:.85}
+.rpn svg{width:10px;height:10px;flex:none}
 .nudge{font:400 calc(19px*var(--hs))/var(--row) var(--hand);color:var(--blue);opacity:.85;white-space:nowrap;padding:0 4px 0 8px}
 .done .nudge{display:none}
 /* an empty new line keeps the room its buttons will take, so the field does not narrow on the first letter */
@@ -1465,7 +1494,7 @@ var TX={
     pull:'bitmeyenleri bugüne alın',wkShort:'H',openDay:'Güne gidin',mprevPh:'bu gün…',mprojects:'Aktif projeler',mexp:'Genişletin',mcol:'Daraltın',moreN:'+{N} daha',days:'Bu ay',noDays:'Bu ay henüz bir güne yazılmadı.',
     srcGo:'Bağlı olduğu satıra gidin',lkPendMsg:'Taşıdığınız not, şifreyi yazınca bu sekmeye eklenecek.',
     lkBtn:'Şifre koyun',lkLockNow:'Kilitleyin',lkChange:'Şifreyi değiştirin',lkRemove:'Şifreyi kaldırın',lkSetTi:'Bu sekmeyi şifreleyin',lkSetNote:'Şifrenizi unutursanız bu sekmedeki notlar geri getirilemez; kurtarma kodu yoktur. Notlar bu cihazda ve Drive yedeğinde şifreli saklanır. Açıkken 5 dakika dokunmazsanız sekme kendiliğinden kilitlenir.',lkPw:'Şifre',lkPw2:'Şifre (tekrar)',lkCur:'Şu anki şifre',lkNew:'Yeni şifre',lkGo:'Şifreleyin',lkGoWeak:'Yine de şifreleyin',lkWeak:'Kısa şifre kolay tahmin edilir; en az 6 karakter önerilir.',lkMis:'Şifreler aynı değil',lkEmpty:'Şifreyi yazın',lkBad:'Şifre yanlış',lkFail:'Şifrelenemedi',lkSaved:'Sekme şifrelendi',lkChanged:'Şifre değişti',lkRemoved:'Şifre kaldırıldı',lkLocked:'Sekme kilitlendi',lkAuto:'Şifreli sekmeler kilitlendi',lkPanelTi:'Bu sekme şifreli',lkPanelNote:'Şifrenizi unutursanız notlar geri getirilemez.',lkOpen:'Açın',lkOpening:'Açılıyor…',lkDelTab:'Sekmeyi ve notlarını silin',lkDelSure:'Notlar da silinecek. Emin misiniz?',lkNo:'Bu tarayıcı şifrelemeyi desteklemiyor.',
-    openLink:'Linki açın',projects:'Projeler',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu güne',tmrwS:'Yarına',nextS:'Ertesi güne',toWeekS:'Haftaya',toMonthS:'Aya',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',nb:'Zamansız Notlar',nbAll:'Diğer',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Sekme adı',nbNewTab:'Yeni sekme',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Sekmesiz',nbRename:'Adı değiştirin',nbDelTab:'Sekmeyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 sekme',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
+    openLink:'Linki açın',projects:'Projeler',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu güne',tmrwS:'Yarına',nextS:'Ertesi güne',toWeekS:'Haftaya',toMonthS:'Aya',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',repD:'Her … günde bir',repWd:'Haftanın günleri',repEvN:'günde bir',rmBtn:'Hatırlatıcı',rmTitle:'Hatırlatıcılar',rmSet:'Hatırlatıcı kurun',rmDate:'Tarih',rmTime:'Saat',rmClear:'Kaldırın',rmEmpty:'Bekleyen hatırlatıcı yok.',rmSnooze:'+1 sa',rmOk:'Tamam',rmNote:'Uygulama açıkken balon belirir; kapalıyken açtığınızda balonda bekler.',rmOn:'Hatırlatıcı kuruldu',rmOff:'Hatırlatıcı kaldırıldı',rmPend:'hatırlatıcı bekliyor',rmSee:'Görün',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',nb:'Zamansız Notlar',nbAll:'Diğer',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Sekme adı',nbNewTab:'Yeni sekme',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Sekmesiz',nbRename:'Adı değiştirin',nbDelTab:'Sekmeyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 sekme',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
     deleted:'Silindi',undo:'geri alın',moved:'Taşındı',archive:'Arşiv',arch:'Arşivleyin',archived:'Arşivlendi',trashT:'Çöp',archEmpty:'Arşivde madde yok.',trashEmpty:'Silinen madde yok.',archNote:'Arşivlenenler sayfalardan kalkar; Zamansız Notlar\u2019daki Arşiv sekmesiyle aynı yerdir.',trashNote:'Çöpteki maddeler 30 gün burada kalır, sonra kalıcı olarak silinir.',putBack:'Geri koyun',delForever:'Kalıcı silin',emptyTrash:'Çöpü boşaltın',emptySure:'Emin misiniz? Tekrar dokunun',backed:'Geri konuldu',hideDone:'Bitenleri gizleyin',hidS:'biten gizli',hideAgain:'Bitenleri gizleyin',hideDoneL:'Biten yok',
     settings:'Ayarlar',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek',
     backupNote:'Defteriniz bu tarayıcıda saklanır. Arada bir yedek alın.',
@@ -1600,7 +1629,7 @@ var TX={
     pull:'move unfinished to today',wkShort:'W',openDay:'Go to day',mprevPh:'this day…',mprojects:'Active projects',mexp:'Expand',mcol:'Collapse',moreN:'+{N} more',days:'This month',noDays:'Nothing written on a day this month yet.',
     srcGo:'Go to the line it belongs to',lkPendMsg:'The note you moved will be added to this tab once you enter the password.',
     lkBtn:'Add password',lkLockNow:'Lock now',lkChange:'Change password',lkRemove:'Remove password',lkSetTi:'Encrypt this tab',lkSetNote:'If you forget the password, the notes in this tab cannot be recovered; there is no recovery code. Notes are stored encrypted on this device and in your Drive backup. The tab locks itself after 5 minutes without use.',lkPw:'Password',lkPw2:'Password (again)',lkCur:'Current password',lkNew:'New password',lkGo:'Encrypt',lkGoWeak:'Encrypt anyway',lkWeak:'A short password is easy to guess; 6 or more characters is recommended.',lkMis:'Passwords do not match',lkEmpty:'Enter the password',lkBad:'Wrong password',lkFail:'Could not encrypt',lkSaved:'Tab encrypted',lkChanged:'Password changed',lkRemoved:'Password removed',lkLocked:'Tab locked',lkAuto:'Encrypted tabs were locked',lkPanelTi:'This tab is encrypted',lkPanelNote:'If you forget the password, the notes cannot be recovered.',lkOpen:'Open',lkOpening:'Opening…',lkDelTab:'Delete tab and its notes',lkDelSure:'Its notes will be deleted too. Sure?',lkNo:'This browser does not support encryption.',
-    openLink:'Open link',projects:'Projects',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',nb:'Timeless Notes',nbAll:'Other',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Tab name',nbNewTab:'New tab',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No tab',nbRename:'Rename',nbDelTab:'Delete tab',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 tabs',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
+    openLink:'Open link',projects:'Projects',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',repD:'Every … days',repWd:'Days of the week',repEvN:'days',rmBtn:'Reminder',rmTitle:'Reminders',rmSet:'Set a reminder',rmDate:'Date',rmTime:'Time',rmClear:'Remove',rmEmpty:'No pending reminders.',rmSnooze:'+1 h',rmOk:'Done',rmNote:'A bubble appears while the app is open; if it was closed, it waits there when you open it.',rmOn:'Reminder set',rmOff:'Reminder removed',rmPend:'reminder waiting',rmSee:'View',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',nb:'Timeless Notes',nbAll:'Other',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Tab name',nbNewTab:'New tab',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No tab',nbRename:'Rename',nbDelTab:'Delete tab',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 tabs',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
     deleted:'Deleted',undo:'undo',moved:'Moved',archive:'Archive',arch:'Archive',archived:'Archived',trashT:'Trash',archEmpty:'Nothing archived.',trashEmpty:'Nothing deleted.',archNote:'Archived items leave the pages; this is the same place as the Archive tab in Timeless Notes.',trashNote:'Items in the trash stay here for 30 days, then are removed for good.',putBack:'Put back',delForever:'Delete for good',emptyTrash:'Empty trash',emptySure:'Sure? Tap again',backed:'Put back',hideDone:'Hide done',hidS:'done hidden',hideAgain:'Hide done',hideDoneL:'No done items',
     settings:'Settings',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup',
     backupNote:'Your notebook is stored in this browser. A backup now and then is a good idea.',
@@ -1784,7 +1813,8 @@ function clean(o){
     var o={id:id,text:text,done:!!x.done,layer:x.layer,key:x.key};
     if(typeof x.note==='string'&&x.note.trim())o.note=x.note;
     var im0=cleanIm(x.im);if(im0)o.im=im0;
-    if(x.rep==='w'||x.rep==='m'||x.rep==='y'){o.rep=x.rep;if(typeof x.rs==='string')o.rs=x.rs;if(typeof x.rto==='string')o.rto=x.rto}
+    if(x.rep==='w'||x.rep==='m'||x.rep==='y'||(typeof x.rep==='string'&&/^(d:\d{1,2}|wd:[0-6](,[0-6]){0,6})$/.test(x.rep))){o.rep=x.rep;if(typeof x.rs==='string')o.rs=x.rs;if(typeof x.rto==='string')o.rto=x.rto}
+    if(typeof x.rmd==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x.rmd)){o.rmd=x.rmd;if(x.rmx)o.rmx=1}
     if(typeof x.src==='string'&&x.src)o.src=x.src;
     if(typeof x.pj==='string'&&x.pj)o.pj=x.pj;
     if(typeof x.pt==='string'&&x.pt)o.pt=x.pt;
@@ -1992,7 +2022,7 @@ function lkIdle(){if(Object.keys(LK).length&&Date.now()-lkAct>300000)lkLock(null
 setInterval(lkIdle,10000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')lkIdle()});
 
-function queueSave(){editSeq++;S.dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(persist,300);autoPushSoon();lkSync()}
+function queueSave(){repSync();editSeq++;S.dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(persist,300);autoPushSoon();lkSync()}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&saveTimer)persist()});
 window.addEventListener('pagehide',function(){if(saveTimer)persist()});
 
@@ -2093,6 +2123,78 @@ function repDate(rs,mode,n){
   var last=new Date(y,m+1,0).getDate();
   return new Date(y,m,Math.min(dd,last));
 }
+/* every date after rs (up to uk) on which the pattern lands, in order */
+function repKeys(rs,mode,uk){
+  var out=[],d=pd(rs),k,i,n;
+  if(mode.indexOf('wd:')===0){
+    var set={};mode.slice(3).split(',').forEach(function(x){set[x]=1});
+    for(i=1;i<4000;i++){var x=addDays(d,i);k=dkey(x);if(k>uk)break;if(set[(x.getDay()+6)%7])out.push(k)}
+    return out;
+  }
+  if(mode.indexOf('d:')===0){
+    var st=Math.max(1,parseInt(mode.slice(2),10)||1);
+    for(n=1;n<4000;n++){k=dkey(addDays(d,st*n));if(k>uk)break;out.push(k)}
+    return out;
+  }
+  for(n=1;n<900;n++){k=dkey(repDate(rs,mode,n));if(k>uk)break;out.push(k)}
+  return out;
+}
+function repDense(mode){return mode.indexOf('wd:')===0||(mode.indexOf('d:')===0&&(parseInt(mode.slice(2),10)||1)<7)}
+function repLabel(v){
+  if(v&&v.indexOf('d:')===0){var n=parseInt(v.slice(2),10)||1;return S.lang==='tr'?(n===1?'Her gün':'Her '+n+' günde bir'):(n===1?'Every day':'Every '+n+' days')}
+  if(v&&v.indexOf('wd:')===0)return v.slice(3).split(',').map(function(i){return T.wds[+i]}).join(' · ');
+  return '';
+}
+function repShort(it){
+  if(!it)return '';var r=it.rep?it:(it.src?findItem(it.src):null);if(!r||!r.rep)return '';
+  var v=r.rep;
+  if(v==='wd:0,1,2,3,4')return S.lang==='tr'?'hafta içi':'weekdays';
+  if(v==='w'||v==='m'||v==='y')return T['rep'+v.toUpperCase()].toLocaleLowerCase(S.lang==='tr'?'tr':'en');
+  var l=repLabel(v).replace(/^Her (\d)/,'$1');return l.charAt(0).toLocaleLowerCase(S.lang==='tr'?'tr':'en')+l.slice(1);
+}
+/* editing the text of one repeating task changes it in the whole series */
+var repKnown={};
+function repReg(){S.items.forEach(function(x){if((x.src||x.rep)&&repKnown[x.id]===undefined)repKnown[x.id]=x.text})}
+function repSync(){
+  var chg=null,grp={};
+  S.items.forEach(function(x){
+    var r=x.src||(x.rep?x.id:null);if(!r)return;
+    (grp[r]=grp[r]||[]).push(x);
+    var k=repKnown[x.id];
+    if(k!==undefined&&x.text!==k&&String(x.text).trim()){(chg=chg||{})[r]=x.text}
+  });
+  if(!chg)return;
+  Object.keys(chg).forEach(function(r){grp[r].forEach(function(x){x.text=chg[r];repKnown[x.id]=chg[r]})});
+}
+function repCustom(anchor,kind,cur,seedWd,done){
+  var box=h('div',{class:'pmenu rcust'});
+  if(kind==='d'){
+    var n=/^d:(\d+)/.test(cur)?+RegExp.$1:3;
+    var num=h('span',{class:'rcn',text:String(n)}),unit=h('span',{class:'rcu',text:T.repEvN});
+    function setN(v){n=Math.max(1,Math.min(99,v));num.textContent=String(n)}
+    box.appendChild(h('div',{class:'rct',text:T.repD}));
+    box.appendChild(h('div',{class:'rcs'},[
+      h('button',{type:'button',class:'rcb','aria-label':'-',text:'\u2212',onclick:function(){setN(n-1)}}),num,
+      h('button',{type:'button',class:'rcb','aria-label':'+',text:'+',onclick:function(){setN(n+1)}}),unit]));
+    box.appendChild(h('button',{type:'button',class:'rcok',text:T.lkOk,onclick:function(){popClose();done('d:'+n)}}));
+  }else{
+    var sel={};
+    if(/^wd:/.test(cur))cur.slice(3).split(',').forEach(function(x){sel[x]=1});else sel[seedWd]=1;
+    var chips=[],okb=h('button',{type:'button',class:'rcok',text:T.lkOk});
+    function chk(){okb.disabled=!Object.keys(sel).length;okb.style.opacity=okb.disabled?'.45':''}
+    box.appendChild(h('div',{class:'rct',text:T.repWd}));
+    var row=h('div',{class:'rcw'});
+    T.wds.forEach(function(nm,i){
+      var b=h('button',{type:'button',class:'rcd'+(sel[i]?' on':''),'aria-pressed':String(!!sel[i]),text:nm,onclick:function(){
+        if(sel[i])delete sel[i];else sel[i]=1;b.classList.toggle('on',!!sel[i]);b.setAttribute('aria-pressed',String(!!sel[i]));chk()}});
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    okb.onclick=function(){var v=Object.keys(sel).map(Number).sort().join(',');if(!v)return;popClose();done('wd:'+v)};
+    box.appendChild(okb);chk();
+  }
+  popOpen(anchor,box);
+}
 function purgeFuture(srcId){
   var tk=dkey(today()),out=[];
   S.items=S.items.filter(function(x){
@@ -2114,6 +2216,7 @@ function setRep(it,val){
   queueSave();ensureReps();render();
 }
 function ensureReps(){
+  repReg();
   var reps=S.items.filter(function(x){return x.rep&&x.rs});
   if(!reps.length)return;
   var t=today(),a=anchor>t?anchor:t,cap=addDays(t,1825);
@@ -2121,10 +2224,11 @@ function ensureReps(){
   var uk=dkey(until),have={},changed=false;
   S.items.forEach(function(x){have[x.id]=1});
   reps.forEach(function(r){
-    var last=r.rto||r.rs,made=0;
-    for(var n=1;n<900;n++){
-      var k=dkey(repDate(r.rs,r.rep,n));
-      if(k>uk)break;
+    var last=r.rto||r.rs,made=0,uk2=uk;
+    if(repDense(r.rep)){var dl=dkey(addDays(t,200));if(dl<uk2)uk2=dl}
+    var keys=repKeys(r.rs,r.rep,uk2);
+    for(var n=0;n<keys.length;n++){
+      var k=keys[n];
       if(k<=last)continue;
       var id=r.id+'~'+k;
       if(!have[id]){
@@ -2135,6 +2239,7 @@ function ensureReps(){
       r.rto=k;changed=true;
     }
   });
+  repReg();
   if(changed)queueSave();
 }
 
@@ -2654,6 +2759,7 @@ function makeRow(box,it,o){
   if(!it&&o.ph)ta.setAttribute('placeholder',o.ph);
   ta.value=it?it.text:'';
   var nd=h('span',{class:'nudge',text:o.nudge?T.still:''});
+  var rpt=it?repShort(it):'';if(rpt){var rpn=h('small',{class:'rpn',title:rpt});rpn.innerHTML=REP_S;rpn.appendChild(document.createTextNode(rpt));nd.appendChild(rpn)}
   var more=h('button',{class:'more'+(it&&it.pt&&findProject(it.pj)?' sub':''),type:'button','aria-label':T.more,html:DOTS,onclick:function(){
     var cur=findItem(row.dataset.id);if(cur)openSheet(cur);
   }});
@@ -3439,7 +3545,7 @@ function render(){
   purgeTrash();ensureReps();syncProjects();hidN=0;doneN=0;
   var page=document.getElementById('page'),hold=document.getElementById('topHold');
   var pinB=document.getElementById('pinBtn'),gearB=document.getElementById('gear');
-  hold.appendChild(pinB);hold.appendChild(gearB);
+  var rmB=rmBtnEl();hold.appendChild(pinB);hold.appendChild(gearB);hold.appendChild(rmB);
   page.innerHTML='';
   page.appendChild({day:pageDay,week:pageWeek,month:pageMonth,year:pageYear,decade:pageDecade,nb:pageNb}[view]());
   /* only the main block (list / week / calendar / year card) slides on swipe; headings and quiet sections stay put */
@@ -3449,7 +3555,8 @@ function render(){
     if(pbn.length){var pc=h('div',{class:'pclip'}),pb=h('div',{id:'pbody'});pc.appendChild(pb);proot.insertBefore(pc,pbn[0]);for(var pi=0;pi<pbn.length;pi++)pb.appendChild(pbn[pi])}
   }
   var sl=page.querySelector('.nslot.l'),sr=page.querySelector('.nslot.r');
-  if(sl){sl.appendChild(pinB)}if(sr){sr.appendChild(gearB)}
+  if(sl){sl.appendChild(pinB)}if(sr){sr.appendChild(gearB);sr.appendChild(rmB)}
+  rmUpdate();
   var bb=document.getElementById('backBtn');bb.hidden=view==='nb'||isCur();bb.textContent=T.back;
   var tabs=document.querySelectorAll('.tab');
   for(var i=0;i<tabs.length;i++){
@@ -3870,10 +3977,10 @@ function openPins(){
 function cleanTb(t){
   if(!t||!Array.isArray(t.cols)||!Array.isArray(t.rows))return null;
   var q=function(v,m){return String(v==null?'':v).slice(0,m)};
-  var cols=t.cols.slice(0,40).map(function(c){return q(c,18)});
-  var rows=t.rows.slice(0,100).map(function(r){r=r||{};var v=Array.isArray(r.v)?r.v:[];return {n:q(r.n,40),v:cols.map(function(_,i){return q(v[i],18)})}});
+  var cols=t.cols.slice(0,40).map(function(c){return q(c,60)});
+  var rows=t.rows.slice(0,100).map(function(r){r=r||{};var v=Array.isArray(r.v)?r.v:[];return {n:q(r.n,120),v:cols.map(function(_,i){return q(v[i],60)})}});
   var nw=+t.nw,cw=cols.map(function(_,i){var x=t.cw&&+t.cw[i];return x>=44&&x<=300?Math.round(x):0});
-  return {ti:q(t.ti,40),cols:cols,rows:rows,nw:nw>=44&&nw<=300?Math.round(nw):0,cw:cw};
+  return {ti:q(t.ti,120),cols:cols,rows:rows,nw:nw>=44&&nw<=300?Math.round(nw):0,cw:cw};
 }
 function cleanNb(x){
   var tabs=[],notes=[],seen={},ts={},ns={};
@@ -4414,7 +4521,7 @@ function tblRow(n,tabs){
     });
     return inp;
   }
-  var ti=field('tbti',tb.ti,T.tblTitlePh,40,function(v){tb.ti=v},-2,-2,'ti');
+  var ti=field('tbti',tb.ti,T.tblTitlePh,120,function(v){tb.ti=v},-2,-2,'ti');
   function fold(){if(col){delete n.c}else{n.c=1;delete tbEdit[n.id]}queueSave();nbRedraw()}
   var fb=h('button',{type:'button',class:'tbfold','aria-expanded':String(!col),'aria-label':col?T.tblOpen:T.tblClose,title:col?T.tblOpen:T.tblClose,html:col?TRI_DN:TRI_UP,onclick:fold});
   if(col){ti.readOnly=true;ti.addEventListener('click',fold)}
@@ -4457,7 +4564,7 @@ function tblRow(n,tabs){
   var hr=h('tr',{},[corner]);
   tb.cols.forEach(function(c,i){
     var th=h('th',{class:'hc'+(i===tb.cols.length-1?' lc':'')}),w=h('div',{class:'tbhw'});
-    w.appendChild(field('tbh',c,T.tblColPh,18,function(v){tb.cols[i]=v},-1,i,'c'+i));
+    w.appendChild(field('tbh',c,T.tblColPh,60,function(v){tb.cols[i]=v},-1,i,'c'+i));
     if(edit)w.appendChild(h('button',{type:'button',class:'tbx','aria-label':T.tblDelCol,title:T.tblDelCol,html:X_I,onclick:function(){mut(function(){tb.cols.splice(i,1);tb.cw.splice(i,1);tb.rows.forEach(function(r){r.v.splice(i,1)})},T.tblColGone)}}));
     th.appendChild(w);
     th.appendChild(handle(function(){return colW(i)},function(v){tb.cw[i]=v;applyW()}));
@@ -4473,10 +4580,10 @@ function tblRow(n,tabs){
     var tr=h('tr',{class:'tbr'}),sk=h('th',{class:'sk'});tr._r=r;
     var cell=h('div',{class:'tbnm'});
     if(edit)cell.appendChild(h('button',{type:'button',class:'tbx','aria-label':T.tblDelRow,title:T.tblDelRow,html:X_I,onclick:function(){mut(function(){var k=tb.rows.indexOf(r);if(k>=0)tb.rows.splice(k,1)},T.tblRowGone)}}));
-    cell.appendChild(field('tbn',r.n,T.tblRowPh,40,function(v){r.n=v},ri,-1,'r'+ri));
+    cell.appendChild(field('tbn',r.n,T.tblRowPh,120,function(v){r.n=v},ri,-1,'r'+ri));
     sk.appendChild(cell);tr.appendChild(sk);
     tb.cols.forEach(function(c,ci){
-      tr.appendChild(h('td',{class:ci===tb.cols.length-1?'lc':''},[field('tbv',r.v[ci]||'','',18,function(v){r.v[ci]=v},ri,ci,'v'+ri+'_'+ci,(r.n||T.tblRowPh)+' · '+(tb.cols[ci]||T.tblColPh))]));
+      tr.appendChild(h('td',{class:ci===tb.cols.length-1?'lc':''},[field('tbv',r.v[ci]||'','',60,function(v){r.v[ci]=v},ri,ci,'v'+ri+'_'+ci,(r.n||T.tblRowPh)+' · '+(tb.cols[ci]||T.tblColPh))]));
     });
     tr.appendChild(h('td'));
     bd.appendChild(tr);
@@ -4528,6 +4635,7 @@ var EYE_ON='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="curr
 var EYE_OFF='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 9S4.5 4.2 9 4.2 16.2 9 16.2 9 13.5 13.8 9 13.8 1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/><path d="M3 15L15 3"/></svg>';
 var ARCH_I=LATER_I;
 var CAL_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>';
+var REP_S='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3"/><path d="M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></svg>';
 var REP_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3"/><path d="M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></svg>';
 var TRASH_I='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 5h11.2M7 5V3.4h4V5M4.8 5l.7 9.6h7l.7-9.6M7.6 7.8v4.4M10.4 7.8v4.4"/></svg>';
 var CAL_I='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3.8" width="12.4" height="11.4" rx="2.6"/><path d="M2.8 7.6h12.4M6 2.6v2.4M12 2.6v2.4"/></svg>';
@@ -4868,6 +4976,94 @@ function srcOf(pj){
     else if(x.layer!=='arch'&&!o)o=x;
   });
   return o||a||t;
+}
+
+/* ---------- reminders: a date and time on a line; a small bubble in the header while something is due ---------- */
+var ALARM_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/></svg>';
+var rmSeen={},rmEl0=null;
+function rmStamp(d){return dkey(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function rmActive(x){return !!x.rmd&&!x.rmx&&!x.done&&LAYERS.indexOf(x.layer)>=0}
+function rmPending(){
+  var t=dkey(today());
+  return S.items.filter(function(x){return rmActive(x)&&x.rmd.slice(0,10)<=t}).sort(function(a,b){return a.rmd<b.rmd?-1:a.rmd>b.rmd?1:0});
+}
+function rmLabel(x){
+  var d=x.rmd.slice(0,10),tm=x.rmd.slice(11);
+  return d===dkey(today())?tm:shortDate(pd(d))+' · '+tm;
+}
+function rmBtnEl(){
+  if(!rmEl0){
+    rmEl0=h('button',{class:'gear rmbtn',id:'rmBtn',type:'button',hidden:'','aria-label':T.rmTitle,title:T.rmTitle,onclick:function(){openReminders()}},[h('span',{class:'rmdot',html:ALARM_I})]);
+  }
+  return rmEl0;
+}
+function rmUpdate(ring){
+  var b=rmBtnEl(),L=rmPending(),now=rmStamp(new Date()),due=L.some(function(x){return x.rmd<=now});
+  b.hidden=!L.length;b.classList.toggle('due',due);
+  b.setAttribute('aria-label',T.rmTitle+' ('+L.length+')');
+  if(ring){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
+  var lb=document.getElementById('ltRm');if(lb){lb.hidden=!L.length;lb.classList.toggle('due',due)}
+}
+function rmTick(){
+  var now=rmStamp(new Date()),fresh=null;
+  S.items.forEach(function(x){
+    if(!rmActive(x)||x.rmd>now)return;
+    var k=x.id+'|'+x.rmd;
+    if(!rmSeen[k]){rmSeen[k]=1;if(!fresh)fresh=x;}
+  });
+  rmUpdate(!!fresh);
+  if(fresh&&rmFresh)toast(T.rmTitle+' · '+dispText(fresh.text).slice(0,60),{label:T.rmSee,fn:function(){openReminders()}});
+}
+var rmFresh=false;
+function rmInit(){
+  var now=rmStamp(new Date());
+  S.items.forEach(function(x){if(rmActive(x)&&x.rmd<=now)rmSeen[x.id+'|'+x.rmd]=1});
+  rmFresh=true;rmUpdate();
+  setInterval(rmTick,15000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')rmUpdate()});
+}
+function openReminders(){
+  var p=h('div',{class:'panel rmp',role:'dialog','aria-modal':'true','aria-label':T.rmTitle});
+  p.appendChild(h('div',{class:'phead'},[h('span'),xBtn()]));
+  p.appendChild(h('div',{class:'htitle',text:T.rmTitle}));
+  var box=h('div',{class:'alist'});p.appendChild(box);
+  function draw(){
+    box.innerHTML='';
+    var L=rmPending();
+    if(!L.length){box.appendChild(h('p',{class:'pjempty',text:T.rmEmpty}));rmUpdate();return}
+    var now=rmStamp(new Date());
+    L.forEach(function(x){
+      var due=x.rmd<=now;
+      var go=h('div',{class:'atxt rmgo',role:'button',tabindex:'0',onclick:function(){srcJump(x)},onkeydown:function(e){if(e.key==='Enter'){e.preventDefault();srcJump(x)}}},[
+        h('div',{class:'at',text:dispText(x.text)}),h('div',{class:'am'+(due?' rmdue':''),text:rmLabel(x)})]);
+      var row=h('div',{class:'arow'},[go,
+        h('button',{class:'abtn',type:'button',text:T.rmSnooze,onclick:function(){var d=new Date();d.setHours(d.getHours()+1);x.rmd=rmStamp(d);delete x.rmx;queueSave();draw();rmUpdate()}}),
+        h('button',{class:'abtn',type:'button',text:T.rmOk,onclick:function(){x.rmx=1;queueSave();draw();rmUpdate()}})]);
+      box.appendChild(row);
+    });
+    rmUpdate();
+  }
+  draw();
+  showSheet(p,true);
+}
+function rmEdit(anchor,it,done){
+  var now=new Date(),dDef=it.layer==='day'?it.key:dkey(today());
+  var cur=it.rmd||'',dv=cur?cur.slice(0,10):dDef,tv=cur?cur.slice(11):'';
+  if(!tv){
+    if(dv===dkey(today())){var n1=new Date(now.getTime()+3600000);tv=n1.getDate()!==now.getDate()?'23:00':pad(n1.getHours())+':00'}
+    else tv='09:00';
+  }
+  var box=h('div',{class:'pmenu rcust rmpop'});
+  var di=h('input',{type:'date',class:'rmin',value:dv,'aria-label':T.rmDate}),ti=h('input',{type:'time',class:'rmin',value:tv,'aria-label':T.rmTime});
+  box.appendChild(h('div',{class:'rct',text:T.rmSet}));
+  box.appendChild(h('div',{class:'rmrow'},[di,ti]));
+  box.appendChild(h('p',{class:'rmnote',text:T.rmNote}));
+  var acts=h('div',{class:'rmacts'});
+  if(cur)acts.appendChild(h('button',{type:'button',class:'rcno',text:T.rmClear,onclick:function(){popClose();done('')}}));
+  acts.appendChild(h('button',{type:'button',class:'rcok',text:T.lkOk,onclick:function(){
+    if(!di.value||!ti.value)return;popClose();done(di.value+'T'+ti.value)}}));
+  box.appendChild(acts);
+  popOpen(anchor,box);
 }
 function srcJump(o){
   closeSheet();
@@ -5528,12 +5724,25 @@ function openSheet(it){
     stash(it,'pin');closeSheet();render();toast(T.archived,{label:T.undo,fn:function(){unstash(it);render()}});
   }}):null;
   var calB=h('button',{class:'ibtn',type:'button',title:T.moveTo,'aria-label':T.moveTo,onclick:function(){popCal(calB,curDay,function(k){moveToDay(it,k)})}},[h('span',{class:'ico',html:CAL_I})]);
-  var rB=h('div',{class:'ibg'},[calB]);
+  var rmB0=h('button',{class:'ibtn'+(it.rmd&&!it.rmx?' on':''),type:'button',title:T.rmBtn,'aria-label':T.rmBtn,onclick:function(){
+    rmEdit(rmB0,it,function(v){
+      if(v){it.rmd=v;delete it.rmx;toast(T.rmOn+' · '+rmLabel(it))}else{delete it.rmd;delete it.rmx;toast(T.rmOff)}
+      queueSave();rmB0.classList.toggle('on',!!v);rmSeen[it.id+'|'+v]=rmStamp(new Date())>=v?1:0;rmUpdate();
+    });
+  }},[h('span',{class:'ico',html:ALARM_I})]);
+  var rB=h('div',{class:'ibg'},[calB,rmB0]);
   var rroot=(it.src&&findItem(it.src))||it;
   if(it.layer==='day'||rroot.rep){
     var repCur=rroot.rep||'';
     var rpb=h('button',{class:'ibtn'+(repCur?' on':''),type:'button',title:T.repeat,'aria-label':T.repeat,onclick:function(){
-      popMenu(rpb,[['',T.repNone],['w',T.repW],['m',T.repM],['y',T.repY]],repCur,function(v){repCur=v;setRep(it,v);rpb.classList.toggle('on',!!v)});
+      var rk=repCur.indexOf('d:')===0?'d':repCur.indexOf('wd:')===0?'wd':repCur;
+      popMenu(rpb,[['',T.repNone],['w',T.repW],['m',T.repM],['y',T.repY],['d',rk==='d'?repLabel(repCur):T.repD],['wd',rk==='wd'?repLabel(repCur):T.repWd]],rk,function(v){
+        if(v==='d'||v==='wd'){
+          var seedWd=(pd(it.layer==='day'?it.key:dkey(today())).getDay()+6)%7;
+          setTimeout(function(){repCustom(rpb,v,repCur,seedWd,function(nv){repCur=nv;setRep(it,nv);rpb.classList.toggle('on',!!nv)})},0);
+          return;
+        }
+        repCur=v;setRep(it,v);rpb.classList.toggle('on',!!v)});
     }},[h('span',{class:'ico',html:REP_I})]);
     rB.appendChild(rpb);
   }
@@ -7158,6 +7367,7 @@ function ltNav(){
   n.appendChild(l);n.appendChild(c);n.appendChild(r);
   var gb=lh('button','lt-gear');gb.type='button';gb.setAttribute('aria-label',T.settings);gb.title=T.settings;
   var g0=document.getElementById('gear');gb.innerHTML=g0?g0.innerHTML:'';gb.onclick=openSettings;n.appendChild(gb);
+  var lr=lh('button','lt-rm');lr.type='button';lr.id='ltRm';lr.setAttribute('aria-label',T.rmTitle);lr.title=T.rmTitle;lr.innerHTML=ALARM_I;lr.hidden=!rmPending().length;lr.onclick=function(){openReminders()};n.appendChild(lr);
   return n;
 }
 function ltDay(app){
@@ -7510,7 +7720,7 @@ if(!S.seeded){S.seeded=true;persist()}
 (function(){try{var d=document.createElement('div');d.style.cssText='position:absolute;top:-999px;left:0;width:100px;height:100px;overflow:scroll;visibility:hidden';document.body.appendChild(d);var w=d.offsetWidth-d.clientWidth;d.remove();document.documentElement.style.setProperty('--sbw',Math.max(0,w)+'px')}catch(e){}})();
 document.getElementById('gear').setAttribute('aria-label',T.settings);
 document.getElementById('pinBtn').setAttribute('aria-label',T.pins);
-buildTabs();render();
+buildTabs();render();rmInit();
 syncBtnUpdate();
 if(location.hash==='#aktar')xferServe();
 
