@@ -341,6 +341,12 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .ntblb svg{width:20px;height:20px}
 .nadd{display:block;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:var(--chip);border-radius:14px;padding:12px 14px;overflow:hidden;font:400 calc(20px*var(--hs))/1.3 var(--hand);color:var(--ink)}
 .nadd::placeholder{color:var(--ink-faint)}
+.naw{position:relative;flex:1 1 auto;min-width:0}
+.naw .nadd{padding-right:44px}
+.naddrow .naw .nadd{width:100%;padding-right:44px}
+.nent{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--paper);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nent[hidden]{display:none}
+.nent svg{width:17px;height:17px;display:block}
 .nlist{margin-top:6px}
 .nrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;padding:11px 2px;border-bottom:1px solid var(--rule)}
 .nrow .ntx{flex:1 1 0;min-width:0}
@@ -610,10 +616,9 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .mvrow.cmp .chip{flex:0 0 auto;min-width:0;padding:9px 12px;font-size:13px;background:none;border:1px solid var(--rule-strong);border-radius:999px;white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .mvrow.cmp .dtxt{flex:none;padding:10px 8px;font:500 14px/1.1 var(--sans);color:var(--danger)}
 @media (max-width:520px){
-  .ptd{grid-template-columns:30px minmax(0,1fr) auto}
-  .ptd .pdel{display:none}
+  .ptd{grid-template-columns:30px minmax(0,1fr) auto 28px}
+  .ptd .pdel{display:grid;width:28px}
   .ptd:has(textarea:focus) .pdt{display:none}
-  .ptd:has(textarea:focus) .pdel{display:grid;width:30px}
   .pdt.has .pdp,.pdt.has .pdx{display:none}
   .pdt .dfull{display:none}
   .pdt.has .pdl{padding:5px 10px}
@@ -674,10 +679,35 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .ibg .ibtn input,.ibg .ibtn select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 .ibg .ibtn:hover,.ibg .dtxt:hover{background:var(--chip)}
 .ibg .dtxt.arch{color:var(--ink-soft)}
+.ibg .isep{flex:none;width:1px;height:20px;margin:0 6px;background:var(--rule-strong)}
+@media (max-width:400px){.ibg .isep{margin:0 3px}}
 .mvrow.cmp .ibg .dtxt,.mvrow.cmp .ibg .ibtn{padding:0}
 .mvrow.cmp .ibg .dtxt svg,.mvrow.cmp .ibg .ico svg{width:20px;height:20px}
 @media (max-width:400px){.mvrow.cmp .ibg .dtxt svg,.mvrow.cmp .ibg .ico svg{width:19px;height:19px}}
-@media (max-width:400px){.mvrow.cmp .chip{padding:9px 8px;font-size:12.5px}.mvrow.cmp{gap:4px}.ibg{gap:0}.ibg .ibtn,.ibg .dtxt{width:32px;height:34px;border-radius:12px}.ibg .ico svg,.ibg .dtxt svg{width:19px;height:19px}}
+/* phones: the move chips join into one compact pill so the icons stay on the same row */
+@media (max-width:520px){
+  .mvrow.cmp{flex-wrap:wrap;gap:6px 0}
+  .mvrow.cmp .chip{padding:8px 8px;font-size:12.5px;border-radius:0;margin:0;border-left-width:0}
+  .mvrow.cmp .chip:first-child{border-left-width:1px;border-radius:999px 0 0 999px;padding-left:11px}
+  .mvrow.cmp .chip:has(+ .ibg){border-radius:0 999px 999px 0;padding-right:11px}
+  .mvrow.cmp .chip:first-child:has(+ .ibg){border-radius:999px;padding:8px 11px;border-left-width:1px}
+  .mvrow.cmp .ibg{margin-left:auto}
+}
+@media (max-width:440px){
+  .mvrow.cmp .chip{padding:8px 6px;font-size:12px}
+  .mvrow.cmp .chip:first-child{padding-left:9px}
+  .mvrow.cmp .chip:has(+ .ibg){padding-right:9px}
+  .mvrow.cmp .ibg .ibtn,.mvrow.cmp .ibg .dtxt{width:29px}
+  .mvrow.cmp .ibg .isep{margin:0 2px}
+}
+@media (max-width:380px){
+  .mvrow.cmp .chip{padding:8px 5px}
+  .mvrow.cmp .chip:first-child{padding-left:8px}
+  .mvrow.cmp .chip:has(+ .ibg){padding-right:8px}
+  .mvrow.cmp .ibg .ibtn,.mvrow.cmp .ibg .dtxt{width:27px}
+  .mvrow.cmp .ibg .isep{margin:0 1px}
+}
+@media (max-width:400px){.ibg{gap:0}.ibg .ibtn,.ibg .dtxt{width:32px;height:34px;border-radius:12px}.ibg .ico svg,.ibg .dtxt svg{width:19px;height:19px}}
 .mvrow.cmp2{display:flex;flex-wrap:nowrap;gap:8px;padding:2px 0 4px;margin:0;border:0}
 .dpill{flex:1 1 0;min-width:0;display:flex;align-items:center;background:none;border:1px solid var(--rule-strong);border-radius:999px;padding:0 10px 0 14px}
 .mvrow .dpill input[type=date]{flex:1 1 auto;min-width:0;width:100%;background:none;border-radius:0;padding:9px 0;font:14px var(--sans);color:var(--ink)}
@@ -774,6 +804,8 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .qrow.done .notebtn.has~.more{display:grid}
 .row .notebtn.has,.qrow .notebtn{width:34px;min-width:34px}
 .row .notebtn.has~.more{display:none}
+.instp .instl{margin:6px 0 4px;padding-left:22px;display:flex;flex-direction:column;gap:12px;font:400 14.5px/1.5 system-ui,sans-serif;color:var(--ink)}
+.instp .instl li::marker{color:var(--blue);font-weight:700}
 .updp .uph{margin:22px 0 8px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .updp .upl{display:flex;flex-direction:column;gap:2px}
 .updp .upi{padding:10px 0;border-bottom:1px solid var(--rule)}
@@ -1056,8 +1088,10 @@ select option:disabled{color:var(--ink-faint)}
 .sdrawer{border-top:1px solid var(--rule)}
 .stabs{display:flex;gap:2px;margin:16px 0 14px}
 .panel.sett>.stabs{margin-top:14px;padding-top:6px;border-top:1px solid var(--rule)}
-.gbtns{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 12px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--rule)}
-.gbtns .sbtn{white-space:nowrap;text-align:left}
+.gbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--rule)}
+.gbtns .sbtn{text-align:center;min-width:0;padding-left:8px;padding-right:8px}
+.gbtns .sbtn:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:340px){.gbtns .sbtn{font-size:12.5px;padding-left:4px;padding-right:4px;white-space:nowrap}}
 .gbtns .gh{font-size:12px;line-height:1.35;color:var(--ink-faint);margin:0;min-width:0}
 .stab{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 0;min-width:0;padding:11px 4px 12px;margin-bottom:-1px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-soft);font:600 13px/1 var(--sans);text-align:center;white-space:nowrap;cursor:pointer}
 .stab i{flex:none;display:grid;place-items:center}.stab span{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1524,9 +1558,13 @@ var TX={
     lkBtn:'Şifre koyun',lkLockNow:'Kilitleyin',lkChange:'Şifreyi değiştirin',lkRemove:'Şifreyi kaldırın',lkSetTi:'Bu sekmeyi şifreleyin',lkSetNote:'Şifrenizi unutursanız bu sekmedeki notlar geri getirilemez; kurtarma kodu yoktur. Notlar bu cihazda ve Drive yedeğinde şifreli saklanır. Açıkken 5 dakika dokunmazsanız sekme kendiliğinden kilitlenir.',lkPw:'Şifre',lkPw2:'Şifre (tekrar)',lkCur:'Şu anki şifre',lkNew:'Yeni şifre',lkGo:'Şifreleyin',lkGoWeak:'Yine de şifreleyin',lkWeak:'Kısa şifre kolay tahmin edilir; en az 6 karakter önerilir.',lkMis:'Şifreler aynı değil',lkEmpty:'Şifreyi yazın',lkBad:'Şifre yanlış',lkFail:'Şifrelenemedi',lkSaved:'Sekme şifrelendi',lkChanged:'Şifre değişti',lkRemoved:'Şifre kaldırıldı',lkLocked:'Sekme kilitlendi',lkAuto:'Şifreli sekmeler kilitlendi',lkPanelTi:'Bu sekme şifreli',lkPanelNote:'Şifrenizi unutursanız notlar geri getirilemez.',lkOpen:'Açın',lkOpening:'Açılıyor…',lkDelTab:'Sekmeyi ve notlarını silin',lkDelSure:'Notlar da silinecek. Emin misiniz?',lkNo:'Bu tarayıcı şifrelemeyi desteklemiyor.',
     openLink:'Linki açın',projects:'Projeler',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu güne',tmrwS:'Yarına',nextS:'Ertesi güne',toWeekS:'Haftaya',toMonthS:'Aya',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',repD:'Her … günde bir',repWd:'Haftanın günleri',repEvN:'günde bir',rmBtn:'Hatırlatıcı',rmTitle:'Hatırlatıcılar',rmSet:'Hatırlatıcı kurun',rmDate:'Tarih',rmTime:'Saat',rmClear:'Kaldırın',rmEmpty:'Bekleyen hatırlatıcı yok.',rmSnooze:'+1 sa',rmOk:'Tamam',rmNote:'Uygulama açıkken balon belirir; kapalıyken açtığınızda balonda bekler.',rmOn:'Hatırlatıcı kuruldu',rmOff:'Hatırlatıcı kaldırıldı',rmPend:'hatırlatıcı bekliyor',rmSee:'Görün',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',nb:'Zamansız Notlar',nbAll:'Diğer',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Sekme adı',nbNewTab:'Yeni sekme',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Sekmesiz',nbRename:'Adı değiştirin',nbDelTab:'Sekmeyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 sekme',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
     deleted:'Silindi',undo:'geri alın',moved:'Taşındı',archive:'Arşiv',arch:'Arşivleyin',archived:'Arşivlendi',trashT:'Çöp',archEmpty:'Arşivde madde yok.',trashEmpty:'Silinen madde yok.',archNote:'Arşivlenenler sayfalardan kalkar; Zamansız Notlar\u2019daki Arşiv sekmesiyle aynı yerdir.',trashNote:'Çöpteki maddeler 30 gün burada kalır, sonra kalıcı olarak silinir.',putBack:'Geri koyun',delForever:'Kalıcı silin',emptyTrash:'Çöpü boşaltın',emptySure:'Emin misiniz? Tekrar dokunun',backed:'Geri konuldu',hideDone:'Bitenleri gizleyin',hidS:'biten gizli',hideAgain:'Bitenleri gizleyin',hideDoneL:'Biten yok',
-    settings:'Ayarlar',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek',
+    settings:'Ayarlar',nbEnter:'Ekleyin (Enter)',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek',
     backupNote:'Defteriniz bu tarayıcıda saklanır. Arada bir yedek alın.',
-    saveBackup:'Kaydedin',copyBackup:'Kopyalayın',aboutHow:'Nasıl Kullanılır',aboutTour:'Tura Başlayın',updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',repMd:'Ayın belirli günü',repMdT:'Her ayın … günü',repMdU:'. günü',repMdNote:'Ay o güne yetmiyorsa ayın son gününe düşer.',rmSerSet:'Her tekrarda hatırlatın',rmSerNote:'Tekrarın düştüğü her günde bu saatte hatırlatır.',rmSerOn:'Her tekrarda hatırlatılacak',rmBubble:'Hatırlatıcı balonu',rmHide:'Balonu gizleyin',rmHideNote:'Ayarlar’dan yeniden açabilirsiniz.',rmHidden:'Balon gizlendi',rmHintOff:'Hatırlatıcı kuruldu, ama balon gizli',rmHintOn:'Açın',betaTag:'(beta)',betaNote:'Yarın Defteri erken aşamada (beta) bir tasarımdır: yeni özellikler eklenirken bazı şeyler değişebilir ya da aksayabilir. Verilerinizi arada Yedek sekmesinden kaydetmenizi öneririz.',updHint:'Yenilikler ve değişiklikler, yeniden eskiye.',howHint:'Her özelliği küçük canlı örneklerle anlatır.',askCancel:'Vazgeçin',
+    saveBackup:'Kaydedin',copyBackup:'Kopyalayın',aboutHow:'Nasıl Kullanılır',aboutTour:'Tura Başlayın',instBtnM:'Ana ekrana ekleyin',instBtnD:'Masaüstüne ekleyin',instHint:'Uygulama gibi, kendi penceresinde ya da tam ekran açılır.',instTitle:'Kısayol ekleyin',instDone:'Kısayol eklendi',instNo:'Bu tarayıcı doğrudan eklemeye izin vermiyor; adımlar aşağıda.',instBack:'Ayarlar',
+instIos:['Bu sayfayı Safari’de açın.','Altta (iPad’de üstte) Paylaş düğmesine dokunun.','Listeyi kaydırıp “Ana Ekrana Ekle”yi seçin.','“Ekle”ye dokunun: defter ana ekranda uygulama gibi görünür.'],
+instAnd:['Chrome’da sağ üstteki ⋮ menüsünü açın.','“Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin.','Onaylayın: simge ana ekrana gelir.'],
+instDesk:['Chrome ya da Edge’de adres çubuğunun sağındaki yükle simgesine (⊕) tıklayın.','Görünmüyorsa ⋮ menüsünden “Uygulamayı yükle” ya da “Yayınla ve paylaş › Kısayol oluştur”u seçin.','Safari’de (Mac): Dosya › Dock’a Ekle. Firefox masaüstünde bunu desteklemez.'],
+updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',repMd:'Ayın belirli günü',repMdT:'Her ayın … günü',repMdU:'. günü',repMdNote:'Ay o güne yetmiyorsa ayın son gününe düşer.',rmSerSet:'Her tekrarda hatırlatın',rmSerNote:'Tekrarın düştüğü her günde bu saatte hatırlatır.',rmSerOn:'Her tekrarda hatırlatılacak',rmBubble:'Hatırlatıcı balonu',rmHide:'Balonu gizleyin',rmHideNote:'Ayarlar’dan yeniden açabilirsiniz.',rmHidden:'Balon gizlendi',rmHintOff:'Hatırlatıcı kuruldu, ama balon gizli',rmHintOn:'Açın',betaTag:'(beta)',betaNote:'Yarın Defteri erken aşamada (beta) bir tasarımdır: yeni özellikler eklenirken bazı şeyler değişebilir ya da aksayabilir. Verilerinizi arada Yedek sekmesinden kaydetmenizi öneririz.',updHint:'Yenilikler ve değişiklikler, yeniden eskiye.',howHint:'Her özelliği küçük canlı örneklerle anlatır.',askCancel:'Vazgeçin',
     askSaveT:'Yedeği dosya olarak kaydedin',askSaveB:'Defteriniz tek bir yedek dosyası olarak cihazınıza iner. Defterde bir şey değişmez.',askSaveGo:'Dosyayı kaydedin',
     askCopyT:'Yedeği metin olarak kopyalayın',askCopyB:'Aynı yedek, dosya yerine <b>metin</b> olarak panoya kopyalanır; bir yere yapıştırıp saklayabilirsiniz. Defterde bir şey değişmez.',askCopyGo:'Metni kopyalayın',
     askRestT:'Yapıştırdığınız metinden yükleyin',askRestB:'Kopyaladığınız yedek metnini yapıştıracağınız bir kutu açılır. Yüklenirse <b>mevcut defterinizin yerine geçer</b>; önce otomatik kopya alınır.',askRestGo:'Kutuyu açın',
@@ -1660,9 +1698,13 @@ var TX={
     lkBtn:'Add password',lkLockNow:'Lock now',lkChange:'Change password',lkRemove:'Remove password',lkSetTi:'Encrypt this tab',lkSetNote:'If you forget the password, the notes in this tab cannot be recovered; there is no recovery code. Notes are stored encrypted on this device and in your Drive backup. The tab locks itself after 5 minutes without use.',lkPw:'Password',lkPw2:'Password (again)',lkCur:'Current password',lkNew:'New password',lkGo:'Encrypt',lkGoWeak:'Encrypt anyway',lkWeak:'A short password is easy to guess; 6 or more characters is recommended.',lkMis:'Passwords do not match',lkEmpty:'Enter the password',lkBad:'Wrong password',lkFail:'Could not encrypt',lkSaved:'Tab encrypted',lkChanged:'Password changed',lkRemoved:'Password removed',lkLocked:'Tab locked',lkAuto:'Encrypted tabs were locked',lkPanelTi:'This tab is encrypted',lkPanelNote:'If you forget the password, the notes cannot be recovered.',lkOpen:'Open',lkOpening:'Opening…',lkDelTab:'Delete tab and its notes',lkDelSure:'Its notes will be deleted too. Sure?',lkNo:'This browser does not support encryption.',
     openLink:'Open link',projects:'Projects',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',repD:'Every … days',repWd:'Days of the week',repEvN:'days',rmBtn:'Reminder',rmTitle:'Reminders',rmSet:'Set a reminder',rmDate:'Date',rmTime:'Time',rmClear:'Remove',rmEmpty:'No pending reminders.',rmSnooze:'+1 h',rmOk:'Done',rmNote:'A bubble appears while the app is open; if it was closed, it waits there when you open it.',rmOn:'Reminder set',rmOff:'Reminder removed',rmPend:'reminder waiting',rmSee:'View',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',nb:'Timeless Notes',nbAll:'Other',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Tab name',nbNewTab:'New tab',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No tab',nbRename:'Rename',nbDelTab:'Delete tab',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 tabs',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
     deleted:'Deleted',undo:'undo',moved:'Moved',archive:'Archive',arch:'Archive',archived:'Archived',trashT:'Trash',archEmpty:'Nothing archived.',trashEmpty:'Nothing deleted.',archNote:'Archived items leave the pages; this is the same place as the Archive tab in Timeless Notes.',trashNote:'Items in the trash stay here for 30 days, then are removed for good.',putBack:'Put back',delForever:'Delete for good',emptyTrash:'Empty trash',emptySure:'Sure? Tap again',backed:'Put back',hideDone:'Hide done',hidS:'done hidden',hideAgain:'Hide done',hideDoneL:'No done items',
-    settings:'Settings',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup',
+    settings:'Settings',nbEnter:'Add (Enter)',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup',
     backupNote:'Your notebook is stored in this browser. A backup now and then is a good idea.',
-    saveBackup:'Save',copyBackup:'Copy',aboutHow:'How to Use',aboutTour:'Start the Tour',updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repMd:'Day of the month',repMdT:'Every month on day …',repMdU:'(day)',repMdNote:'If a month is too short, the last day is used.',rmSerSet:'Remind on each repeat',rmSerNote:'Reminds at this time on every day the repeat lands.',rmSerOn:'Reminding on each repeat',rmBubble:'Reminder bubble',rmHide:'Hide the bubble',rmHideNote:'You can turn it back on in Settings.',rmHidden:'Bubble hidden',rmHintOff:'Reminder set, but the bubble is hidden',rmHintOn:'Show',betaTag:'(beta)',betaNote:'Tomorrow\u2019s Notebook is an early-stage (beta) design: while new features are added, some things may change or break. We suggest saving your data from the Backup tab now and then.',updHint:'What is new and changed, newest first.',howHint:'Explains every feature with small live examples.',askCancel:'Cancel',
+    saveBackup:'Save',copyBackup:'Copy',aboutHow:'How to Use',aboutTour:'Start the Tour',instBtnM:'Add to Home Screen',instBtnD:'Add to desktop',instHint:'Opens like an app, in its own window or full screen.',instTitle:'Add a shortcut',instDone:'Shortcut added',instNo:'This browser does not allow adding directly; the steps are below.',instBack:'Settings',
+instIos:['Open this page in Safari.','Tap the Share button at the bottom (at the top on iPad).','Scroll the list and choose \u201cAdd to Home Screen\u201d.','Tap \u201cAdd\u201d: the notebook shows up on your home screen like an app.'],
+instAnd:['In Chrome, open the \u22ee menu at the top right.','Choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.','Confirm: the icon lands on your home screen.'],
+instDesk:['In Chrome or Edge, click the install icon (\u2295) at the right end of the address bar.','If you do not see it, use the \u22ee menu: \u201cInstall app\u201d or \u201cCast, save and share \u203a Create shortcut\u201d.','In Safari (Mac): File \u203a Add to Dock. Firefox on desktop does not support this.'],
+updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repMd:'Day of the month',repMdT:'Every month on day …',repMdU:'(day)',repMdNote:'If a month is too short, the last day is used.',rmSerSet:'Remind on each repeat',rmSerNote:'Reminds at this time on every day the repeat lands.',rmSerOn:'Reminding on each repeat',rmBubble:'Reminder bubble',rmHide:'Hide the bubble',rmHideNote:'You can turn it back on in Settings.',rmHidden:'Bubble hidden',rmHintOff:'Reminder set, but the bubble is hidden',rmHintOn:'Show',betaTag:'(beta)',betaNote:'Tomorrow\u2019s Notebook is an early-stage (beta) design: while new features are added, some things may change or break. We suggest saving your data from the Backup tab now and then.',updHint:'What is new and changed, newest first.',howHint:'Explains every feature with small live examples.',askCancel:'Cancel',
     askSaveT:'Save the backup as a file',askSaveB:'Your notebook is downloaded to this device as a single backup file. Nothing changes in your notebook.',askSaveGo:'Save the file',
     askCopyT:'Copy the backup as text',askCopyB:'The same backup is copied to the clipboard as <b>text</b> instead of a file, so you can paste it somewhere to keep. Nothing changes in your notebook.',askCopyGo:'Copy the text',
     askRestT:'Restore from pasted text',askRestB:'A box opens where you paste the backup text you copied. If loaded, it <b>replaces your current notebook</b>; an automatic copy is made first.',askRestGo:'Open the box',
@@ -1902,7 +1944,7 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:o&&o.font==='hand'?'hand':'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
   return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,yrev:false,hideDone:false,syncOn:false,syncEmail:'',syncRev:null,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
@@ -4447,13 +4489,15 @@ function pageNb(){
     var add=h('textarea',{class:'nadd',rows:'1',placeholder:T.nbAddPh,spellcheck:'false','aria-label':T.nbAddPh});
     add.value=nbDraftGet();
     add.addEventListener('input',function(){nbFit(add);nbDraftSet(add.value)});
+    function nbCommit(){
+      var v=add.value.trim();if(!v)return;
+      S.nb.notes.unshift({id:uid(),text:v.slice(0,4000),tab:nbOwnTab(),t:Date.now()});queueSave();
+      nbDraftSet('');nbRedraw();var a2=document.querySelector('.nadd');if(a2)a2.focus();
+    }
     add.addEventListener('keydown',function(e){
-      if(e.key==='Enter'&&!e.shiftKey){
-        e.preventDefault();var v=add.value.trim();if(!v)return;
-        S.nb.notes.unshift({id:uid(),text:v.slice(0,4000),tab:nbOwnTab(),t:Date.now()});queueSave();
-        nbDraftSet('');nbRedraw();var a2=document.querySelector('.nadd');if(a2)a2.focus();
-      }
+      if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();nbCommit()}
     });
+    var addW=nbEnterWrap(add,nbCommit);
     var tblBtn=h('button',{type:'button',class:'ntrash ntblb','aria-label':T.tblAdd,title:T.tblAdd,html:TBL_I,onclick:function(){
       if(S.nb.notes.length>=1000)return;
       var nn={id:uid(),text:'',tab:nbOwnTab(),t:Date.now(),tb:{ti:'',cols:['',''],rows:[{n:'',v:['','']},{n:'',v:['','']}]}};
@@ -4463,7 +4507,7 @@ function pageNb(){
     var sortBtn=h('button',{type:'button',class:'ntrash ntblb nsort','aria-pressed':String(byT),'aria-label':byT?T.nbSortT:T.nbSortM,title:byT?T.nbSortT:T.nbSortM,html:byT?SORTT_I:SORTM_I,onclick:function(){
       S.nb.sort=byT?'manual':'time';queueSave();nbRedraw();toast(S.nb.sort==='time'?T.nbSortT:T.nbSortM);
     }});
-    arow.appendChild(add);arow.appendChild(tblBtn);arow.appendChild(sortBtn);arow.appendChild(tbtn);body.appendChild(arow);focusAdd=add;
+    arow.appendChild(addW);arow.appendChild(tblBtn);arow.appendChild(sortBtn);arow.appendChild(tbtn);body.appendChild(arow);focusAdd=add;
     var list=S.nb.notes.filter(function(n){return !n.d&&(nbTab==='every'?!lkEnc(n.tab):(nbTab==='all'?!n.tab:n.tab===nbTab))});
     if(S.nb.sort==='time')list=list.slice().sort(function(a,b){return (b.t||0)-(a.t||0)});
     if(!list.length)body.appendChild(h('p',{class:'pjempty',text:T.nbEmpty}));
@@ -4668,6 +4712,14 @@ function tblRow(n,tabs){
   return row;
 }
 var nbFromKey='',nbPrev='all';
+var ENT_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg>';
+/* a small down-arrow inside the add field: the same as pressing Enter */
+function nbEnterWrap(ta,commit){
+  var b=h('button',{type:'button',class:'nent','aria-label':T.nbEnter,title:T.nbEnter,html:ENT_I,onmousedown:function(e){e.preventDefault()},onclick:function(){commit()}});
+  function sync(){b.hidden=!ta.value.trim()}
+  ta.addEventListener('input',sync);sync();
+  return h('div',{class:'naw'},[ta,b]);
+}
 function nbDraftGet(){if(lkEnc(nbTab))return nbDraftMem;try{return localStorage.getItem('defter.nbdraft')||''}catch(e){return ''}}
 function nbDraftSet(v){if(lkEnc(nbTab)){nbDraftMem=v;return}try{if(v)localStorage.setItem('defter.nbdraft',v);else localStorage.removeItem('defter.nbdraft')}catch(e){}}
 function nbRedraw(tab){if(tab)nbTab=tab;if(view==='nb')render()}
@@ -4683,7 +4735,7 @@ var PJ_I='<svg viewBox="0 0 18 18" aria-hidden="true" fill="var(--blue-wash)" st
 var PJ_W='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 5.4a1.6 1.6 0 0 1 1.6-1.6h3l1.6 1.8h5a1.6 1.6 0 0 1 1.6 1.6v6a1.6 1.6 0 0 1-1.6 1.6H4.2a1.6 1.6 0 0 1-1.6-1.6Z"/></svg>';
 var EYE_ON='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 9S4.5 4.2 9 4.2 16.2 9 16.2 9 13.5 13.8 9 13.8 1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/></svg>';
 var EYE_OFF='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 9S4.5 4.2 9 4.2 16.2 9 16.2 9 13.5 13.8 9 13.8 1.8 9 1.8 9z"/><circle cx="9" cy="9" r="2.2"/><path d="M3 15L15 3"/></svg>';
-var ARCH_I=LATER_I;
+var ARCH_I='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M5 8.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5M10 12.5h4"/></svg>';
 var CAL_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>';
 var REP_S='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3"/><path d="M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></svg>';
 var REP_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3"/><path d="M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3"/></svg>';
@@ -5884,6 +5936,7 @@ function openSheet(it){
     rB.appendChild(rpb);
   }
   
+  rB.appendChild(h('span',{class:'isep','aria-hidden':'true'}));
   if(archBtn)rB.appendChild(archBtn);rB.appendChild(delBtn);
   rA.appendChild(rB);
   p.appendChild(rA);
@@ -6384,7 +6437,7 @@ function demoMove(){
   var chips=[T.tmrwS,T.toWeekS,T.toMonthS].map(function(x){return mk('chip','',x,false)}),i;
   chips.forEach(function(c,k){c.textContent=[T.tmrwS,T.toWeekS,T.toMonthS][k]});
   var mv=h('div',{class:'mvrow cmp'},chips);
-  mv.appendChild(h('div',{class:'ibg'},[mk('ibtn',CAL_I,T.moveTo,true),mk('ibtn',REP_I,T.repeat,true),mk('dtxt arch',ARCH_I,T.arch,false),mk('dtxt',TRASH_I,T.del,false)]));
+  mv.appendChild(h('div',{class:'ibg'},[mk('ibtn',CAL_I,T.moveTo,true),mk('ibtn',REP_I,T.repeat,true),h('span',{class:'isep','aria-hidden':'true'}),mk('dtxt arch',ARCH_I,T.arch,false),mk('dtxt',TRASH_I,T.del,false)]));
   return dmBox([box,mv,cap]);
 }
 function demoNote(){
@@ -6526,7 +6579,8 @@ function demoNbAdd(){
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var v=ta.value.trim();if(!v)return;addNote(v);ta.value='';nbFit(ta)}
   });
   ta.addEventListener('input',function(){nbFit(ta)});
-  return dmBox([h('div',{class:'naddrow'},[ta,tblB,sortB,tr]),list]);
+  var taW=nbEnterWrap(ta,function(){var v=ta.value.trim();if(!v)return;addNote(v);ta.value='';nbFit(ta);ta.dispatchEvent(new Event('input'))});
+  return dmBox([h('div',{class:'naddrow'},[taW,tblB,sortB,tr]),list]);
 }
 function demoNbLock(){
   var strip=h('div',{class:'nbtabs'}),cap=dmCap(''),locked=true;
@@ -6548,7 +6602,11 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Yazı alanında aşağı ok','Zamansız Notlar’da yazdığınız metnin sağında küçük bir aşağı ok belirir; dokununca not Enter’a basmış gibi aşağıdaki listeye eklenir.'],
+['Not penceresinde düzen','Satırın üç noktasıyla açılan pencerede maddelerin yanında artık her zaman × düğmesi var. Alttaki düğmeler işlevine göre iki gruba ayrıldı: tarih ve zaman (taşı, hatırlatıcı, tekrar) ile kaldırma (arşivle, sil). Arşivle ikonu artık saat değil, kutu.'],
+['Yazı tipi ve boyut','El yazısı / Düz yazı seçeneği kaldırıldı; defter artık hep düz yazıyla açılır. Yerine Ayarlar’da dilin yanına yazı boyutu düğmeleri (A− / A+) geldi.'],
 ['Hatırlatıcı','Görevin menüsündeki alarm ikonuyla tarih ve saat verin. Bugün için hatırlatıcı varsa ekranda küçük yuvarlak bir balon çıkar; dokununca liste açılır, satıra dokununca göreve gidersiniz. “+1 sa” erteler, “Tamam” kapatır.'],
+['Ana ekrana / masaüstüne ekleyin','Ayarlar’da yeni bir bağlantı var: tarayıcı izin veriyorsa tek dokunuşla, vermiyorsa adım adım anlatımla defteri masaüstüne ya da telefonun ana ekranına uygulama gibi eklersiniz (iPhone ve iPad’de Paylaş › Ana Ekrana Ekle). Zaten uygulama olarak açıksa bağlantı görünmez.'],
 ['Daha derli toplu tekrar menüsü','Tekrar menüsünde “Her” yazısının yanında hafta, ay ve yıl tek satırda üç düğme olarak durur; altında “Her … günde bir”, “Haftanın günleri” ve “Ayın belirli günü” listelenir.'],
 ['Hızlı notta klavye çubuğu','Telefonda hızlı notun içindeki biçim düğmeleri kalktı, taşma da bitti. Yazarken biçim çubuğu klavyenin hemen üstünde durur: kutucuk, kalın, vurgu, üstü çizili, bağlantı. Bilgisayarda düğmeler notun altında kalır.'],
 ['Her ayın belirli günü','Tekrar menüsüne “Ayın belirli günü” geldi: her ayın 10’u ya da 5. günü gibi. Ay o güne yetmiyorsa son güne düşer.'],
@@ -6570,7 +6628,11 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Down arrow in the add field','In Timeless Notes a small down arrow appears at the right of the text you type; tap it to add the note to the list, just like pressing Enter.'],
+['Tidier note window','The window opened from a row\u2019s three dots now always shows an \u00d7 beside each item. The buttons at the bottom are grouped by purpose: date and time (move, reminder, repeat) and put away (archive, delete). The archive icon is now a box instead of a clock.'],
+['Font and size','The Handwriting / Plain option is gone; the notebook now always uses plain type. The text size buttons (A− / A+) now sit beside the language switch in Settings.'],
 ['Reminders','Give a task a date and time with the alarm icon in its menu. When a reminder is due today, a small round bubble appears on the screen; tap it to open the list, and tap a row to jump to the task. \u201c+1 h\u201d postpones, \u201cDone\u201d dismisses.'],
+['Add to Home Screen / desktop','Settings has a new link: in one tap if your browser allows it, with step-by-step instructions if not, you add the notebook to your desktop or phone home screen as an app (Share \u203a Add to Home Screen on iPhone and iPad). It is hidden when the notebook is already open as an app.'],
 ['A tidier repeat menu','In the repeat menu, \u201cEvery\u201d is followed by week, month and year as three buttons on one row; \u201cEvery \u2026 days\u201d, \u201cDays of the week\u201d and \u201cDay of the month\u201d are listed below.'],
 ['Keyboard bar on quick notes','On a phone the format buttons inside a quick note are gone, and the overflow with them. While you type, the format bar sits right above the keyboard: box, bold, highlight, strikethrough, link. On a computer the buttons stay under the note.'],
 ['Day of the month','The repeat menu has \u201cDay of the month\u201d: the 10th or the 5th of every month, say. If a month is too short, the last day is used.'],
@@ -6590,10 +6652,39 @@ en:[
 ['Small fixes','An opened drawer title in How to Use no longer scrolls away; the icons at the bottom of a quick note no longer shift.']
 ]]
 ]};
-var UPD_IC=[['rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var instEv=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e});
+window.addEventListener('appinstalled',function(){instEv=null;try{toast(T.instDone)}catch(x){}});
+function instStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}
+function instKind(){
+  var ua=navigator.userAgent||'';
+  if(/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return 'ios';
+  if(/Android/.test(ua))return 'and';
+  return 'desk';
+}
+function openInstall(){
+  if(instEv){
+    var ev=instEv;instEv=null;
+    try{ev.prompt();ev.userChoice.then(function(r){if(r&&r.outcome==='accepted')toast(T.instDone)})}catch(x){}
+    return;
+  }
+  var k=instKind(),steps=k==='ios'?T.instIos:k==='and'?T.instAnd:T.instDesk;
+  var p=h('div',{class:'panel instp',role:'dialog','aria-modal':'true','aria-label':T.instTitle});
+  p.appendChild(h('div',{class:'phead'},[
+    h('button',{class:'hback',type:'button',html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',onclick:openSettings},[h('span',{text:T.settings})]),
+    xBtn()
+  ]));
+  p.appendChild(h('div',{class:'htitle',text:T.instTitle}));
+  p.appendChild(h('p',{class:'snote',text:T.instNo}));
+  var ol=h('ol',{class:'instl'});
+  steps.forEach(function(t){ol.appendChild(h('li',{text:t}))});
+  p.appendChild(ol);
+  showSheet(p,true);
+}
+var UPD_IC=[['ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
-  return {pin:NOTE,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,
+  return {add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,
     tbl:G('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),
     upd:G('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>'),
     set:G('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}[k]||'';
@@ -6791,15 +6882,13 @@ function openSettings(){
   }
   var phg0=xb0.parentNode;phg0.insertBefore(icoSep,phg0.firstChild);phg0.insertBefore(icoBox,icoSep);
   if(!standaloneApp&&!fsOK)tabSet.appendChild(h('p',{class:'snote',text:T.fsIos}));
-  function segF(f,name){return h('button',{type:'button',text:name,'aria-pressed':String(S.font===f),onclick:function(){if(S.font!==f)setFont(f)}})}
-  var fontCell=h('div',{class:'scell'},[h('div',{class:'seg'},[segF('hand',T.fontHand),segF('plain',T.fontPlain)])]);
   var zi=ZOOMS.indexOf(S.zoom);if(zi<0)zi=ZOOMS.indexOf(zoomOk(S.zoom));if(zi<0)zi=5;
   var sizeCell=h('div',{class:'scell'},[h('div',{class:'seg'},[
     h('button',{type:'button',text:'A−','aria-label':'−',disabled:zi<=0,onclick:function(){setZoom(ZOOMS[zi-1])}}),
     h('span',{class:'zv',text:Math.round(S.zoom*100)+'%'}),
     h('button',{type:'button',text:'A+','aria-label':'+',disabled:zi>=ZOOMS.length-1,onclick:function(){setZoom(ZOOMS[zi+1])}})
   ])]);
-  tabSet.appendChild(h('div',{class:'srow3'},[langCell,fontCell,sizeCell]));
+  tabSet.appendChild(h('div',{class:'srow3'},[langCell,sizeCell]));
   
   var archB=h('button',{class:'hopen',type:'button',onclick:function(){openArchive('arch')}},[h('span',{text:T.archive}),h('span',{html:ARCH_I})]);
   var trashB=h('button',{class:'hopen',type:'button',onclick:function(){openArchive('trash')}},[h('span',{text:T.trashS}),h('span',{html:TRASH_I})]);
@@ -6921,10 +7010,11 @@ function openSettings(){
   (function(){
     var g=h('div',{class:'gbtns'});
     g.appendChild(h('button',{class:'sbtn',type:'button',onclick:openHelp,text:T.aboutHow+' \u203a'}));
-    g.appendChild(h('p',{class:'gh',text:T.howHint}));
     if(!S.lite){
       g.appendChild(h('button',{class:'sbtn',type:'button',onclick:function(){var k=view;closeSheet();setTimeout(function(){tourStart(k)},260)},text:T.aboutTour+' \u203a'}));
-      g.appendChild(h('p',{class:'gh',text:T.tourHint}));
+    }
+    if(!instStandalone()){
+      g.appendChild(h('button',{class:'sbtn',type:'button',onclick:openInstall,text:(instKind()==='desk'?T.instBtnD:T.instBtnM)+' \u203a'}));
     }
     tabSet.appendChild(g);
   })();
