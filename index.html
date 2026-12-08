@@ -684,14 +684,20 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .mvrow.cmp .ibg .dtxt,.mvrow.cmp .ibg .ibtn{padding:0}
 .mvrow.cmp .ibg .dtxt svg,.mvrow.cmp .ibg .ico svg{width:20px;height:20px}
 @media (max-width:400px){.mvrow.cmp .ibg .dtxt svg,.mvrow.cmp .ibg .ico svg{width:19px;height:19px}}
-/* phones: the move chips join into one compact pill so the icons stay on the same row */
-@media (max-width:520px){
+/* the move chips join into one compact pill (phones and desktop alike) so the icons stay on the same row */
+@media (min-width:0px){
   .mvrow.cmp{flex-wrap:wrap;gap:6px 0}
   .mvrow.cmp .chip{padding:8px 8px;font-size:12.5px;border-radius:0;margin:0;border-left-width:0}
   .mvrow.cmp .chip:first-child{border-left-width:1px;border-radius:999px 0 0 999px;padding-left:11px}
   .mvrow.cmp .chip:has(+ .ibg){border-radius:0 999px 999px 0;padding-right:11px}
   .mvrow.cmp .chip:first-child:has(+ .ibg){border-radius:999px;padding:8px 11px;border-left-width:1px}
   .mvrow.cmp .ibg{margin-left:auto}
+}
+@media (min-width:521px){
+  .mvrow.cmp .chip{padding:8px 13px;font-size:13px}
+  .mvrow.cmp .chip:first-child{padding-left:16px}
+  .mvrow.cmp .chip:has(+ .ibg){padding-right:16px}
+  .mvrow.cmp .chip:first-child:has(+ .ibg){padding:8px 16px}
 }
 @media (max-width:440px){
   .mvrow.cmp .chip{padding:8px 6px;font-size:12px}
@@ -707,6 +713,12 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
   .mvrow.cmp .ibg .ibtn,.mvrow.cmp .ibg .dtxt{width:27px}
   .mvrow.cmp .ibg .isep{margin:0 1px}
 }
+/* the calendar ("any day") is the last segment of the joined pill */
+.mvrow.cmp .chip.cal,.mvrow.cmp .chip.cal:has(+ .ibg),.mvrow.cmp .chip.cal:first-child:has(+ .ibg){display:inline-grid;place-items:center;padding:8px 11px;color:var(--ink-soft)}
+.mvrow.cmp .chip.cal .ico{display:grid;place-items:center}
+.mvrow.cmp .chip.cal svg{width:17px;height:17px;display:block}
+.mvrow.cmp .chip.cal:hover{color:var(--ink)}
+@media (max-width:440px){.mvrow.cmp .chip.cal,.mvrow.cmp .chip.cal:has(+ .ibg),.mvrow.cmp .chip.cal:first-child:has(+ .ibg){padding:8px 8px}.mvrow.cmp .chip.cal svg{width:16px;height:16px}}
 @media (max-width:400px){.ibg{gap:0}.ibg .ibtn,.ibg .dtxt{width:32px;height:34px;border-radius:12px}.ibg .ico svg,.ibg .dtxt svg{width:19px;height:19px}}
 .mvrow.cmp2{display:flex;flex-wrap:nowrap;gap:8px;padding:2px 0 4px;margin:0;border:0}
 .dpill{flex:1 1 0;min-width:0;display:flex;align-items:center;background:none;border:1px solid var(--rule-strong);border-radius:999px;padding:0 10px 0 14px}
@@ -1139,6 +1151,7 @@ select option:disabled{color:var(--ink-faint)}
 .bkbody p{margin:0 0 10px;font:400 14px/1.5 var(--sans);color:var(--ink-soft)}
 .bkbody b{color:var(--ink);font-weight:600}
 .bkcard .sbtn.bkgo{background:var(--blue);color:var(--paper)}
+.bkcard .sbtn.bkgo.dng{background:var(--danger);color:var(--paper)}
 .bkcard .cfpair{margin-top:6px}
 .sbtns.bkdanger{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
 .bbody{padding-bottom:6px}.bbody>.snote:first-child{margin-top:0}
@@ -1590,7 +1603,7 @@ updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',r
     
     about:'Hakkında',
     aboutIntro:'Yarın Defteri, zamanı ve günleri daha iyi algılamak ve yönetebilmek için ortaya çıktı. Dağınık dikkat deneyimi olanlar bilir, gözünün önünde olmayan şey yok gibidir.\nBu yüzden Yarın Defteri\u2019nde bir girdiyi hem bir gün içinden, hem hafta, hem ay, hem de yıl ya da yıllar içinden görebilirsiniz. Böylece unutmazsınız. Ve kolayca erteleyebileceğiniz için stres de yaratmaz.\nGün, hafta, ay, yıl ve 10 yıl aynı işe farklı ölçeklerden bakar. Her işin bir güne sığması gerekmez; zamanını bilmediğiniz işi \u201cbu hafta\u201d, \u201cbu ay\u201d ya da \u201cbu yıl\u201da bırakın, vakti gelince bir güne taşıyın. Bugünü sıkıştırmak yerine zamana yayarsınız.\nHer şey sürüklemeyle olur: görevi başka bir zamana taşıyın, defter ikonuna bırakıp arşivleyin. Zamanı olmayan fikirler ve hatırlanacaklar hızlı notlarda ve Zamansız Notlar\u2019da bekler.',
-    howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',selbarT:'Biçim çubuğu',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
+    howTitle:'Nasıl kullanılır',backExit:'Çıkmak için bir kez daha geri basın',advTitle:'Beta',delAskT:'Silinsin mi?',delAskSoft:'Satır Çöp’e taşınır ve 30 gün orada kalır; Çöp’ten geri alabilirsiniz.\nKalıcı olarak saklamak istiyorsanız silmeyin, arşivleyin: arşivdekiler sayfalardan kalkar ama kaybolmaz.',delAskHard:'Bu satır Çöp’e gitmeden silinir. Hemen ardından çıkan “geri alın” ile dönebilirsiniz.',delGo:'Silin',decSw:'10 yıllık plan',decSub:'{u}/{m} kapatma',decAskT:'10 yıllık planı kapatalım mı?',decAskB:'Bu planı en fazla {m} kez kapatabilirsiniz. Bu, {n}. kapatmanız; sonra {r} hakkınız kalır.\nNotlarınız silinmez, yalnızca görünmez olur. Planı açınca hepsi geri gelir.',decAskLast:'Bu, son kapatma hakkınız. Sonrasında planı açabilirsiniz ama bir daha kapatamazsınız.\nNotlarınız silinmez, yalnızca görünmez olur.',decAskGo:'Kapatın',decLocked:'10 yıllık planı en fazla 3 kez kapatabilirsiniz; hakkınız doldu.',selbarT:'Biçim çubuğu',selbarOn:'Biçim çubuğu: açık',selbarOff:'Biçim çubuğu: kapalı',liteGo:'Rafine moda geçin',liteOff:'Normal moda dönün',
     helpIntro:'Yarın Defteri, kâğıt defterin boş bıraktığı yerleri tamamlar: yazın, işaretleyin, yetişemediğinizi yarına bırakın. Gün, hafta, ay, yıl ve 10 yıl sayfaları birbirine bağlıdır; tarihi belli olmayan işi geniş bir zamana yazar, vakti gelince bir güne taşırsınız.',
     helpTabs:['Yarın Defteri','Hızlı notlar','Zamansız Notlar'],
     helpPin:[
@@ -1646,7 +1659,7 @@ updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',r
         ['Bu yıl içinde','Üstteki + satırı: ayı belli olmayan yıllık işler burada. Yazabilir ya da iş sürükleyebilirsiniz.']
       ],
       decade:[
-        ['10 Yıl','Oklara dokunun ya da sayfayı sağa sola kaydırın: on yıllık dilimler arasında gezersiniz.'],
+        ['10 Yıl','Oklara dokunun ya da sayfayı sağa sola kaydırın: on yıllık dilimler arasında gezersiniz. Kullanmıyorsanız Ayarlar’daki <b>10 yıllık plan</b> anahtarıyla gizleyebilirsiniz (en fazla 3 kez); notlarınız silinmez.'],
         ['Yıllar','On yıl alt alta. Yıl adına dokununca o yılın sayfası açılır. Uzun vadeli hedeflerinizi yılın satırına yazın.'],
         ['Sürükleyin','Bir işi başka yılın satırına sürükleyin: o yıla taşınır. Başlığın yanında çıkan {lr} oklara bırakırsanız sonraki ya da önceki on yılın üst bölümüne düşer. Alttaki {trash} çöp kutusu silmek içindir.']
       ],
@@ -1730,7 +1743,7 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
     
     about:'About',
     aboutIntro:'Yarın Defteri (Tomorrow\u2019s Notebook) came about to perceive and manage time and days better. If you know what scattered attention is like, you know that what is out of sight might as well not exist.\nThat is why, in Yarın Defteri, you can see one entry from within a day, a week, a month, and a year or several years. So you don\u2019t forget it. And because you can postpone it easily, it doesn\u2019t create stress.\nThe day, week, month, year and 10-year pages look at the same work from different scales. Not every task has to fit into a day; leave a task you don\u2019t know when to do in \u201cthis week\u201d, \u201cthis month\u201d or \u201cthis year\u201d, and move it to a day when its time comes. You spread work across time instead of squeezing today.\nEverything works by dragging: move a task to another time, or drop it on the notebook icon to archive it. Ideas and things to remember that have no time attached wait in quick notes and Timeless Notes.',
-    howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',selbarT:'Format bar',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
+    howTitle:'How to use',backExit:'Press back again to exit',advTitle:'Beta',delAskT:'Delete this?',delAskSoft:'The line moves to the Trash and stays there for 30 days; you can get it back from the Trash.\nIf you want to keep it for good, don\u2019t delete it, archive it: archived lines leave the pages but are not lost.',delAskHard:'This line is deleted without going to the Trash. Right after, \u201cundo\u201d brings it back.',delGo:'Delete',decSw:'10-year plan',decSub:'{u}/{m} turned off',decAskT:'Turn off the 10-year plan?',decAskB:'You can turn this plan off up to {m} times. This is turn-off number {n}; {r} left after this.\nYour notes are not deleted, they just stay out of sight. Turn the plan back on and they all return.',decAskLast:'This is your last turn-off. After it you can turn the plan on again, but not off.\nYour notes are not deleted, they just stay out of sight.',decAskGo:'Turn off',decLocked:'You can turn the 10-year plan off up to 3 times; none left.',selbarT:'Format bar',selbarOn:'Format bar: on',selbarOff:'Format bar: off',liteGo:'Switch to Refined mode',liteOff:'Back to the normal mode',
     helpIntro:'Tomorrow\u2019s Notebook fills the gaps a paper notebook leaves: write, tick things off, and leave what you could not finish for tomorrow. The day, week, month, year and 10-year pages are connected; a task with no date goes into a wider span and moves to a day when its time comes.',
     helpTabs:['Notebook','Quick notes','Timeless Notes'],
     helpPin:[
@@ -1786,7 +1799,7 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
         ['Sometime this year','The + line on top: yearly tasks without a month are here. Write there or drag tasks in.']
       ],
       decade:[
-        ['10 Years','Tap the arrows or swipe: move between ten-year spans.'],
+        ['10 Years','Tap the arrows or swipe: move between ten-year spans. If you don\u2019t use it, hide it with the <b>10-year plan</b> switch in Settings (up to 3 times); your notes are not deleted.'],
         ['Years','Ten years, one under another. Tap a year name to open that year. Write long-term goals on the year\u2019s lines.'],
         ['Drag','Drag a task onto another year\u2019s lines to move it there. Drop on the arrows next to the title {lr} to put it in the top section of the next or previous decade. The trash {trash} at the bottom deletes.']
       ],
@@ -1836,6 +1849,16 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
   }
 };
 var LAYERS=['day','week','month','year','decade'];
+var DEC_MAX=3;
+function decToggle(v){
+  if(v){S.noDec=false;persist();buildTabs();render();openSettings();return}
+  var used=S.decOffN||0;
+  if(used>=DEC_MAX){toast(T.decLocked);openSettings();return}
+  var n=used+1,r=DEC_MAX-n;
+  var body=r>0?T.decAskB.replace('{m}',DEC_MAX).replace('{n}',n).replace('{r}',r):T.decAskLast;
+  bkAsk(T.decAskT,body,T.decAskGo,function(){S.decOffN=n;S.noDec=true;persist();if(view==='decade')view='year';buildTabs();render();openSettings()},function(){openSettings()});
+}
+function visLayers(){return S.noDec?LAYERS.slice(0,4):LAYERS}
 var STORE='defter.v1';
 var GCLIENT='73590225069-fv94bc3b7968iqu1o763c0h1ljcvd817.apps.googleusercontent.com';
 var STANDALONE=!(window.claude&&window.claude.use);
@@ -1954,14 +1977,14 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
-  return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,yrev:false,hideDone:false,syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
+  return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
 }
 function persist(){
   clearTimeout(saveTimer);saveTimer=null;
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,lite:S.lite,selbar:S.selbar,hideDone:S.hideDone,rmOn:S.rmOn!==false,rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,hideDone:S.hideDone,rmOn:S.rmOn!==false,rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
 }
 function realItems(){return S.items.filter(function(x){return !x._tour})}
@@ -3592,7 +3615,7 @@ function pageYear(){
 var NB_I='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path transform="translate(12 12) scale(1.1) translate(-12 -12)" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>';
 function buildTabs(){
   var box=document.getElementById('tabs');box.innerHTML='';
-  LAYERS.forEach(function(l){
+  visLayers().forEach(function(l){
     box.appendChild(h('button',{class:'tab'+(l===view?' on':''),type:'button',text:T[l],'data-layer':l,'aria-current':l===view?'page':null,onclick:function(){view=l;render();window.scrollTo(0,0)}}));
   });
   box.appendChild(h('button',{class:'tab tabnb'+(view==='nb'?' on':''),type:'button',html:NB_I,'data-layer':'nb','aria-label':T.nb,title:T.nb,'aria-current':view==='nb'?'page':null,onclick:function(){openNotebook()}}));
@@ -3642,6 +3665,7 @@ window.addEventListener('popstate',function(e){
   }catch(x){}
 });
 function render(){
+  if(S.noDec&&view==='decade')view='year';
   var nk=view+'|'+keyOf(view,anchor);if(nk!==lastNav){lastNav=nk;justDone={};revealDone=false}
   purgeTrash();ensureReps();syncProjects();hidN=0;doneN=0;
   var page=document.getElementById('page'),hold=document.getElementById('topHold');
@@ -4722,6 +4746,7 @@ function tblRow(n,tabs){
   return row;
 }
 var nbFromKey='',nbPrev='all';
+var DEC_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg>';
 var ENT_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/></svg>';
 /* a small down-arrow inside the add field: the same as pressing Enter */
 function nbEnterWrap(ta,commit){
@@ -5067,6 +5092,10 @@ function pjSchedule(pj,key){
 }
 function goToDay(key){closeSheet();go('day',pd(key))}
 /* delete a line: goes to the trash (30 days) unless it repeats or is a sub-item; used by the sheet and by dropping on the trash */
+function delAsk(it){
+  var soft=!it.rep&&!it.pt;
+  bkAsk(T.delAskT,soft?T.delAskSoft:T.delAskHard,T.delGo,function(){trashItem(it,closeSheet)},null,true);
+}
 function trashItem(it,beforeRender){
   if(!it.rep&&!it.pt){stash(it,'trash');if(beforeRender)beforeRender();render();toast(T.deleted,{label:T.undo,fn:function(){unstash(it);render()}});return}
   var r=removeItem(it.id);if(beforeRender)beforeRender();render();
@@ -5891,11 +5920,11 @@ function openSheet(it){
   if(it.layer!=='week')rA.appendChild(h('button',{class:'chip',type:'button',text:T.toWeekS,onclick:function(){moveUp(it,'week')}}));
   if(it.layer!=='month')rA.appendChild(h('button',{class:'chip',type:'button',text:T.toMonthS,onclick:function(){moveUp(it,'month')}}));
   var soft=!it.rep&&!it.pt;
-  var delBtn=h('button',{class:'dtxt',type:'button','aria-label':T.del,title:T.del,html:TRASH_I,onclick:function(){trashItem(it,closeSheet)}});
+  var delBtn=h('button',{class:'dtxt',type:'button','aria-label':T.del,title:T.del,html:TRASH_I,onclick:function(){delAsk(it)}});
   var archBtn=soft?h('button',{class:'dtxt arch',type:'button','aria-label':T.arch,title:T.arch,html:ARCH_I,onclick:function(){
     stash(it,'pin');closeSheet();render();toast(T.archived,{label:T.undo,fn:function(){unstash(it);render()}});
   }}):null;
-  var calB=h('button',{class:'ibtn',type:'button',title:T.moveTo,'aria-label':T.moveTo,onclick:function(){popCal(calB,curDay,function(k){moveToDay(it,k)})}},[h('span',{class:'ico',html:CAL_I})]);
+  var calB=h('button',{class:'chip cal',type:'button',title:T.moveTo,'aria-label':T.moveTo,onclick:function(){popCal(calB,curDay,function(k){moveToDay(it,k)})}},[h('span',{class:'ico',html:CAL_I})]);
   var rmB0=h('button',{class:'ibtn'+(rmOf(it)&&!it.rmx?' on':''),type:'button',title:T.rmBtn,'aria-label':T.rmBtn,onclick:function(){
     var rt=(it.src&&findItem(it.src))||it;
     function hint(){if(S.rmOn===false)toast(T.rmHintOff,{label:T.rmHintOn,fn:function(){S.rmOn=true;persist();rmUpdate()}})}
@@ -5912,7 +5941,8 @@ function openSheet(it){
       queueSave();rmB0.classList.toggle('on',!!v);rmSeen[it.id+'|'+v]=rmStamp(new Date())>=v?1:0;rmUpdate();
     });
   }},[h('span',{class:'ico',html:ALARM_I})]);
-  var rB=h('div',{class:'ibg'},[calB,rmB0]);
+  rA.appendChild(calB);
+  var rB=h('div',{class:'ibg'},[rmB0]);
   var rroot=(it.src&&findItem(it.src))||it;
   if(it.layer==='day'||rroot.rep){
     var repCur=rroot.rep||'';
@@ -5947,7 +5977,8 @@ function openSheet(it){
   }
   
   rB.appendChild(h('span',{class:'isep','aria-hidden':'true'}));
-  if(archBtn)rB.appendChild(archBtn);rB.appendChild(delBtn);
+  if(archBtn){rB.appendChild(archBtn);rB.appendChild(h('span',{class:'isep','aria-hidden':'true'}))}
+  rB.appendChild(delBtn);
   rA.appendChild(rB);
   p.appendChild(rA);
   showSheet(p,true);
@@ -6223,14 +6254,14 @@ function syncNow(auto,silentOk){
   });
 }
 /* explain-then-confirm card for the backup buttons */
-function bkAsk(title,body,goLabel,go){
+function bkAsk(title,body,goLabel,go,cancel,danger){
   var ov=h('div',{class:'bkask',role:'dialog','aria-modal':'true','aria-label':title});
-  function done(){ov.remove();document.removeEventListener('keydown',key,true)}
+  function done(ok){ov.remove();document.removeEventListener('keydown',key,true);if(ok!==true&&cancel)cancel()}
   function key(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();done()}}
   document.addEventListener('keydown',key,true);
-  var gb=h('button',{class:'sbtn bkgo',type:'button',text:goLabel,onclick:function(){done();go()}});
+  var gb=h('button',{class:'sbtn bkgo'+(danger?' dng':''),type:'button',text:goLabel,onclick:function(){done(true);go()}});
   var tx=h('div',{class:'bkbody'});body.split('\n').forEach(function(t){tx.appendChild(h('p',{html:t}))});
-  ov.appendChild(h('div',{class:'bkcard'},[h('div',{class:'bktitle',text:title}),tx,h('div',{class:'cfpair'},[h('button',{class:'sbtn',type:'button',text:T.askCancel,onclick:done}),gb])]));
+  ov.appendChild(h('div',{class:'bkcard'},[h('div',{class:'bktitle',text:title}),tx,h('div',{class:'cfpair'},[h('button',{class:'sbtn',type:'button',text:T.askCancel,onclick:function(){done()}}),gb])]));
   ov.addEventListener('click',function(e){if(e.target===ov)done()});
   document.body.appendChild(ov);gb.focus();
 }
@@ -6484,8 +6515,9 @@ function demoMove(){
   }
   var chips=[T.tmrwS,T.toWeekS,T.toMonthS].map(function(x){return mk('chip','',x,false)}),i;
   chips.forEach(function(c,k){c.textContent=[T.tmrwS,T.toWeekS,T.toMonthS][k]});
+  chips.push(mk('chip cal',CAL_I,T.moveTo,true));
   var mv=h('div',{class:'mvrow cmp'},chips);
-  mv.appendChild(h('div',{class:'ibg'},[mk('ibtn',CAL_I,T.moveTo,true),mk('ibtn',REP_I,T.repeat,true),h('span',{class:'isep','aria-hidden':'true'}),mk('dtxt arch',ARCH_I,T.arch,false),mk('dtxt',TRASH_I,T.del,false)]));
+  mv.appendChild(h('div',{class:'ibg'},[mk('ibtn',REP_I,T.repeat,true),h('span',{class:'isep','aria-hidden':'true'}),mk('dtxt arch',ARCH_I,T.arch,false),h('span',{class:'isep','aria-hidden':'true'}),mk('dtxt',TRASH_I,T.del,false)]));
   return dmBox([box,mv,cap]);
 }
 function demoNote(){
@@ -6650,6 +6682,9 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Takvim düğmesi Yarına · Haftaya · Aya grubunda','“Başka bir güne gönder” takvim düğmesi artık Yarına, Haftaya, Aya düğmeleriyle aynı birleşik alanın son parçası. Sağdaki ikon grubunda yalnızca hatırlatıcı, tekrar, arşiv ve çöp kaldı.'],
+['Silmeden önce sorulur, arşiv ayrı durur','Satırın penceresinde Sil düğmesi artık onay ister ve satırın Çöp’e gideceğini, 30 gün orada kalacağını söyler. Arşiv ve Sil düğmeleri de ince bir çizgiyle ayrıldı. Yarına, Haftaya, Aya düğmeleri bilgisayarda da tek parça halinde.'],
+['10 yıllık planı gizleyebilirsiniz','Ayarlar’daki “10 yıllık plan” anahtarıyla bu sayfayı alt çubuktan kaldırabilir, istediğinizde geri açabilirsiniz. Kapatınca 10 yıllık notlarınız silinmez, yalnızca görünmez olur. Planı en fazla 3 kez kapatabilirsiniz; kapatmadan önce kalan hakkınız size söylenir.'],
 ['Google Drive artık sormadan birleştiriyor','İki cihazda ayrı değişiklik yapsanız bile “hangisini tutalım?” penceresi çıkmaz: Defter ikisini de birleştirir; sildiğiniz ya da düzenlediğiniz satırı da hesaba katar. Birleşmeden sonra çıkan “geri alın” ile önceki hale dönebilirsiniz.'],
 ['Yedek ve senkron tek sekmede','Google Drive senkronu, dosya yedeğiyle aynı sekmeye (Yedek/Senkron) taşındı. Senkron üstte kendi kutusunda, dosya yedeği ikinci güvence olarak altta; ikisi de kapalı gelir, dokununca açılır. Durum satırı kısaca “Drive ile eşit” ya da “Beklemede” diyor.'],
 ['Yazı alanında aşağı ok','Zamansız Notlar’da yazdığınız metnin sağında küçük bir aşağı ok belirir; dokununca not Enter’a basmış gibi aşağıdaki listeye eklenir.'],
@@ -6678,6 +6713,9 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Calendar button joins Tomorrow · Week · Month','The \u201csend to any day\u201d calendar button is now the last piece of the same joined group as Tomorrow, Week, Month. The icon group on the right keeps just reminder, repeat, archive and trash.'],
+['Delete asks first, archive stays apart','The Delete button in a line\u2019s window now asks for confirmation and tells you the line goes to the Trash for 30 days. Archive and Delete are also split by a thin line. The Tomorrow, Week, Month buttons are one joined piece on desktop too.'],
+['You can hide the 10-year plan','With the \u201c10-year plan\u201d switch in Settings you can remove that page from the bottom bar and bring it back whenever you like. Your 10-year notes are not deleted when it is off, they just stay out of sight. You can turn it off up to 3 times; you are told how many are left before each turn-off.'],
 ['Google Drive now merges without asking','Even if you changed things on two devices, no \u201cwhich one should we keep?\u201d window appears: Defter merges both, taking into account what you deleted or edited line by line. After a merge, \u201cundo\u201d takes you back.'],
 ['Backup and sync in one tab','Google Drive sync now shares a tab with the file backup (Backup/Sync). Sync sits on top in its own box, the file backup is a second safety net below; both start collapsed and open with a tap. The status line simply says \u201cIn sync with Drive\u201d or \u201cWaiting\u201d.'],
 ['Down arrow in the add field','In Timeless Notes a small down arrow appears at the right of the text you type; tap it to add the note to the list, just like pressing Enter.'],
@@ -6733,10 +6771,10 @@ function openInstall(){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['cal','arch','dec','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
-  return {add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,
+  return {add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,
     tbl:G('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),
     upd:G('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>'),
     set:G('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}[k]||'';
@@ -7059,6 +7097,7 @@ function openSettings(){
       bcell(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',S.selbar!==false,function(v,sw){S.selbar=v;persist();sbHide();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',S.hideDone,function(v){S.hideDone=v;revealDone=false;justDone={};persist();queueSave();render();openSettings()}),
       bcell(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',S.rmOn!==false,function(v){S.rmOn=v;persist();rmUpdate()}),
+      bcell(T.decSw,'<path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/>',!S.noDec,decToggle,S.decOffN?T.decSub.replace('{u}',S.decOffN).replace('{m}',DEC_MAX):undefined),
       bcell(T.liteMode,'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17.5l-1.9-5.8L4.5 10l5.6-1.6z"/><path d="M18.5 16.5v3M17 18h3"/>',S.lite,function(v){setLite(v)},T.betaTag)
     ])
   ]));
@@ -7293,7 +7332,7 @@ document.addEventListener('keydown',function(e){
   if(e.shiftKey)return;
   if(k==='t'||k==='T'||k==='b'||k==='B'){if(view!=='nb'){e.preventDefault();go(view,today())}return}
   var ni=+k;
-  if(ni>=1&&ni<=5){e.preventDefault();view=LAYERS[ni-1];render();window.scrollTo(0,0)}
+  if(ni>=1&&ni<=5&&visLayers()[ni-1]){e.preventDefault();view=visLayers()[ni-1];render();window.scrollTo(0,0)}
   else if(ni===6){var nbt=document.querySelector('.tabnb');if(nbt){e.preventDefault();nbt.click()}}
 });
 
