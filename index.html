@@ -214,7 +214,8 @@ mark.hl{background:var(--hl,rgba(255,214,10,.34));color:inherit;border-radius:4p
 /* period navigation */
 .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:0;margin:0 0 20px}
 .ncenter{display:flex;align-items:flex-start;justify-content:center;min-width:0}
-.ncenter .t{flex:1 1 auto;max-width:calc(300px*var(--hs))}
+.ncenter .t{flex:0 1 auto;min-width:0;max-width:calc(300px*var(--hs))}
+.ncenter .arrow{width:30px}.ncenter .arrow:first-child{margin-right:-6px}.ncenter .arrow:last-child{margin-left:-6px}
 .nslot.r{display:flex;justify-content:flex-end;width:36px;min-width:36px;position:relative}
 .rmbtn{position:fixed;z-index:35;left:0;top:0;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .rmbtn[hidden]{display:none}.rmbtn:focus{outline:none}.rmbtn:focus-visible .rmdot{outline:2px solid var(--blue);outline-offset:2px}
@@ -273,6 +274,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .nrow.ndrag{opacity:.35}
 .nrow.nins-b{box-shadow:0 -2px 0 0 var(--blue,#4a6fa5)}
 .nrow.nins-a{box-shadow:0 2px 0 0 var(--blue,#4a6fa5)}
+.nbtip{position:fixed;z-index:410;pointer-events:none;max-width:min(70vw,260px);padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--sheet);font:600 15px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 22px rgba(0,0,0,.35);animation:popin .12s ease-out}.nbtip[hidden]{display:none}.nbtip.dng{background:var(--danger)}
 .nghost{position:fixed;z-index:400;pointer-events:none;max-width:220px;padding:8px 12px;border-radius:10px;background:var(--sheet);box-shadow:var(--lift);font:400 calc(18px*var(--hs))/1.2 var(--hand);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-1.5deg)}
 .nbtin{flex:none;width:130px;padding:7px 12px;border-radius:999px;border:1px solid var(--blue);background:var(--sheet);font:500 13.5px/1 var(--sans);color:var(--ink);outline:0}
 .nbtin.wide{width:min(260px,70%)}
@@ -341,6 +343,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .ntblb svg{width:20px;height:20px}
 .nadd{display:block;width:100%;box-sizing:border-box;resize:none;border:0;outline:0;background:var(--chip);border-radius:14px;padding:12px 14px;overflow:hidden;font:400 calc(20px*var(--hs))/1.3 var(--hand);color:var(--ink)}
 .nadd::placeholder{color:var(--ink-faint)}
+.nplus{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;background:var(--chip);border-radius:14px;padding:9px 14px;min-height:calc(26px*var(--hs) + 18px);font:400 calc(20px*var(--hs))/1.3 var(--hand);color:var(--ink-soft);cursor:pointer}.nplus i{display:grid;place-items:center;font-style:normal;color:var(--blue);flex:none}.nplus:hover{color:var(--ink)}.nplus span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .naw{position:relative;flex:1 1 auto;min-width:0}
 .naw .nadd{padding-right:44px}
 .naddrow .naw .nadd{width:100%;padding-right:44px}
@@ -429,6 +432,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .wxtri{display:inline-flex;align-items:center;gap:4px;font:600 17px/1 var(--sans);color:var(--ink)}.wxtri i{display:grid;place-items:center;font-style:normal}
 .wxtri.up i{color:#e8863a}.wxtri.dn i{color:var(--blue)}.wxtri.fl i{color:var(--ink-soft)}
 .wxsum{display:flex;flex-direction:column;gap:7px;margin:0 4px 12px;padding:10px 12px;border-radius:12px;background:var(--chip)}.wxsr{display:flex;align-items:center;gap:8px;font:14px/1.25 var(--sans);color:var(--ink)}.wxsr i{display:grid;place-items:center;font-style:normal;color:var(--blue);flex:none}.wxsr .wxst{color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}.wxsr b{font-weight:600}.wxsr.none{color:var(--ink-soft)}
+.wxhw{margin:0 0 12px}.wxhr{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 4px 4px;margin:0 -4px;scroll-snap-type:x proximity}.wxhr::-webkit-scrollbar{display:none}.wxh{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border-radius:12px;scroll-snap-align:start;font:12px/1.1 var(--sans);color:var(--ink-soft)}.wxh .wxhh{font-variant-numeric:tabular-nums}.wxh i{display:grid;place-items:center;font-style:normal;color:var(--blue)}.wxh b{font-weight:600;font-size:13px;color:var(--ink)}.wxh small{height:11px;font-size:10px;color:var(--blue);font-variant-numeric:tabular-nums}.wxh.now{background:var(--chip);color:var(--ink)}
 .wxtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 4px 10px}
 .wxtile{display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:12px;background:var(--chip)}
 .wxtile span{font:12px/1.2 var(--sans);color:var(--ink-soft)}.wxtile b{font:600 15px/1.1 var(--sans);color:var(--ink);white-space:nowrap}
@@ -447,6 +451,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .float>.label,.quiet>.label{margin:2px 0 4px;padding:0 0 7px;border-bottom:1px solid var(--rule)}
 .quiet+.quiet{margin-top:-4px}
 .quiet .lines{background-image:none;min-height:0}
+.quiet>.lines{flex:1 1 auto;min-width:0}
 .qadd{display:block;flex:1 1 auto;min-width:0;text-align:left;color:var(--ink-faint);font:400 calc(18px*var(--zm))/30px var(--sans);padding:0}
 .qadd .qp{display:block;width:26px;text-align:center}
 .qfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -874,7 +879,30 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .wxm{order:2;display:inline-flex;align-items:center;gap:1px;margin-top:4px;font:600 11.5px/1 var(--sans);color:var(--ink-soft);white-space:nowrap}.wxm svg{width:14px;height:14px;display:block}.wxm[hidden]{display:none}
 
 /* month page */
-.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 1px;margin:0 0 16px;padding:6px 4px 4px;background:var(--card);border-radius:18px}
+.mgrid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 1px;margin:0 0 16px;padding:6px 4px 4px;background:var(--card);border-radius:18px}
+.bkenc{margin-top:10px}
+.mfsb{position:absolute;top:-13px;right:-1px;z-index:2;display:grid;place-items:center;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid var(--rule);background:var(--paper);color:var(--ink-soft)}.mfsb svg{width:13px;height:13px}
+.mfull{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;box-sizing:border-box;background:var(--paper);color:var(--ink);padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.mfs-on .tabs{z-index:46}
+.mfday.dz-over{background:var(--blue-wash);box-shadow:inset 0 0 0 2px var(--blue)}
+.mfc.dragging{opacity:.3}
+.mfh{flex:none;display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.mft{flex:1;min-width:0;text-align:center;font:400 calc(26px*var(--hs))/1.1 var(--hand);color:var(--ink)}
+.mfb{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:var(--card);color:var(--ink)}
+.mfx{margin-left:4px}
+.mfgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(var(--r),minmax(0,1fr));gap:3px;padding:6px 4px 4px;border-radius:18px;background:var(--card)}
+.mfwd{font:500 11px/1 var(--sans);color:var(--ink-soft);text-align:center;padding:3px 0}
+.mfday{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:0;overflow:hidden;padding:4px 3px 3px;gap:3px;border:0;border-radius:10px;background:transparent;font:400 calc(20px*var(--hs))/1 var(--hand);color:var(--ink);text-align:left}
+.mfday.has{background:color-mix(in srgb,var(--blue) calc(var(--d,0)*1%),transparent)}
+.mfday .n{align-self:center;line-height:1.1;flex:none}
+.mfday.today .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:50%;background:var(--blue);color:var(--paper)}
+.mfchips{flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.mfc:not(.more){pointer-events:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.mfc{display:block;flex:none;min-width:0;padding:1px 4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent);font:500 11.5px/1.3 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mfc.on{opacity:.5;text-decoration:line-through}
+@media(max-width:699px){.mfc{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;word-break:break-word;font-size:11px;line-height:1.2}}
+.mfc.more{background:none;padding:0 4px;color:var(--ink-soft);font-weight:600}
+@media(min-width:700px){.mfc{font-size:13px;padding:2px 6px}.mfday{padding:6px 6px 4px}.mfday .n{align-self:flex-start}}
 .mwd{font:500 10.5px/1 var(--sans);color:var(--ink-soft);text-align:center;padding:3px 0 3px}
 .mday{min-height:62px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;position:relative;padding:3px 2px 3px;gap:2px;font:400 calc(19px*var(--hs))/1 var(--hand);color:var(--ink);border-radius:10px;min-width:0}
 .mday .n{align-self:center;line-height:1.1}
@@ -1153,6 +1181,14 @@ select option:disabled{color:var(--ink-faint)}
 .bkcard .sbtn.bkgo{background:var(--blue);color:var(--paper)}
 .bkcard .sbtn.bkgo.dng{background:var(--danger);color:var(--paper)}
 .bkcard .cfpair{margin-top:6px}
+.encin{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--rule-strong);background:var(--chip);color:var(--ink);font:16px/1.2 var(--sans)}
+.encerr{min-height:0;margin:0 0 8px;font:500 13px/1.35 var(--sans);color:var(--danger)}.encerr:empty{display:none}
+.encrem{display:flex;align-items:center;gap:9px;margin:2px 0 12px;font:400 14px/1.3 var(--sans);color:var(--ink-soft);cursor:pointer}.encck{width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.encforgot{display:block;margin:12px auto 0;padding:6px 8px;font:500 13px/1.2 var(--sans);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.bkcard .sbtn:disabled{opacity:.6}
+.ownbox{margin:16px 0 6px;padding:14px 16px 6px;border-radius:14px;background:var(--chip)}
+.ownt{font:600 15px/1.3 var(--sans);margin:0 0 8px;color:var(--ink)}
+.ownbox .snote{margin:0 0 10px}.ownbox .ownsm{font-size:12.5px;opacity:.85}
 .sbtns.bkdanger{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
 .bbody{padding-bottom:6px}.bbody>.snote:first-child{margin-top:0}
 .dhead{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--blue);padding:16px 4px 14px}
@@ -1596,7 +1632,18 @@ updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',r
     restored:'Yedek yüklendi',nbN:'not',safeTitle:'Bu cihazdaki son kopyalar',safeNote:'Üzerine yazılmadan önce otomatik saklanan son 3 kopya. Yanlışlıkla bir şey değişirse buradan geri dönebilirsiniz.',safeGo:'Geri yükleyin',safeWhy:{merge:'Drive ile birleştirmeden önce',pull:'Drive’dan güncellemeden önce',drive:'Drive’daki sürüm',restore:'Yedek yüklemeden önce',undo:'Geri yüklemeden önce'},syncWarn:'Drive’a gönderilmeyi bekliyor · Şimdi senkronize edin',bad:'Yedek okunamadı',copied:'Kopyalandı',saved:'Kaydedildi',
     noStore:'Bu tarayıcı kayıt tutmuyor, yedek almayı unutmayın.',close:'Kapatın',size:'Yazı boyutu',order:'Yıl sırası',fwd:'Ocak → Aralık',rev:'Aralık → Ocak',past:'Geçmiş aylar',noteDel:'Notu silin',noteAdd:'Not ekleyin',noteEdit:'Notu düzenleyin',weekof:'haftası',
     check:'Yaptım',more:'Seçenekler',prev:'Önceki',next:'Sonraki',pick:'Tarih seçin',
-    sync:'Google Drive ile senkron',bkFile:'Dosya yedeği',syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ınızda yalnızca Defter’in görebildiği gizli bir alana kaydedilir ve cihazlarınız arasında kendiliğinden birleşir. Bağlantıyı keserseniz Drive’daki kopya silinmez.',
+    sync:'Google Drive ile senkron',bkFile:'Dosya yedeği',
+    fsOpen:'Tam ekran takvim',fsShut:'Kapat',freshT:'Baştan başlayın',freshNote:'Bu cihazdaki defteri tamamen boşaltır. Önce yedek almanız iyi olur.',
+    encTitle:'Drive’daki dosyayı parolayla şifreleyin',encOnSub:'Açık · Google bile okuyamaz',encOffSub:'Kapalı · kopya yalnızca sizin Drive’ınızda durur',encRemT:'Bu cihazda hatırla',encRemSub:'Parola bu cihazda tekrar sorulmaz',encChange:'Parolayı değiştirin',
+    encSetT:'Bir parola belirleyin',encSetB:'Drive’a giden kopya bu parolayla şifrelenir; Google dahil kimse okuyamaz.\n<b>Parolayı unutursanız Drive’daki kopya açılamaz.</b> Cihazlarınızdaki defter silinmez; Drive kopyasını sıfırlayıp yeniden yükleyebilirsiniz.\nYarın Defteri parolanızı saklamıyor, kurtarma anahtarı da yok. Dolayısı ile unutmayın!',encSetGo:'Şifrele',
+    encChT:'Yeni parola',encChB:'Diğer cihazlarınızda bir kez yeni parola sorulur.',encChToast:'Parola değişti',
+    encPw:'Parola',encPw2:'Parola (tekrar)',encShort:'En az 8 karakter olsun',encMismatch:'İki parola aynı değil',encBad:'Parola yanlış',encFail:'Olmadı, tekrar deneyin',encWorking:'Bir saniye…',encRemLbl:'Bu cihazda hatırla',
+    encNeed:'Şifreli kopya · açmak için “Senkronize edin”e dokunun',encUnlockT:'Şifreli Drive kopyası',encUnlockB:'Drive’daki defteriniz bir parolayla şifrelenmiş. Parolanızı girin.',encUnlockGo:'Aç',
+    encForgot:'Parolayı unuttum…',encForgotT:'Drive kopyasını sıfırlayalım mı?',encForgotB:'Parola olmadan Drive’daki şifreli kopya açılamaz. Sıfırlarsanız <b>bu cihazdaki defter</b> şifresiz olarak Drive’a yüklenir ve eski kopyanın yerine geçer.\nBu cihazdaki ve diğer cihazlardaki defterler silinmez.',encForgotGo:'Sıfırla ve yükle',
+    encOffT:'Şifreleme kapatılsın mı?',encOffB:'Drive kopyası bir sonraki senkronda şifresiz olarak yeniden kaydedilir. İsterseniz sonra yine açabilirsiniz.',encOffGo:'Kapat',encOnToast:'Drive kopyası şifrelenecek',encOffToast:'Şifreleme kapatıldı',
+    bkEncT:'Yedek dosyasını parolayla şifreleyin',bkEncSub:'Kapalı · yedek dosyası düz metin',bkEncOn:'Açık · parolasız açılmaz',bkOnT:'Yedek dosyasını şifreleyin',bkOnB:'Kaydettiğiniz ya da kopyaladığınız yedek bu parolayla şifrelenir; dosya bir başkasının eline geçse bile parolasız kimse açamaz.\n<b>Parolayı unutursanız yedek açılamaz.</b> Yarın Defteri parolanızı saklamıyor, kurtarma yolu da yok. Dolayısı ile unutmayın!\nGeri yüklerken (Yükleyin, Yapıştırın) aynı parola istenir. Bu cihazda parola hatırlanır, yedek alırken tekrar sorulmaz. Parolayı değiştirmek için anahtarı kapatıp yeniden açın.',bkOnToast:'Yedekler artık şifreli',bkOffToast:'Yedekler artık şifresiz',bkSaveT:'Yedeğe parola',bkSaveB:'Bu yedek için bir parola belirleyin; geri yüklerken aynı parola istenir.\n<b>Unutursanız yedek açılamaz.</b>',bkOpenT:'Şifreli yedek',bkOpenB:'Bu yedek parolayla şifrelenmiş. Parolasını girin.',bkOpened:'Açıldı, şimdi geri yükleyebilirsiniz',
+    ownT:'Verileriniz sizde',ownB:'Defter sizin. Yazdıklarınız bu cihazın tarayıcısında durur; hiçbir şey toplamıyoruz, kimsenin sunucusuna göndermiyoruz. İzleme, reklam ya da analiz aracı yok.\nDrive senkronunu açarsanız defter yalnızca sizin Drive’ınızda, sadece Defter’in görebildiği gizli bir alana yazılır. İsterseniz bir parolayla şifreleyin (Ayarlar › Yedek/Senkron): o zaman Google bile okuyamaz.\nYedeğinizi indirin, bağlantıyı kesin, hepsini silin: her şey sizin elinizde.\nKüçük not: Google’a giriş, Drive ve yazı tipleri için; hava durumu için Open-Meteo’ya yalnızca aradığınız şehir adı ve koordinatı gider. Başka bir yere bağlanılmaz.',
+syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ınızda yalnızca Defter’in görebildiği gizli bir alana kaydedilir ve cihazlarınız arasında kendiliğinden birleşir. Bağlantıyı keserseniz Drive’daki kopya silinmez.',
     connect:'Google ile bağlanın',syncNow:'Senkronize edin',disconnect:'Bağlantıyı kesin',syncing:'Senkronize ediliyor…',syncLast:'Drive ile eşit · ',syncNever:'Henüz senkronize edilmedi',syncPending:'Beklemede · değişiklikler birazdan gönderilecek',
     upToDate:'Güncel',pulled:'Drive’dan güncellendi',merged:'Drive ile birleştirildi',pushed:'Drive’a kaydedildi',syncFail:'Senkron olmadı, bağlantınızı kontrol edin',syncNeed:'Beklemede · devam etmek için “Senkronize edin”e dokunun',disconnected:'Bağlantı kesildi',
     lines:'satır',
@@ -1691,12 +1738,12 @@ updTitle:'Güncellemeler',repEvery:'Her',repWk:'hafta',repMo:'ay',repYr:'yıl',r
       ['Taşımak ve ertelemek','Kutucuğa basılı tutun (bilgisayarda sürükleyin) ve başka bir güne, haftaya, aya ya da yıla bırakın. Alttaki görünümlere bırakırsanız görev o görünüme (gün, hafta, ay, yıl, 10 yıl) gider; gün sayfasında üstteki <b>‹ ›</b> oklarına bırakırsanız önceki ya da sonraki güne gider; alttaki <b>defter ikonuna</b> bırakırsanız Arşiv\u2019e kalkar; altta beliren <b>çöp kutusuna</b> bırakırsanız silinir (30 gün çöpte durur). Ya da satırı açıp <b>üç nokta</b> menüsünden <b>Yarına</b>, <b>Haftaya</b>, <b>Aya</b> deyin, tarih seçin ya da tekrar kurun.'],
       ['Not sayfası','Satırın sağındaki ikon not sayfasını açar: başlık, madde listesi ve serbest bir not alanı. Maddeleri basılı tutup sürükleyerek sıralar, takvim ikonuyla tarih verirsiniz; tarihli madde o günün sayfasına da düşer. İlerleme (örneğin 2/5) başlığın yanında görünür. Biten maddeyi <b>Arşivlemek için buraya bırakın</b> alanına sürüklerseniz <b>Arşiv</b> bölümüne gider, ilerlemede sayılmaya devam eder. Not eklenen satırlarda üç nokta yerine not simgesi görünür.\nNot sayfasının altındaki <b>görsel ikonuyla</b> en çok 10 görsel eklersiniz; bilgisayarda masaüstünden sürükleyip bırakabilir ya da Ctrl+V ile yapıştırabilirsiniz. Görseller küçültülerek defterin içine kaydedilir; yedeğe, senkrona ve şifreli sekmelere dahildir. Küçük önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir; <b>‹ ›</b> ya da kaydırmayla görseller arasında gezer, çöp ikonuna iki kez dokunarak silersiniz. Görselli satırda not simgesinin köşesinde küçük turuncu bir nokta olur.'],
       ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve bir kez şehrinizi seçin (ya da konumunuzu kullanın). Günün sıcaklığı tarihin yanında görünür; dokununca o günün özeti açılır: saat saat yağmur, kar ya da fırtına aralıkları, en yüksek, en düşük ve hissedilen sıcaklık, yağış, rüzgâr, UV, gün doğumu ve batımı. Başlıktaki şehir adına dokunarak şehri değiştirirsiniz; tarihin yanındaki <b>Git →</b> bağlantısı o günün sayfasını açar, orada plan yaparsınız. Aynı sayfanın altında <b>7 günlük tahmin</b> küçük kutular halinde yan yana durur (gün, ikon, en yüksek ve en düşük sıcaklık, yağış ihtimali); bir güne dokununca o günün özeti açılır. Yenile düğmesi tahmini günceller. Hafta sayfasında günlerin altında da görünür. Ayarlar penceresinin <b>Ayarlar</b> sekmesinde <b>Hava durumu</b> anahtarıyla kapatırsınız. Veri Open-Meteo’dan gelir; yalnızca şehrin koordinatı gönderilir, notlarınız hiçbir yere gitmez.'],
-      ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız; adresi değiştirdiyseniz <b>Başka bir adresten veri alın</b> eski adresteki defteri onayınızla getirir); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 3 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz, <b>Çöp</b> sildiğiniz satırları geri koyar (çöptekiler 30 gün durur); <b>Ayarlar</b> sekmesindeki <b>Bitenleri gizleyin</b> anahtarı üstü çizili satırları saklar. <b>Yedek/Senkron</b> sekmesindeki <b>Google Drive ile senkron</b> bölümünden hesabınıza bir kez bağlanırsınız; sonra aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız. Defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur ve değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik yapılsa bile hiçbir şey sormaz, ikisini de birleştirir; hangi satırı sildiğinizi ya da düzenlediğinizi de hesaba katar. Birleşme olduğunda çıkan <b>geri alın</b> ile önceki haline dönebilirsiniz; son 3 kopya ayrıca bu cihazda saklanır. Gönderilmeyi bekleyen bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; <b>Senkronize edin</b> demeniz yeterli.'],
+      ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 3 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz, <b>Çöp</b> sildiğiniz satırları geri koyar (çöptekiler 30 gün durur); <b>Ayarlar</b> sekmesindeki <b>Bitenleri gizleyin</b> anahtarı üstü çizili satırları saklar. <b>Yedek/Senkron</b> sekmesindeki <b>Google Drive ile senkron</b> bölümünden hesabınıza bir kez bağlanırsınız; sonra aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız. Defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur ve değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik yapılsa bile hiçbir şey sormaz, ikisini de birleştirir; hangi satırı sildiğinizi ya da düzenlediğinizi de hesaba katar. Birleşme olduğunda çıkan <b>geri alın</b> ile önceki haline dönebilirsiniz; son 3 kopya ayrıca bu cihazda saklanır. Gönderilmeyi bekleyen bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; <b>Senkronize edin</b> demeniz yeterli.'],
       ['Tekrar ve hatırlatıcı','Üç noktaya dokunup <b>tekrar</b> ikonuyla görevi her hafta, her ay, her yıl, “her … günde bir” ya da haftanın seçtiğiniz günlerinde (örneğin hafta içi) tekrarlatırsınız; satırda küçük bir not görünür: “her hafta”, “3 günde bir”. “Her ayın 10. günü” gibi bir gün de seçebilirsiniz. Serinin bir satırının metnini değiştirince hepsi değişir. Tekrarlı bir görevde <b>alarm ikonu</b> saat sorar ve her tekrar gününde o saatte hatırlatır; hatırlatıcısı olan satırda küçük bir çalar saat ve saati görünür.<br><br><b>Alarm ikonu</b> göreve tarih ve saat verir. Bugün için bir hatırlatıcı varsa ekranda küçük yuvarlak bir balon belirir; basılı tutup istediğiniz köşeye sürükleyebilirsiniz. Dokununca liste açılır, bir satıra dokunmak sizi göreve götürür; <b>Balonu gizleyin</b> balonu kaldırır, Ayarlar\u2019daki <b>Hatırlatıcı balonu</b> anahtarı geri açar. <b>+1 sa</b> bir saat erteler, <b>Tamam</b> kapatır. Uygulama kapalıyken bildirim gelmez, açtığınızda balon sizi bekler.<br><br>Yenilikleri Ayarlar\u2019ın en altındaki <b>Güncellemeler</b> bağlantısında görürsünüz.'],
     ],
     credit:['Ertelenebilir, verimli ve organize olmuş günler için ',' tarafından tasarlandı, Claude ile birlikte geliştirildi.'],
     dm:{dayRow:'dişçi',wkRow:'toplantı',yrRow:'pasaport',mvRow:'faturayı öde',open:'Açın',fold:'Daraltın',nt1:'süt',nt2:'ekmek',nt3:'zeytin',nt4:'peynir',nt5:'çay',ntT:'Alışveriş',imAdd:'Görsel ekleyin',p2Ti:'Telefon',p2Tx:'Ayşe 0532 000 00 00',p3Ti:'Fikir',p3Tx:'duvar için yeni kolaj',tr1:'eski liste',tr2:'hatalı not',ar1:'pasaport yenile',ar1m:'Yıl · Ocak',ar2:'sergi başvurusu',ar2m:'Ay · Mart',tab1:'Örnek',tab2:'Fikirler',tabN:'Sekme',clear:'Örnekleri silin',lockOn:'Kilitli: notların başlığı da sayısı da gizli.',lockOff:'Açık: notlar görünür. Dokununca yeniden kilitlenir.',nbTx:'duvar için yeni kolaj fikri',nbImgTx:'sergi için referanslar',nbLong:'Uzun bir not buraya sığmaz, bu yüzden dört satırda kısalır.\nİkinci satır.\nÜçüncü satır.\nDördüncü satır.\nBeşinci satır.\nAltıncı satır.',row:'metin yaz',boxes:'[ ] süt [ ] çay [ ] su',sample:'Örnek değerler',pPh:'Başlık',pTi:'Alışveriş',pTx:'süt\nekmek\nzeytin',moon:'Koyu yapın',sun:'Sarıya döndürün'},
-    wxTen:'7 günlük tahmin',wxGo:'Git',wxTenTitle:'10 günlük',wxBack:'Geri',wxRefresh:'Güncelleyin',wxRefFail:'Güncellenemedi, bağlantıyı kontrol edin.',wxTitle:'Hava durumu',wxSet:'Hava durumu için şehir seçin',wxOnL:'Açık',wxOffL:'Kapalı',wxCityL:'Şehir',wxNoCity:'Henüz şehir seçilmedi.',wxPickBtn:'Şehir seçin',wxChange:'Şehri değiştirin',
+    wxTen:'7 günlük tahmin',wxHrs:'Saatlik',wxGo:'Git',wxTenTitle:'10 günlük',wxBack:'Geri',wxRefresh:'Güncelleyin',wxRefFail:'Güncellenemedi, bağlantıyı kontrol edin.',wxTitle:'Hava durumu',wxSet:'Hava durumu için şehir seçin',wxOnL:'Açık',wxOffL:'Kapalı',wxCityL:'Şehir',wxNoCity:'Henüz şehir seçilmedi.',wxPickBtn:'Şehir seçin',wxChange:'Şehri değiştirin',
     wxPickTitle:'Şehir',wxPickNote:'Yalnızca şehrin koordinatı hava servisine gider; notlarınız hiçbir yere gitmez.',wxPh:'Şehir adı',wxFind:'Arayın',wxSearching:'Aranıyor…',wxNoRes:'Sonuç bulunamadı.',wxErr:'Arama yapılamadı, bağlantıyı kontrol edin.',
     wxHere:'Konumumu kullanın',wxHereName:'Konumum',wxLocating:'Konum alınıyor…',wxLocFail:'Konum alınamadı. Şehir adını yazıp “Arayın” düğmesine basabilirsiniz.',wxLocDenied:'Konum izni verilmedi. Tarayıcı ayarlarından izin verebilir ya da şehir adını yazıp “Arayın” düğmesine basabilirsiniz.',wxShort:'En az 2 harf yazın.',wxPrev:'Bu önizlemede dış bağlantılar kapalı; hava durumu yalnızca kendi sitenizde (GitHub Pages) çalışır.',wxSaved:'Şehir kaydedildi',wxNone:'Bu gün için hava verisi yok.',wxNow:'şimdi',wxUpd:'Son güncelleme',
     wxHi:'En yüksek',wxLo:'En düşük',wxFeel:'Hissedilen',wxRainP:'Yağış ihtimali',wxRain:'Yağış miktarı',wxWind:'Rüzgâr',wxUv:'UV endeksi',wxSr:'Gün doğumu',wxSs:'Gün batımı',
@@ -1736,7 +1783,18 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
     restored:'Backup restored',nbN:'notes',safeTitle:'Recent copies on this device',safeNote:'The last 3 copies, kept automatically before anything is overwritten. If something changes by mistake you can go back here.',safeGo:'Restore',safeWhy:{merge:'Before merging with Drive',pull:'Before updating from Drive',drive:'Version in Drive',restore:'Before restoring a backup',undo:'Before restoring'},syncWarn:'Waiting to be sent to Drive · Sync now',bad:'Could not read backup',copied:'Copied',saved:'Saved',
     noStore:'This browser is not saving anything. Remember to back up.',close:'Close',size:'Text size',order:'Year order',fwd:'Jan → Dec',rev:'Dec → Jan',past:'Past months',noteDel:'Delete note',noteAdd:'Add note',noteEdit:'Edit note',weekof:'week of',
     check:'Done',more:'Options',prev:'Previous',next:'Next',pick:'Pick a date',
-    sync:'Sync with Google Drive',bkFile:'File backup',syncNote:'Connect once and Defter does the rest: your notes are saved in a hidden area of your Drive that only Defter can see, and your devices merge by themselves. If you disconnect, the copy in Drive is not deleted.',
+    sync:'Sync with Google Drive',bkFile:'File backup',
+    fsOpen:'Full-screen calendar',fsShut:'Close',freshT:'Start fresh',freshNote:'Empties the notebook on this device completely. It is a good idea to make a backup first.',
+    encTitle:'Encrypt the file in Drive with a password',encOnSub:'On · not even Google can read it',encOffSub:'Off · the copy stays only in your own Drive',encRemT:'Remember on this device',encRemSub:'No password prompt on this device',encChange:'Change password',
+    encSetT:'Choose a password',encSetB:'The copy sent to Drive is encrypted with this password; nobody can read it, Google included.\n<b>If you forget the password, the Drive copy cannot be opened.</b> The notebook on your devices is not deleted; you can reset the Drive copy and upload it again.\nTomorrow’s Notebook does not store your password and there is no recovery key. So don’t forget it!',encSetGo:'Encrypt',
+    encChT:'New password',encChB:'Your other devices will ask for the new password once.',encChToast:'Password changed',
+    encPw:'Password',encPw2:'Password (again)',encShort:'Use at least 8 characters',encMismatch:'The two passwords differ',encBad:'Wrong password',encFail:'That did not work, try again',encWorking:'One moment…',encRemLbl:'Remember on this device',
+    encNeed:'Encrypted copy · tap “Sync now” to unlock',encUnlockT:'Encrypted Drive copy',encUnlockB:'Your notebook in Drive is encrypted with a password. Enter it to continue.',encUnlockGo:'Unlock',
+    encForgot:'I forgot the password…',encForgotT:'Reset the Drive copy?',encForgotB:'Without the password the encrypted copy in Drive cannot be opened. If you reset, <b>the notebook on this device</b> is uploaded to Drive unencrypted and replaces the old copy.\nNotebooks on this and your other devices are not deleted.',encForgotGo:'Reset and upload',
+    encOffT:'Turn encryption off?',encOffB:'On the next sync the Drive copy is saved again, unencrypted. You can turn it back on anytime.',encOffGo:'Turn off',encOnToast:'Drive copy will be encrypted',encOffToast:'Encryption turned off',
+    bkEncT:'Encrypt backup files with a password',bkEncSub:'Off · backup files are plain text',bkEncOn:'On · won’t open without it',bkOnT:'Encrypt backup files',bkOnB:'Any backup you save or copy is encrypted with this password; even if the file lands in someone else’s hands, nobody can open it without it.\n<b>If you forget the password, the backup cannot be opened.</b> Tomorrow’s Notebook does not store your password and there is no way to recover it. So don’t forget it!\nThe same password is asked when you restore (Upload, Paste). This device remembers it, so saving a backup does not ask again. To change it, turn the switch off and on again.',bkOnToast:'Backups are now encrypted',bkOffToast:'Backups are now plain',bkSaveT:'Backup password',bkSaveB:'Choose a password for this backup; the same one is asked when you restore.\n<b>If you forget it, the backup cannot be opened.</b>',bkOpenT:'Encrypted backup',bkOpenB:'This backup is encrypted. Enter its password.',bkOpened:'Opened, you can restore it now',
+    ownT:'Your data is yours',ownB:'The notebook is yours. What you write stays in this device’s browser; we collect nothing and send nothing to anyone’s server. No tracking, ads or analytics.\nIf you turn on Drive sync, the notebook is written only to your own Drive, in a hidden area only Defter can see. You can also encrypt it with a password (Settings › Backup/Sync): then not even Google can read it.\nDownload your backup, disconnect, delete it all: everything is in your hands.\nSmall print: Defter talks to Google for sign-in, Drive and fonts; for weather, only the city name you search and its coordinates go to Open-Meteo. Nowhere else.',
+syncNote:'Connect once and Defter does the rest: your notes are saved in a hidden area of your Drive that only Defter can see, and your devices merge by themselves. If you disconnect, the copy in Drive is not deleted.',
     connect:'Connect with Google',syncNow:'Sync now',disconnect:'Disconnect',syncing:'Syncing…',syncLast:'In sync with Drive · ',syncNever:'Not synced yet',syncPending:'Waiting · changes will be sent shortly',
     upToDate:'Up to date',pulled:'Updated from Drive',merged:'Merged with Drive',pushed:'Saved to Drive',syncFail:'Sync failed, check your connection',syncNeed:'Waiting · tap “Sync now” to continue',disconnected:'Disconnected',
     lines:'lines',
@@ -1831,12 +1889,12 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
       ['Moving and postponing','Hold the box (drag on a computer) and drop a line on another day, week, month or year. Dropping it on a view at the bottom sends it to that view (day, week, month, year, 10 years); on the day page, the <b>‹ ›</b> arrows at the top send it to the previous or next day; the <b>notebook icon</b> at the bottom sends it to the Archive; the <b>trash</b> that appears at the bottom deletes it (it stays 30 days in the Trash). Or open a line and use the <b>three dots</b> to choose <b>Tomorrow</b>, <b>Week</b> or <b>Month</b>, pick a date or set a repeat.'],
       ['Note page','The icon at the right of a line opens its note page: a title, a list of items and a free note field. Hold an item to drag it into order, and give it a date with the calendar icon; a dated item also shows up on that day. Progress (for example 2/5) appears next to the title. Drag a finished item to <b>Drop here to archive</b> and it moves to the <b>Archive</b> section, still counted in the progress. Lines that have a note show a note icon instead of the three dots.\nWith the <b>image icon</b> under the note page you add up to 10 images; on a computer you can also drag them in from the desktop or paste with Ctrl+V. Images are shrunk and saved inside the notebook, so they are part of the backup, sync and locked tabs. Tap a small preview to enlarge it, tap again for full size; move between images with <b>‹ ›</b> or by swiping, and delete with two taps on the trash icon. A line with an image gets a small orange dot on its note icon.'],
       ['Weather','Tap the small cloud icon next to the date and pick your city once (or use your location). The day\u2019s temperature shows beside the date; tapping it opens that day\u2019s summary: hour-by-hour spans of rain, snow or storm, the high, low and feels-like temperature, rain, wind, UV, sunrise and sunset. Tap the city name at the top to change the city; the <b>Go →</b> link beside the date opens that day\u2019s page so you can plan it. The <b>7-day forecast</b> sits further down the same page as small side-by-side boxes (day, icon, high and low, chance of rain); tap a day to see its summary. The refresh button updates the forecast. It also shows under the days on the week page. In the <b>Settings</b> tab of the Settings window, the <b>Weather</b> switch turns it off. The data comes from Open-Meteo; only the city\u2019s coordinates are sent, your notes never leave your device.'],
-      ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Upload</b> opens a backup file you brought from another device; if you changed the address, <b>Bring data from another address</b> fetches the notebook from the old one after you approve); the last 3 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived, <b>Trash</b> those you deleted (items in the trash stay for 30 days); The <b>Hide done</b> switch in the <b>Settings</b> tab tucks away crossed-out lines. With <b>Sync with Google Drive</b>, in the <b>Backup/Sync</b> tab, you connect your Google account once and then use the same notebook on your phone and computer. It lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. Even if both devices changed things, nothing is asked: Defter merges both, taking into account what you deleted or edited line by line. After a merge, <b>undo</b> takes you back, and the last 3 copies are also kept on this device. If something is still waiting to be sent, a small blue dot appears on the Settings icon; just tap <b>Sync now</b>.'],
+      ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Upload</b> opens a backup file you brought from another device); the last 3 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived, <b>Trash</b> those you deleted (items in the trash stay for 30 days); The <b>Hide done</b> switch in the <b>Settings</b> tab tucks away crossed-out lines. With <b>Sync with Google Drive</b>, in the <b>Backup/Sync</b> tab, you connect your Google account once and then use the same notebook on your phone and computer. It lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. Even if both devices changed things, nothing is asked: Defter merges both, taking into account what you deleted or edited line by line. After a merge, <b>undo</b> takes you back, and the last 3 copies are also kept on this device. If something is still waiting to be sent, a small blue dot appears on the Settings icon; just tap <b>Sync now</b>.'],
       ['Repeat and reminders','Tap the three dots, then the <b>repeat</b> icon to repeat a task every week, month, year, \u201cevery \u2026 days\u201d or on the days of the week you pick (weekdays, for example); a small note shows on the line: \u201cevery week\u201d, \u201cevery 3 days\u201d. You can also pick a day such as \u201cevery month on day 10\u201d. Editing the text of one line in a series changes them all. On a repeating task the <b>alarm icon</b> asks for a time and reminds you at that time on every repeat day; a line with a reminder shows a small alarm and its time.<br><br>The <b>alarm icon</b> gives a task a date and time. When a reminder is due today, a small round bubble floats on the screen; press and drag it to any corner. Tap it to open the list, and tap a row to jump to the task; <b>Hide the bubble</b> removes it, and the <b>Reminder bubble</b> switch in Settings brings it back. <b>+1 h</b> postpones by an hour, <b>Done</b> dismisses it. No notification arrives while the app is closed; the bubble waits for you when you open it.<br><br>You can see what is new in the <b>Updates</b> link at the bottom of Settings.'],
     ],
     credit:['Designed for postponable, productive and organized days by ',', built together with Claude.'],
     dm:{dayRow:'dentist',wkRow:'meeting',yrRow:'passport',mvRow:'pay the bill',open:'Open',fold:'Collapse',nt1:'milk',nt2:'bread',nt3:'olives',nt4:'cheese',nt5:'tea',ntT:'Shopping',imAdd:'Add an image',p2Ti:'Phone',p2Tx:'Anna 555 000 00 00',p3Ti:'Idea',p3Tx:'new collage for the wall',tr1:'old list',tr2:'typo note',ar1:'renew passport',ar1m:'Year · January',ar2:'exhibition application',ar2m:'Month · March',tab1:'Sample',tab2:'Ideas',tabN:'Tab',clear:'Clear examples',lockOn:'Locked: the notes, their titles and their count are hidden.',lockOff:'Open: notes are visible. It locks again when you tap.',nbTx:'new collage idea for the wall',nbImgTx:'references for the exhibition',nbLong:'A long note does not fit here, so it folds to four lines.\nSecond line.\nThird line.\nFourth line.\nFifth line.\nSixth line.',row:'write text',boxes:'[ ] tea [ ] jam [ ] egg',sample:'Sample values',pPh:'Title',pTi:'Shopping',pTx:'milk\nbread\nolives',moon:'Make dark',sun:'Make yellow again'},
-    wxTen:'7-day forecast',wxGo:'Go',wxTenTitle:'10 days',wxBack:'Back',wxRefresh:'Refresh',wxRefFail:'Could not refresh, check your connection.',wxTitle:'Weather',wxSet:'Choose a city for weather',wxOnL:'On',wxOffL:'Off',wxCityL:'City',wxNoCity:'No city chosen yet.',wxPickBtn:'Choose a city',wxChange:'Change city',
+    wxTen:'7-day forecast',wxHrs:'Hourly',wxGo:'Go',wxTenTitle:'10 days',wxBack:'Back',wxRefresh:'Refresh',wxRefFail:'Could not refresh, check your connection.',wxTitle:'Weather',wxSet:'Choose a city for weather',wxOnL:'On',wxOffL:'Off',wxCityL:'City',wxNoCity:'No city chosen yet.',wxPickBtn:'Choose a city',wxChange:'Change city',
     wxPickTitle:'City',wxPickNote:'Only the city coordinates are sent to the weather service; your notes never leave this device.',wxPh:'City name',wxFind:'Search',wxSearching:'Searching…',wxNoRes:'No results.',wxErr:'Search failed, check your connection.',
     wxHere:'Use my location',wxHereName:'My location',wxLocating:'Getting location…',wxLocFail:'Could not get location. You can type a city name and press Search.',wxLocDenied:'Location permission was denied. Allow it in the browser settings, or type a city name and press Search.',wxShort:'Type at least 2 letters.',wxPrev:'External connections are blocked in this preview; weather only works on your own site (GitHub Pages).',wxSaved:'City saved',wxNone:'No weather data for this day.',wxNow:'now',wxUpd:'Last updated',
     wxHi:'High',wxLo:'Low',wxFeel:'Feels like',wxRainP:'Chance of rain',wxRain:'Precipitation',wxWind:'Wind',wxUv:'UV index',wxSr:'Sunrise',wxSs:'Sunset',
@@ -1849,16 +1907,7 @@ updTitle:'Updates',repEvery:'Every',repWk:'week',repMo:'month',repYr:'year',repM
   }
 };
 var LAYERS=['day','week','month','year','decade'];
-var DEC_MAX=3;
-function decToggle(v){
-  if(v){S.noDec=false;persist();buildTabs();render();openSettings();return}
-  var used=S.decOffN||0;
-  if(used>=DEC_MAX){toast(T.decLocked);openSettings();return}
-  var n=used+1,r=DEC_MAX-n;
-  var body=r>0?T.decAskB.replace('{m}',DEC_MAX).replace('{n}',n).replace('{r}',r):T.decAskLast;
-  bkAsk(T.decAskT,body,T.decAskGo,function(){S.decOffN=n;S.noDec=true;persist();if(view==='decade')view='year';buildTabs();render();openSettings()},function(){openSettings()});
-}
-function visLayers(){return S.noDec?LAYERS.slice(0,4):LAYERS}
+function visLayers(){return LAYERS}
 var STORE='defter.v1';
 var GCLIENT='73590225069-fv94bc3b7968iqu1o763c0h1ljcvd817.apps.googleusercontent.com';
 var STANDALONE=!(window.claude&&window.claude.use);
@@ -1977,14 +2026,14 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),rmOn:!(o&&o.rmOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
-  return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
+  return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
 }
 function persist(){
   clearTimeout(saveTimer);saveTimer=null;
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,hideDone:S.hideDone,rmOn:S.rmOn!==false,rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,hideDone:S.hideDone,rmOn:S.rmOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
 }
 function realItems(){return S.items.filter(function(x){return !x._tour})}
@@ -2034,6 +2083,37 @@ function lkEncrypt(key,str){
 function lkDecrypt(key,b){
   var u=b64d(b);
   return crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},key,u.subarray(12)).then(function(pt){return new TextDecoder().decode(pt)});
+}
+/* ---- optional password encryption of the Drive copy / backup files (same AES-GCM + PBKDF2 as locked tabs) ---- */
+var ENC_IT=LKIT,ENC_CHK='defter-ok',dKey=null,dSalt='',dPrev=null,encReset=false;
+function encDerive(pw,salt,it){
+  return crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw).normalize('NFKC')),'PBKDF2',false,['deriveKey']).then(function(k){
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+  });
+}
+function encKeyGet(){
+  if(dKey)return Promise.resolve(dKey);
+  if(S.encRem&&S.encSalt&&lkOK()){
+    return crypto.subtle.importKey('raw',b64d(S.encRem),'AES-GCM',true,['encrypt','decrypt']).then(function(k){dKey=k;dSalt=S.encSalt;return k},function(){S.encRem='';return null});
+  }
+  return Promise.resolve(null);
+}
+function encRemember(on){
+  if(!on||!dKey){S.encRem='';return Promise.resolve()}
+  return crypto.subtle.exportKey('raw',dKey).then(function(r){S.encRem=b64e(new Uint8Array(r))});
+}
+function encPack(pl,key,saltB64,savedAt){
+  return lkEncrypt(key,JSON.stringify(pl)).then(function(c){return JSON.stringify({app:'defter',v:2,enc:1,s:saltB64,it:ENC_IT,savedAt:savedAt||Date.now(),c:c})});
+}
+function encDecode(j){
+  if(!j||!j.enc)return Promise.resolve(j);
+  if(typeof j.c!=='string'||typeof j.s!=='string')return Promise.reject(new Error('remote'));
+  function need(){var e=new Error('needpw');e.env=j;return e}
+  return encKeyGet().then(function(k){
+    if(dPrev&&dPrev.s===j.s)k=dPrev.k;
+    else if(!k||dSalt!==j.s)throw need();
+    return lkDecrypt(k,j.c).then(function(t){return JSON.parse(t)},function(){dKey=null;dSalt='';throw need()});
+  });
 }
 function lkPlain(id){return JSON.stringify(S.nb.notes.filter(function(n){return n.tab===id&&!n._tour}))}
 function lkSeal(id){
@@ -2954,8 +3034,22 @@ function slideIn(dir){
 function arrowBtn(dir){
   return h('button',{class:'arrow',type:'button','data-dir':String(dir),'aria-label':dir<0?T.prev:T.next,html:dir<0?ARROW_L:ARROW_R,onclick:function(){shift(dir)}});
 }
-function navBar(titleNode,sub){
+var navMC={};
+function navMeasure(cands,chip){
+  var m=document.createElement('h1');m.className='title';m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;margin:0;padding:0';
+  document.body.appendChild(m);
+  var key=getComputedStyle(m).fontSize+'|'+S.lang+'|'+(chip?1:0)+'|'+cands.join('|'),ok=document.fonts?document.fonts.status==='loaded':true;
+  if(ok&&navMC[key]){m.remove();return navMC[key]}
+  var mx=0;
+  cands.forEach(function(t){m.textContent=t;var w=m.getBoundingClientRect().width;if(w>mx)mx=w});
+  m.remove();
+  var ex=0;
+  if(chip){var c=h('span',{class:'wxchip',html:wxIcon('part',18)+'<span>28°</span>'});c.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';document.body.appendChild(c);ex=8+c.getBoundingClientRect().width;c.remove()}
+  var r=Math.ceil(mx+ex)+2;if(ok)navMC[key]=r;return r;
+}
+function navBar(titleNode,sub,cands,chip){
   var c=h('div',{class:'t'},[titleNode]);
+  if(cands&&cands.length)c.style.width=navMeasure(cands,chip)+'px';
   if(sub)c.appendChild(h('div',{class:'sub',text:sub}));
   return h('div',{class:'nav'},[h('div',{class:'nslot l'}),h('div',{class:'ncenter'},[arrowBtn(-1),c,arrowBtn(1)]),h('div',{class:'nslot r'})]);
 }
@@ -3070,11 +3164,11 @@ function quiet(layer,always){
 var WXK=STORE+'.wx',WX_TTL=3600000;
 var W=(function(){
   try{var o=JSON.parse(localStorage.getItem(WXK)||'null');
-    if(o&&typeof o==='object')return {on:o.on!==false,city:(o.city&&isFinite(o.city.lat)&&isFinite(o.city.lon))?{name:String(o.city.name||'').slice(0,60),lat:+o.city.lat,lon:+o.city.lon}:null,days:(o.days&&typeof o.days==='object')?o.days:{},now:o.now||null,ts:+o.ts||0,ck:o.ck||''}}catch(e){}
-  return {on:true,city:null,days:{},now:null,ts:0,ck:''};
+    if(o&&typeof o==='object')return {on:o.on!==false,city:(o.city&&isFinite(o.city.lat)&&isFinite(o.city.lon))?{name:String(o.city.name||'').slice(0,60),lat:+o.city.lat,lon:+o.city.lon}:null,days:(o.days&&typeof o.days==='object')?o.days:{},now:o.now||null,ts:+o.ts||0,ck:o.ck||'',hh:(o.hh&&typeof o.hh==='object')?o.hh:{}}}catch(e){}
+  return {on:true,city:null,days:{},now:null,ts:0,ck:'',hh:{}};
   })();
 function wxSave(){try{var ks=Object.keys(W.days).sort();while(ks.length>400)delete W.days[ks.shift()];localStorage.setItem(WXK,JSON.stringify(W))}catch(e){}}
-function wxCk(){return W.city?W.city.lat.toFixed(3)+','+W.city.lon.toFixed(3)+'|h':''}
+function wxCk(){return W.city?W.city.lat.toFixed(3)+','+W.city.lon.toFixed(3)+'|h2':''}
 var WXI={
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
   part:'<circle cx="8.5" cy="8.5" r="2.8"/><path d="M8.5 2.6v1.2M2.6 8.5h1.2M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M9.5 19.5h8a3.3 3.3 0 0 0 .5-6.55 4.6 4.6 0 0 0-8.9 1.1A3 3 0 0 0 9.5 19.5z"/>',
@@ -3121,7 +3215,14 @@ function wxHType(c,g){
 }
 function wxHourly(hh){
   if(!hh||!hh.time||!hh.weather_code)return;
-  var tk=dkey(today()),by={};
+  var tk=dkey(today()),by={},lim=dkey(addDays(today(),3)),hb={};
+  for(var j=0;j<hh.time.length;j++){
+    var tj=String(hh.time[j]),kj=tj.slice(0,10),hj=+tj.slice(11,13);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(kj)||!(hj>=0&&hj<24)||kj<tk||kj>lim)continue;
+    var tt=num(hh.temperature_2m&&hh.temperature_2m[j]);if(tt===null)continue;
+    (hb[kj]=hb[kj]||new Array(24))[hj]=[Math.round(tt),num(hh.weather_code[j]),num(hh.precipitation_probability&&hh.precipitation_probability[j])];
+  }
+  W.hh=hb;
   for(var i=0;i<hh.time.length;i++){
     var t=String(hh.time[i]),k=t.slice(0,10),hr=+t.slice(11,13);
     if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!(hr>=0&&hr<24)||k<tk)continue;
@@ -3147,7 +3248,7 @@ function wxFetch(force,cb){
   wxBusy=true;var okf=false;
   var url='https://api.open-meteo.com/v1/forecast?latitude='+W.city.lat+'&longitude='+W.city.lon+
     '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'+
-    '&hourly=weather_code,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max,sunrise,sunset'+
+    '&hourly=weather_code,wind_gusts_10m,temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max,sunrise,sunset'+
     '&timezone=auto&past_days=14&forecast_days=16';
   var ck=wxCk(),ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},12000);
   fetch(url,ac?{signal:ac.signal}:undefined).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){
@@ -3190,7 +3291,7 @@ function wxChip(k){
 }
 function wxSetCity(c){
   W.city=c?{name:String(c.name||'').slice(0,60),lat:+c.lat,lon:+c.lon}:null;
-  W.days={};W.now=null;W.ts=0;W.ck='';wxSave();wxPaint();
+  W.days={};W.hh={};W.now=null;W.ts=0;W.ck='';wxSave();wxPaint();
   if(W.city)wxFetch(true);
 }
 function wxFmtTime(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
@@ -3247,6 +3348,28 @@ function wxSumEl(k,d){
   if(!rows.length)rows.push(h('div',{class:'wxsr none'},[h('span',{text:T.wxSNone})]));
   return h('div',{class:'wxsum'},rows);
 }
+function wxHourEl(k){
+  var tk=dkey(today()),a=W.hh&&W.hh[k];if(!Array.isArray(a))return null;
+  var list=[],nh=new Date().getHours();
+  if(k===tk){
+    var b=W.hh[dkey(addDays(today(),1))]||[];
+    for(var i=nh;i<24;i++)if(a[i])list.push([i,a[i]]);
+    for(var i2=0;i2<24&&list.length<24;i2++)if(b[i2])list.push([i2,b[i2]]);
+    list=list.slice(0,24);
+  }else{for(var i3=0;i3<24;i3++)if(a[i3])list.push([i3,a[i3]])}
+  if(list.length<3)return null;
+  var row=h('div',{class:'wxhr',role:'list'});
+  list.forEach(function(e,ix){
+    var hr=e[0],v=e[1],kd=wxKind(v[1]),p=v[2];
+    row.appendChild(h('div',{class:'wxh'+(ix===0&&k===tk?' now':''),role:'listitem','aria-label':(hr<10?'0':'')+hr+':00, '+T.wxL[kd[1]]+', '+v[0]+'°'+(p!=null&&p>=10?', '+T.wxRainP+' %'+Math.round(p):'')},[
+      h('span',{class:'wxhh',text:ix===0&&k===tk?T.wxNow:(hr<10?'0':'')+hr}),
+      h('i',{html:wxIcon(kd[0],18)}),
+      h('b',{text:v[0]+'°'}),
+      h('small',{text:p!=null&&p>=20?'%'+Math.round(p):''})
+    ]));
+  });
+  return h('div',{class:'wxhw'},[h('p',{class:'wxtenh',text:T.wxHrs}),row]);
+}
 function wxOpen(k){
   if(!W.city){wxPicker();return}
   wxFetch(false);
@@ -3270,6 +3393,7 @@ function wxOpen(k){
     tri('dn','<path d="M12 5v14M6 13l6 6 6-6"/>',T.wxLo,d.lo!=null?Math.round(d.lo)+'°':null);
     tri('fl','<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',T.wxFeel,feel);
     if(trio.length)p.appendChild(h('div',{class:'wxtrio'},trio));
+    var he=wxHourEl(k);if(he)p.appendChild(he);
     var sm=wxSumEl(k,d);if(sm)p.appendChild(sm);
     var tiles=[];
     function tile(l,val){if(val!=null&&val!=='')tiles.push(h('div',{class:'wxtile'},[h('span',{text:l}),h('b',{text:val})]))}
@@ -3329,7 +3453,8 @@ function pageDay(){
   var pick=h('input',{type:'date',id:'dayPick',value:key,'aria-label':T.pick});
   pick.addEventListener('change',function(){if(pick.value)go('day',pd(pick.value))});
   var title=h('span',{class:'datepick'},[h('h1',{class:'title'+(key===tk?' istoday':''),text:label}),pick]);
-  f.appendChild(navBar(wxo?h('span',{class:'wxline'},[title,wxChip(key)]):title,rel));
+  var dc=[];(shortL?T.wds:T.wd).forEach(function(w){T.mo.forEach(function(mo){var m3=shortL?mo.slice(0,3):mo;dc.push(S.lang==='tr'?w+', 28 '+m3:w+', '+m3+' 28')})});
+  f.appendChild(navBar(wxo?h('span',{class:'wxline'},[title,wxChip(key)]):title,rel,dc,wxo));
   if(wxo)wxFetch(false);
   var qw=quiet('week',true),qm=quiet('month',true);
   if(qw)f.appendChild(qw);
@@ -3350,7 +3475,8 @@ function pageWeek(){
     title=S.lang==='tr'?mon.getDate()+' – '+sun.getDate()+' '+T.mo[mon.getMonth()]:T.mo[mon.getMonth()]+' '+mon.getDate()+' – '+sun.getDate();
   else
     title=S.lang==='tr'?mon.getDate()+' '+T.mo[mon.getMonth()].slice(0,3)+' – '+sun.getDate()+' '+T.mo[sun.getMonth()].slice(0,3):T.mo[mon.getMonth()].slice(0,3)+' '+mon.getDate()+' – '+T.mo[sun.getMonth()].slice(0,3)+' '+sun.getDate();
-  f.appendChild(navBar(h('h1',{class:'title',text:title}),yearSub(mon)));
+  var wc=[];T.mo.forEach(function(mo){var m3=mo.slice(0,3);wc.push(S.lang==='tr'?'28 – 30 '+mo:mo+' 28 – 30');wc.push(S.lang==='tr'?'28 '+m3+' – 28 '+m3:m3+' 28 – '+m3+' 28')});
+  f.appendChild(navBar(h('h1',{class:'title',text:title}),yearSub(mon),wc));
   if(wxOn())wxFetch(false);
   var wq=quiet('week',true);if(wq)f.appendChild(wq);
   var c=carryBlock('week');if(c)f.appendChild(c);
@@ -3402,6 +3528,78 @@ function pageWeek(){
   if(qm){qm.style.marginTop='18px';f.appendChild(qm)}
   return f;
 }
+/* full-screen month calendar */
+var mfRedraw=null;
+var FS_EXP='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+var FS_X='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function monthFull(y0,m0){
+  var y=y0,m=m0,ov=h('div',{class:'mfull',role:'dialog','aria-modal':'true','aria-label':T.fsOpen}),ro=null,tx=0,ty=0;
+  function close(){if(ro)ro.disconnect();ov.remove();document.removeEventListener('keydown',key,true);document.removeEventListener('click',tabHit,true);document.body.classList.remove('mfs-on');if(mfRedraw===draw)mfRedraw=null}
+  function tabHit(e){var t=e.target&&e.target.closest&&e.target.closest('.tab[data-layer],.tabnb');if(t&&!drag)close()}
+  function key(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+  }
+  document.addEventListener('keydown',key,true);
+  document.addEventListener('click',tabHit,true);
+  document.body.classList.add('mfs-on');
+  function step(d){var n=new Date(y,m+d,1);y=n.getFullYear();m=n.getMonth();draw()}
+  function draw(){
+    if(ro)ro.disconnect();
+    ov.textContent='';
+    var dim=new Date(y,m+1,0).getDate(),prefix=y+'-'+pad(m+1)+'-',byDay={},tk=dkey(today()),cs=[];
+    S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prefix)===0&&i.text.trim())(byDay[i.key]=byDay[i.key]||[]).push(i)});
+    var first=new Date(y,m,1),rows=Math.ceil((wdIdx(first)+dim)/7);
+    var hd=h('div',{class:'mfh'},[
+      h('button',{class:'mfb',type:'button','aria-label':T.prevM||'‹',html:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',onclick:function(){step(-1)}}),
+      h('div',{class:'mft',text:T.mo[m]+' '+y}),
+      h('button',{class:'mfb',type:'button','aria-label':T.nextM||'›',html:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',onclick:function(){step(1)}}),
+      h('button',{class:'mfb mfx',type:'button','aria-label':T.fsShut,title:T.fsShut,html:FS_X,onclick:close})
+    ]);
+    var grid=h('div',{class:'mfgrid'});grid.style.setProperty('--r',String(rows));
+    T.wl.forEach(function(l){grid.appendChild(h('div',{class:'mfwd',text:l}))});
+    var start=monday(first);
+    for(var r=0;r<rows;r++)for(var c=0;c<7;c++){(function(d){
+      if(d.getMonth()!==m){grid.appendChild(h('span'));return}
+      var key=dkey(d),its=byDay[key]||[];
+      var vis=its.filter(function(i){return !(hideOn()&&i.done&&!justDone[i.id])});
+      vis=vis.filter(function(i){return !i.done}).concat(vis.filter(function(i){return i.done}));
+      var chips=h('span',{class:'mfchips'});
+      var cell=h('button',{class:'mfday'+(its.length?' has':'')+(key===tk?' today':''),'data-layer':'day','data-key':key,type:'button','aria-label':shortDate(d)+(its.length?' · '+its.length:''),onclick:function(){close();go('day',d)}},[h('span',{class:'n',text:String(d.getDate())}),chips]);
+      if(its.length)cell.style.setProperty('--d',String(Math.min(22,4+its.length*5)));
+      cs.push({vis:vis,el:chips});
+      grid.appendChild(cell);
+    })(addDays(start,r*7+c))}
+    ov.appendChild(hd);ov.appendChild(grid);fitBottom();
+    function fit(){
+      cs.forEach(function(c){
+        var el=c.el,vis=c.vis;
+        function build(k){
+          el.textContent='';
+          vis.slice(0,k).forEach(function(i){var ch=h('span',{class:'mfc'+(i.done?' on':''),text:i.text,'data-id':i.id});attachDrag(ch,ch);el.appendChild(ch)});
+          if(vis.length>k)el.appendChild(h('span',{class:'mfc more',text:'+'+(vis.length-k)}));
+        }
+        build(vis.length);
+        for(var k=vis.length-1;k>=0&&el.scrollHeight>el.clientHeight+1;k--)build(k);
+      });
+    }
+    requestAnimationFrame(fit);
+    if(window.ResizeObserver){ro=new ResizeObserver(function(){fit()});ro.observe(grid)}
+  }
+  ov.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  ov.addEventListener('touchend',function(e){if(drag||Date.now()-lastDragEnd<500)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<45)step(dx<0?1:-1)},{passive:true});
+  /* leave the view tabs (Day / Week / Month …) visible under the calendar */
+  function fitBottom(){
+    var tb=document.querySelector('.tabs-in'),r=tb&&tb.getBoundingClientRect();
+    ov.style.paddingBottom=(r&&r.height>0&&getComputedStyle(tb.parentElement).display!=='none')?Math.round(window.innerHeight-r.top+8)+'px':'';
+  }
+  window.addEventListener('resize',fitBottom);
+  var _close=close;close=function(){window.removeEventListener('resize',fitBottom);_close()};
+  mfRedraw=draw;
+  draw();
+  document.body.appendChild(ov);
+}
 var monthSel=null,weekSel=null,wOpen={};
 function activeProjects(){return S.projects.filter(function(pj){return !pj.n&&!pjIsDone(pj)})}
 var monthListOpen=false;
@@ -3412,7 +3610,7 @@ function pageMonth(){
   var mi=listFor('month',mkey).filter(function(i){return i.text.trim()});
   var total=mi.length,done=mi.filter(function(i){return i.done}).length;
   Object.keys(byDay).forEach(function(k){total+=byDay[k].length;done+=byDay[k].filter(function(i){return i.done}).length});
-  f.appendChild(navBar(h('h1',{class:'title',text:T.mo[m]+' '+y}),''));
+  f.appendChild(navBar(h('h1',{class:'title',text:T.mo[m]+' '+y}),'',T.mo.map(function(mo){return mo+' 2088'})));
   if(false){
     var tr=S.lang==='tr',sm=tr?total+' iş · '+done+' tamam':total+(total===1?' item':' items')+' · '+done+' done';
     f.appendChild(h('p',{class:'msum',text:sm}));
@@ -3446,6 +3644,7 @@ function pageMonth(){
       grid.appendChild(cell);
     })(addDays(ws,cc))}
   })(addDays(start,r*7))}
+  grid.appendChild(h('button',{class:'mfsb',type:'button','aria-label':T.fsOpen,title:T.fsOpen,html:FS_EXP,onclick:function(e){e.stopPropagation();monthFull(y,m)}}));
   f.appendChild(grid);
   function dayCard(k){
     var sd=pd(k),lab=S.lang==='tr'?T.wd[wdIdx(sd)]+', '+sd.getDate()+' '+T.mo[sd.getMonth()]:T.wd[wdIdx(sd)]+', '+T.mo[sd.getMonth()]+' '+sd.getDate();
@@ -3665,7 +3864,6 @@ window.addEventListener('popstate',function(e){
   }catch(x){}
 });
 function render(){
-  if(S.noDec&&view==='decade')view='year';
   var nk=view+'|'+keyOf(view,anchor);if(nk!==lastNav){lastNav=nk;justDone={};revealDone=false}
   purgeTrash();ensureReps();syncProjects();hidN=0;doneN=0;
   var page=document.getElementById('page'),hold=document.getElementById('topHold');
@@ -4126,7 +4324,7 @@ function cleanNb(x){
   });
   return {tabs:tabs,notes:notes,sort:(x&&x.sort==='time')?'time':'manual'};
 }
-var nbTab='all';
+var nbTab='all',nbFreshId='';
 
 var LKC_I='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var LKO_I='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.6"/></svg>';
@@ -4314,12 +4512,30 @@ function tabDrag(chip,tab,strip){
 function nbDrag(more,row,n,trashMode,closeMenu){
   more.addEventListener('pointerdown',function(e){
         if(e.button>0)return;
-        var sx=e.clientX,sy=e.clientY,lx=sx,ly=sy,go=false,ghost=null,over=null,raf=0;
+        var sx=e.clientX,sy=e.clientY,lx=sx,ly=sy,go=false,ghost=null,tip=null,over=null,raf=0;
         try{more.setPointerCapture(e.pointerId)}catch(x){}
         function pick(){
           var el=document.elementFromPoint(lx,ly),c=el&&el.closest?el.closest(trashMode?'.nbtabs .nbt[data-nbtab]':'.nbtabs .nbt[data-nbtab], .ntrash'):null;
           if(c!==over){if(over)over.classList.remove('over');over=c;if(over)over.classList.add('over')}
-          pickIns();
+          pickIns();tipUp();
+        }
+        /* the finger hides the tab it is on: name the target in a bubble above the finger */
+        function tipLabel(c){
+          if(!c)return '';
+          if(c.classList.contains('ntrash'))return T.nbTrash;
+          var id=c.getAttribute('data-nbtab');
+          if(id==='all')return T.nbAll;if(id==='def')return T.nbDef;
+          var t=S.nb.tabs.filter(function(x){return x.id===id})[0];return t?t.name:'';
+        }
+        function tipUp(){
+          if(!tip)return;
+          var lb=tipLabel(over);
+          if(!lb){tip.hidden=true;return}
+          tip.hidden=false;tip.classList.toggle('dng',!!(over&&over.classList.contains('ntrash')));
+          if(tip._lb!==lb){tip.textContent=lb;tip._lb=lb}
+          var w=tip.offsetWidth;
+          tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,lx-w/2))+'px';
+          tip.style.top=Math.max(8,ly-88)+'px';
         }
         /* dropping between rows (not on a tab or the bin) puts the note there */
         var ins=null;
@@ -4357,7 +4573,7 @@ function nbDrag(more,row,n,trashMode,closeMenu){
         function clean(){
           more.removeEventListener('pointermove',mv);more.removeEventListener('pointerup',up);more.removeEventListener('pointercancel',cancel);
           cancelAnimationFrame(raf);
-          if(ghost)ghost.remove();if(fb){fb.remove();fb=null}
+          if(ghost)ghost.remove();if(tip){tip.remove();tip=null}if(fb){fb.remove();fb=null}
           if(over)over.classList.remove('over');clearIns();
           row.classList.remove('ndrag');document.body.classList.remove('nbdragging');
         }
@@ -4369,6 +4585,7 @@ function nbDrag(more,row,n,trashMode,closeMenu){
             closeMenu()
             ghost=h('div',{class:'nghost',text:((n.text||(n.tb&&n.tb.ti)||T.tblWord).split('\n')[0]||'').slice(0,40)});
             document.body.appendChild(ghost);
+            tip=h('div',{class:'nbtip',hidden:true,'aria-hidden':'true'});document.body.appendChild(tip);
             row.classList.add('ndrag');document.body.classList.add('nbdragging');
             floatBar();loop();
           }
@@ -4520,18 +4737,15 @@ function pageNb(){
       });
       body.appendChild(tl);
     }else{
-    var add=h('textarea',{class:'nadd',rows:'1',placeholder:T.nbAddPh,spellcheck:'false','aria-label':T.nbAddPh});
-    add.value=nbDraftGet();
-    add.addEventListener('input',function(){nbFit(add);nbDraftSet(add.value)});
-    function nbCommit(){
-      var v=add.value.trim();if(!v)return;
-      S.nb.notes.unshift({id:uid(),text:v.slice(0,4000),tab:nbOwnTab(),t:Date.now()});queueSave();
-      nbDraftSet('');nbRedraw();var a2=document.querySelector('.nadd');if(a2)a2.focus();
-    }
-    add.addEventListener('keydown',function(e){
-      if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();nbCommit()}
-    });
-    var addW=nbEnterWrap(add,nbCommit);
+    var addW=h('button',{type:'button',class:'nplus','aria-label':T.nbAddPh.replace('…',''),title:T.nbAddPh.replace('…',''),onclick:function(){
+      if(S.nb.notes.length>=1000)return;
+      var dr=nbDraftGet();nbDraftSet('');
+      var nn={id:uid(),text:dr.slice(0,4000),tab:nbOwnTab(),t:Date.now()};
+      S.nb.notes.unshift(nn);nbFreshId=nn.id;if(dr)queueSave();
+      nbRedraw();
+      var nt=document.querySelector('[data-nid="'+nn.id+'"] textarea');
+      if(nt){nt.focus();try{nt.setSelectionRange(nt.value.length,nt.value.length);nt.scrollIntoView({block:'nearest'})}catch(x){}}
+    }},[h('i',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}),h('span',{text:T.nbAddPh.replace('…','')})]);
     var tblBtn=h('button',{type:'button',class:'ntrash ntblb','aria-label':T.tblAdd,title:T.tblAdd,html:TBL_I,onclick:function(){
       if(S.nb.notes.length>=1000)return;
       var nn={id:uid(),text:'',tab:nbOwnTab(),t:Date.now(),tb:{ti:'',cols:['',''],rows:[{n:'',v:['','']},{n:'',v:['','']}]}};
@@ -4541,7 +4755,7 @@ function pageNb(){
     var sortBtn=h('button',{type:'button',class:'ntrash ntblb nsort','aria-pressed':String(byT),'aria-label':byT?T.nbSortT:T.nbSortM,title:byT?T.nbSortT:T.nbSortM,html:byT?SORTT_I:SORTM_I,onclick:function(){
       S.nb.sort=byT?'manual':'time';queueSave();nbRedraw();toast(S.nb.sort==='time'?T.nbSortT:T.nbSortM);
     }});
-    arow.appendChild(addW);arow.appendChild(tblBtn);arow.appendChild(sortBtn);arow.appendChild(tbtn);body.appendChild(arow);focusAdd=add;
+    arow.appendChild(addW);arow.appendChild(tblBtn);arow.appendChild(sortBtn);arow.appendChild(tbtn);body.appendChild(arow);
     var list=S.nb.notes.filter(function(n){return !n.d&&(nbTab==='every'?!lkEnc(n.tab):(nbTab==='all'?!n.tab:n.tab===nbTab))});
     if(S.nb.sort==='time')list=list.slice().sort(function(a,b){return (b.t||0)-(a.t||0)});
     if(!list.length)body.appendChild(h('p',{class:'pjempty',text:T.nbEmpty}));
@@ -4563,7 +4777,7 @@ function pageNb(){
         var lh=parseFloat(getComputedStyle(ta).lineHeight)||27,lines;
         if(ed){nbFit(ta);lines=Math.round(ta.scrollHeight/lh)}
         else{nbFit(ta);renderRich(nv,ta.value);nv.style.maxHeight='';lines=Math.round(nv.scrollHeight/lh)}
-        var long=lines>4,can=long||hasIm,open=can&&n.c===0,col=can&&!open&&!ed;
+        var long=lines>4,can=true,open=n.c===0,col=(long||hasIm)&&!open&&!ed;
         if(col&&long)nv.style.maxHeight=(lh*4)+'px';
         if(imEl)imEl.hidden=col;
         if(imChip)imChip.hidden=!col;
@@ -4572,13 +4786,13 @@ function pageNb(){
         tog.innerHTML=!can?TRI_DN:(open?TRI_UP:TRI_DNF);var tl=!can?'':(open?T.nbLess:T.nbMoreTx);tog.setAttribute('aria-label',tl||T.nbMoreTx);if(tl)tog.title=tl;else tog.removeAttribute('title');
         if(can)tog.setAttribute('aria-expanded',String(open));else tog.removeAttribute('aria-expanded');
       }
-      ta.addEventListener('input',apply);
+      ta.addEventListener('input',function(){if(nbFreshId===n.id)nbFreshId='';apply()});
       ta.addEventListener('focus',apply);
       ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ta.blur()}});
       ta.addEventListener('blur',function(){
         setTimeout(apply,0);
         var v=ta.value.trim();
-        if(!v){var i=S.nb.notes.indexOf(n);if(i>=0){S.nb.notes.splice(i,1);queueSave();toast(T.nbGone,{label:T.undo,fn:function(){S.nb.notes.splice(Math.min(i,S.nb.notes.length),0,n);queueSave();nbRedraw()}});nbRedraw()}return}
+        if(!v){var i=S.nb.notes.indexOf(n),fresh=n.id===nbFreshId;if(fresh)nbFreshId='';if(i>=0){S.nb.notes.splice(i,1);queueSave();if(!fresh)toast(T.nbGone,{label:T.undo,fn:function(){S.nb.notes.splice(Math.min(i,S.nb.notes.length),0,n);queueSave();nbRedraw()}});nbRedraw()}return}
         if(v!==n.text){n.text=v.slice(0,4000);queueSave()}
       });
       var tx=h('div',{class:'ntx'},[nv,ta]);row._apply=apply;
@@ -6166,10 +6380,13 @@ function pushNow(id,seq){
   var pl,body;
   return lkFlush().then(function(){
   pl={app:'defter',v:1,savedAt:Date.now(),decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()};
-  body=JSON.stringify(pl);
   var snap=mkState(clean({items:pl.items})||[],cleanPins(pl.pins),cleanNb(pl.nb),cleanProjects(pl.projects),pl.decadeStart);
-  return (id?updateFile(id,body):createFile(body)).then(function(){baseSet(snap)})}).then(function(){
-    S.syncRev=pl.savedAt;if(editSeq===seq)S.dirty=false;S.syncLast=Date.now();persist();
+  var mk=S.encOn?encKeyGet().then(function(k){if(!k)throw new Error('needpw');return encPack(pl,k,dSalt,pl.savedAt)}):Promise.resolve(JSON.stringify(pl));
+  return mk.then(function(b){body=b;return id?updateFile(id,body):createFile(body)}).then(function(){baseSet(snap)})}).then(function(){
+    S.syncRev=pl.savedAt;if(editSeq===seq)S.dirty=false;S.syncLast=Date.now();
+    dPrev=null;
+    if(!S.encOn&&(dKey||S.encRem||S.encSalt)){dKey=null;dSalt='';S.encRem='';S.encSalt='';S.encChk=''}
+    persist();
   });
 }
 function endSync(kind,auto){
@@ -6217,10 +6434,14 @@ function syncNow(auto,silentOk){
   return getToken(!auto,silentOk).then(function(){
     if(!S.syncOn){S.syncOn=true;persist()}
     rememberAccount();
+    return encKeyGet();
+  }).then(function(ek){
+    if(S.encOn&&!ek)throw new Error('needpw');
     return findFile();
   }).then(function(id){
     if(!id)return pushNow(null,seq).then(function(){endSync('pushed',auto)});
-    return readFile(id).then(function(j){
+    if(encReset){encReset=false;return pushNow(id,seq).then(function(){endSync('pushed',auto)})}
+    return readFile(id).then(encDecode).then(function(j){
       var rm=parseRemote(j);
       if(!rm)throw new Error('remote');
       var changed=S.syncRev!==rm.savedAt;
@@ -6247,12 +6468,126 @@ function syncNow(auto,silentOk){
     if(!wasOn&&S.syncOn&&document.getElementById('syncStatus'))openSettings();
   }).catch(function(e){
     syncBusy=false;
+    if(e&&e.message==='needpw'){
+      syncMsg=T.encNeed;persist();setStatus();
+      if(!auto)encPrompt(e.env||null,function(){syncNow(false)},function(){if(!wasOn){S.syncOn=false;persist()}setStatus()});
+      return;
+    }
     if(!wasOn)S.syncOn=false;
     syncMsg=auto?T.syncNeed:T.syncFail;
     if(!auto)toast(T.syncFail);
     persist();setStatus();
   });
 }
+/* ---- password card (set / unlock) and the flows around it ---- */
+function pwDialog(o){
+  var ov=h('div',{class:'bkask',role:'dialog','aria-modal':'true','aria-label':o.title}),busy=false;
+  function done(ok){ov.remove();document.removeEventListener('keydown',key,true);if(ok!==true&&o.cancel)o.cancel()}
+  function key(e){if(e.key==='Escape'&&!busy){e.stopPropagation();e.preventDefault();done()}}
+  document.addEventListener('keydown',key,true);
+  function mk(ph,ac){return h('input',{type:'password',class:'encin','aria-label':ph,placeholder:ph,autocomplete:ac,autocapitalize:'off',autocorrect:'off',spellcheck:'false',onkeydown:function(e){if(e.key==='Enter'){e.preventDefault();submit()}}})}
+  var i1=mk(T.encPw,o.confirm?'new-password':'current-password'),i2=o.confirm?mk(T.encPw2,'new-password'):null;
+  var err=h('p',{class:'encerr',role:'alert'}),rem=null,remRow=null;
+  if(o.remember){rem=h('input',{type:'checkbox',class:'encck'});rem.checked=true;remRow=h('label',{class:'encrem'},[rem,h('span',{text:T.encRemLbl})])}
+  var tx=h('div',{class:'bkbody'});o.body.split('\n').forEach(function(t){tx.appendChild(h('p',{html:t}))});
+  var gb=h('button',{class:'sbtn bkgo'+(o.danger?' dng':''),type:'button',text:o.goLabel,onclick:function(){submit()}});
+  function submit(){
+    if(busy)return;err.textContent='';var pw=i1.value;
+    if(o.confirm){
+      if(pw.length<8){err.textContent=T.encShort;i1.focus();return}
+      if(pw!==i2.value){err.textContent=T.encMismatch;i2.focus();return}
+    }else if(!pw){i1.focus();return}
+    busy=true;gb.disabled=true;gb.textContent=T.encWorking;
+    Promise.resolve().then(function(){return o.go(pw,rem?rem.checked:false)}).then(function(){busy=false;done(true)},function(e){
+      busy=false;gb.disabled=false;gb.textContent=o.goLabel;
+      err.textContent=(e&&e.message==='badpw')?T.encBad:T.encFail;i1.focus();i1.select();
+    });
+  }
+  var forgot=o.forgot?h('button',{class:'encforgot',type:'button',text:T.encForgot,onclick:function(){if(busy)return;done(true);o.forgot()}}):null;
+  ov.appendChild(h('div',{class:'bkcard'},[h('div',{class:'bktitle',text:o.title}),tx,i1,i2,err,remRow,h('div',{class:'cfpair'},[h('button',{class:'sbtn',type:'button',text:T.askCancel,onclick:function(){if(!busy)done()}}),gb]),forgot]));
+  ov.addEventListener('click',function(e){if(e.target===ov&&!busy)done()});
+  document.body.appendChild(ov);i1.focus();
+}
+/* unlock the Drive copy: env is the encrypted file as read (or null when only the local check is available) */
+function encPrompt(env,onOk,onCancel){
+  var pendOff=!!(S.encSalt&&!S.encOn);
+  pwDialog({title:T.encUnlockT,body:T.encUnlockB,goLabel:T.encUnlockGo,remember:true,cancel:onCancel,
+    forgot:function(){
+      bkAsk(T.encForgotT,T.encForgotB,T.encForgotGo,function(){
+        encReset=true;S.encOn=false;dKey=null;dSalt='';dPrev=null;S.encRem='';S.encSalt='';S.encChk='';
+        S.dirty=true;editSeq++;persist();syncNow(false);
+      },onCancel,true);
+    },
+    go:function(pw,rem){
+      var sB=(env&&env.s)||S.encSalt;
+      if(!sB)return Promise.reject(new Error('badpw'));
+      var it=(env&&env.it)||ENC_IT;
+      return encDerive(pw,b64d(sB),it).then(function(k){
+        var chk=env&&env.c?lkDecrypt(k,env.c).then(function(){return true}):(S.encChk?lkDecrypt(k,S.encChk).then(function(t){return t===ENC_CHK}):Promise.resolve(true));
+        return chk.then(function(ok){
+          if(!ok)throw new Error('badpw');
+          return lkEncrypt(k,ENC_CHK).then(function(c2){
+            dKey=k;dSalt=sB;S.encSalt=sB;S.encChk=c2;if(!pendOff)S.encOn=true;
+            return encRemember(rem);
+          });
+        },function(){throw new Error('badpw')});
+      }).then(function(){persist();if(onOk)setTimeout(onOk,0)});
+    }});
+}
+function encEnable(sw){
+  pwDialog({title:T.encSetT,body:T.encSetB,goLabel:T.encSetGo,confirm:true,remember:true,
+    cancel:function(){if(sw)sw.setAttribute('aria-checked','false')},
+    go:function(pw,rem){
+      var salt=crypto.getRandomValues(new Uint8Array(16));
+      return encDerive(pw,salt,ENC_IT).then(function(k){
+        return lkEncrypt(k,ENC_CHK).then(function(chk){
+          dPrev=dKey&&dSalt?{k:dKey,s:dSalt}:null;
+          dKey=k;dSalt=b64e(salt);S.encSalt=dSalt;S.encChk=chk;S.encOn=true;
+          return encRemember(rem);
+        });
+      }).then(function(){S.dirty=true;editSeq++;persist();toast(T.encOnToast);openSettings();if(S.syncOn)syncNow(false)});
+    }});
+}
+function encDisable(sw){
+  bkAsk(T.encOffT,T.encOffB,T.encOffGo,function(){
+    S.encOn=false;S.dirty=true;editSeq++;persist();toast(T.encOffToast);
+    if(S.syncOn&&SYNC_OK)syncNow(false);else{dKey=null;dSalt='';dPrev=null;S.encRem='';S.encSalt='';S.encChk='';persist()}
+    openSettings();
+  },function(){if(sw)sw.setAttribute('aria-checked','true')});
+}
+/* ---- password-protected backup files ---- */
+function bkEnable(sw){
+  pwDialog({title:T.bkOnT,body:T.bkOnB,goLabel:T.encSetGo,confirm:true,
+    cancel:function(){if(sw)sw.setAttribute('aria-checked','false')},
+    go:function(pw){
+      var salt=crypto.getRandomValues(new Uint8Array(16));
+      return encDerive(pw,salt,ENC_IT).then(function(k){return crypto.subtle.exportKey('raw',k)}).then(function(raw){
+        S.bkSalt=b64e(salt);S.bkKey=b64e(new Uint8Array(raw));S.bkEnc=true;persist();toast(T.bkOnToast);bkSub(sw,T.bkEncOn);
+      });
+    }});
+}
+function bkSub(sw,t){var r=sw&&sw.closest&&sw.closest('.bcell'),e=r&&r.querySelector('.bsub');if(e)e.textContent=t}
+function bkDisable(sw){S.bkEnc=false;S.bkSalt='';S.bkKey='';persist();toast(T.bkOffToast);bkSub(sw,T.bkEncSub)}
+function bkPackEnc(text,cb){
+  pwDialog({title:T.bkSaveT,body:T.bkSaveB,goLabel:T.encSetGo,confirm:true,
+    go:function(pw){
+      var salt=crypto.getRandomValues(new Uint8Array(16));
+      return encDerive(pw,salt,ENC_IT).then(function(k){return lkEncrypt(k,text).then(function(c){
+        cb(JSON.stringify({app:'defter',v:2,enc:1,backup:1,s:b64e(salt),it:ENC_IT,savedAt:Date.now(),c:c},null,1));
+      })});
+    }});
+}
+function bkUnlockEnc(env,cb,onCancel){
+  pwDialog({title:T.bkOpenT,body:T.bkOpenB,goLabel:T.encUnlockGo,cancel:onCancel,
+    go:function(pw){
+      return encDerive(pw,b64d(env.s),env.it||ENC_IT).then(function(k){return lkDecrypt(k,env.c)}).then(function(t){
+        var o=null;try{o=JSON.parse(t)}catch(e){}
+        if(!o)throw new Error('badpw');
+        cb(o,t);
+      },function(){throw new Error('badpw')});
+    }});
+}
+function bkEnvOK(o){return !!(o&&o.enc&&typeof o.c==='string'&&typeof o.s==='string')}
 /* explain-then-confirm card for the backup buttons */
 function bkAsk(title,body,goLabel,go,cancel,danger){
   var ov=h('div',{class:'bkask',role:'dialog','aria-modal':'true','aria-label':title});
@@ -6268,6 +6603,7 @@ function bkAsk(title,body,goLabel,go,cancel,danger){
 /* ---------- settings ---------- */
 function backupJson(){return JSON.stringify({app:'defter',v:1,savedAt:new Date().toISOString(),lang:S.lang,font:S.font,zoom:S.zoom,yrev:S.yrev,decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()},null,1)}
 /* ---------- move the notebook between addresses (old window answers, new window asks) ---------- */
+var XFER_SHOW=false;
 var XFER_OLD='https://degerkaybi.github.io/yarindefteri/';
 function applyBackupObj(oo,why){
   var items=clean(oo);if(!items)return false;
@@ -6649,17 +6985,13 @@ function demoNbTabs(){
   return dmBox([row]);
 }
 function demoNbAdd(){
-  var list=h('div',{class:'nlist'}),ta=h('textarea',{class:'nadd',rows:'1',placeholder:T.nbAddPh,spellcheck:'false','aria-label':T.nbAddPh});
+  var list=h('div',{class:'nlist'}),nm=T.nbAddPh.replace('…','');
   var byT=false,sortB=h('button',{type:'button',class:'ntrash ntblb nsort','aria-label':T.nbSortM,title:T.nbSortM,html:SORTM_I});
   sortB.addEventListener('click',function(){byT=!byT;sortB.innerHTML=byT?SORTT_I:SORTM_I;sortB.title=byT?T.nbSortT:T.nbSortM;sortB.setAttribute('aria-label',sortB.title)});
   function addNote(t){if(list.children.length>=4)list.lastChild.remove();list.insertBefore(dmNbRow(t,{}),list.firstChild)}
   var tblB=h('button',{type:'button',class:'ntrash ntblb','aria-label':T.tblAdd,title:T.tblAdd,html:TBL_I,onclick:function(){addNote('▦ '+T.tblWord)}});
   var tr=h('button',{type:'button',class:'ntrash','aria-label':T.dm.clear,title:T.dm.clear,html:TRASH_I,onclick:function(){list.textContent=''}});
-  ta.addEventListener('keydown',function(e){
-    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();var v=ta.value.trim();if(!v)return;addNote(v);ta.value='';nbFit(ta)}
-  });
-  ta.addEventListener('input',function(){nbFit(ta)});
-  var taW=nbEnterWrap(ta,function(){var v=ta.value.trim();if(!v)return;addNote(v);ta.value='';nbFit(ta);ta.dispatchEvent(new Event('input'))});
+  var taW=h('button',{type:'button',class:'nplus','aria-label':nm,title:nm,onclick:function(){addNote(nm)}},[h('i',{html:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'}),h('span',{text:nm})]);
   return dmBox([h('div',{class:'naddrow'},[taW,tblB,sortB,tr]),list]);
 }
 function demoNbLock(){
@@ -6682,9 +7014,14 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Tam ekran takvim','Ay görünümündeki takvimin sağ üst köşesindeki küçük düğme, ayı tam ekran açar. Günlerdeki satırlar daha geniş görünür; satırı basılı tutup başka güne ya da aynı günde başka sıraya sürükleyebilir, çöpe bırakabilirsiniz. Oklarla ya da kaydırarak ay değiştirebilir, bir güne dokunarak o güne gidebilirsiniz. Alttaki Gün / Hafta / Ay çubuğu yerinde durur.'],
+['Drive kopyasını şifreleyin','İsterseniz Drive’a giden kopya bir parolayla şifrelenir; Google dahil kimse okuyamaz. Ayarlar › Yedek/Senkron › Google Drive bölümünden açılır. Yedek dosyasını da ayrıca parolayla şifreleyebilirsiniz. Ayrıca Ayarlar › Hakkında’ya, verilerin nerede durduğunu anlatan kısa bir “Verileriniz sizde” yazısı eklendi.'],
+['Sürüklerken hedef adı görünür','Zamansız Notlar’da bir notu sekmeye ya da çöpe sürüklerken, parmağınızın üstünde hedefin adını gösteren bir balon çıkar. Parmak altında kalsa bile hangi kategoriye bıraktığınızı görürsünüz.'],
+['Zamansız Notlar’da + ile yeni not','Not ekleme alanının yerine artık + düğmesi var. Basınca listenin başında boş bir not açılır ve imleç içinde yanıp söner; doğrudan yazmaya başlarsınız. Boş bırakırsanız not kendiliğinden kaybolur.'],
+['Her notta tarih, üçgenin içinde','Zamansız Notlar’da kısa notların da üçgeni artık çalışıyor: dokununca notun tarihi (ve varsa sekmesi) açılır, tekrar dokununca gizlenir. Uzun notlarda olduğu gibi kısa ya da uzun fark etmez.'],
+['Hava penceresinde saatlik şerit','Bir günün hava durumunu açtığınızda, üstte önümüzdeki 24 saatin sıcaklığını, hava ikonunu ve yağmur ihtimalini gösteren ince bir şerit çıkar. Yana kaydırarak ilerletebilirsiniz. Veri zaten kullandığımız Open-Meteo’dan geliyor; yeni bir izin gerekmiyor.'],
 ['Takvim düğmesi Yarına · Haftaya · Aya grubunda','“Başka bir güne gönder” takvim düğmesi artık Yarına, Haftaya, Aya düğmeleriyle aynı birleşik alanın son parçası. Sağdaki ikon grubunda yalnızca hatırlatıcı, tekrar, arşiv ve çöp kaldı.'],
 ['Silmeden önce sorulur, arşiv ayrı durur','Satırın penceresinde Sil düğmesi artık onay ister ve satırın Çöp’e gideceğini, 30 gün orada kalacağını söyler. Arşiv ve Sil düğmeleri de ince bir çizgiyle ayrıldı. Yarına, Haftaya, Aya düğmeleri bilgisayarda da tek parça halinde.'],
-['10 yıllık planı gizleyebilirsiniz','Ayarlar’daki “10 yıllık plan” anahtarıyla bu sayfayı alt çubuktan kaldırabilir, istediğinizde geri açabilirsiniz. Kapatınca 10 yıllık notlarınız silinmez, yalnızca görünmez olur. Planı en fazla 3 kez kapatabilirsiniz; kapatmadan önce kalan hakkınız size söylenir.'],
 ['Google Drive artık sormadan birleştiriyor','İki cihazda ayrı değişiklik yapsanız bile “hangisini tutalım?” penceresi çıkmaz: Defter ikisini de birleştirir; sildiğiniz ya da düzenlediğiniz satırı da hesaba katar. Birleşmeden sonra çıkan “geri alın” ile önceki hale dönebilirsiniz.'],
 ['Yedek ve senkron tek sekmede','Google Drive senkronu, dosya yedeğiyle aynı sekmeye (Yedek/Senkron) taşındı. Senkron üstte kendi kutusunda, dosya yedeği ikinci güvence olarak altta; ikisi de kapalı gelir, dokununca açılır. Durum satırı kısaca “Drive ile eşit” ya da “Beklemede” diyor.'],
 ['Yazı alanında aşağı ok','Zamansız Notlar’da yazdığınız metnin sağında küçük bir aşağı ok belirir; dokununca not Enter’a basmış gibi aşağıdaki listeye eklenir.'],
@@ -6713,9 +7050,14 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Full-screen calendar','The small button at the top right of the month calendar opens the month full screen. Day lines show wider; hold a line to drag it to another day, to another spot in the same day, or to the trash. Change months with the arrows or by swiping, and tap a day to jump to it. The Day / Week / Month bar stays at the bottom.'],
+['Encrypt your Drive copy','If you like, the copy sent to Drive is encrypted with a password, so nobody can read it, Google included. Turn it on in Settings › Backup/Sync › Google Drive. Backup files can be password-protected separately too. Settings › About also got a short “Your data is yours” note on where your data lives.'],
+['Drop target name while dragging','When you drag a note onto a tab or the Trash in Timeless Notes, a bubble above your finger shows the target\u2019s name. Even with the tab hidden under your finger, you can see where it will land.'],
+['New note with + in Timeless Notes','The add field is now a + button. Tap it and an empty note opens at the top of the list with the cursor blinking inside, so you can start writing right there. If you leave it empty, it disappears on its own.'],
+['Date on every note, inside the triangle','In Timeless Notes the triangle on short notes now works too: tap it to show the note\u2019s date (and its tab), tap again to hide it. Short or long, it works the same.'],
+['Hourly strip in the weather window','Open any day\u2019s weather and a thin strip now shows the next 24 hours: temperature, icon and chance of rain. Swipe sideways to scroll. It comes from the same Open-Meteo data, so no new permission is needed.'],
 ['Calendar button joins Tomorrow · Week · Month','The \u201csend to any day\u201d calendar button is now the last piece of the same joined group as Tomorrow, Week, Month. The icon group on the right keeps just reminder, repeat, archive and trash.'],
 ['Delete asks first, archive stays apart','The Delete button in a line\u2019s window now asks for confirmation and tells you the line goes to the Trash for 30 days. Archive and Delete are also split by a thin line. The Tomorrow, Week, Month buttons are one joined piece on desktop too.'],
-['You can hide the 10-year plan','With the \u201c10-year plan\u201d switch in Settings you can remove that page from the bottom bar and bring it back whenever you like. Your 10-year notes are not deleted when it is off, they just stay out of sight. You can turn it off up to 3 times; you are told how many are left before each turn-off.'],
 ['Google Drive now merges without asking','Even if you changed things on two devices, no \u201cwhich one should we keep?\u201d window appears: Defter merges both, taking into account what you deleted or edited line by line. After a merge, \u201cundo\u201d takes you back.'],
 ['Backup and sync in one tab','Google Drive sync now shares a tab with the file backup (Backup/Sync). Sync sits on top in its own box, the file backup is a second safety net below; both start collapsed and open with a tap. The status line simply says \u201cIn sync with Drive\u201d or \u201cWaiting\u201d.'],
 ['Down arrow in the add field','In Timeless Notes a small down arrow appears at the right of the text you type; tap it to add the note to the list, just like pressing Enter.'],
@@ -6771,10 +7113,11 @@ function openInstall(){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['cal','arch','dec','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
-  return {add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,
+  return {add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
+    lock:G('<rect x="5" y="11" width="14" height="9" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     tbl:G('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/>'),
     upd:G('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>'),
     set:G('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}[k]||'';
@@ -6936,7 +7279,27 @@ function openSettings(){
       sb.appendChild(h('button',{class:'sbtn'+(S.dirty&&!syncBusy?' pend':''),'data-k':'syncgo',type:'button',text:T.syncNow,onclick:function(){syncNow(false)}}));
       sb.appendChild(h('button',{class:'sbtn',type:'button',text:T.disconnect,onclick:syncOff}));
     }
-    sk.push(sb);var syncDrawer=drawer('sync',T.sync,sk);syncDrawer.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
+    sk.push(sb);
+    if(lkOK()){
+      var ec=[];
+      if(S.encOn)ec.push(bcell(T.encRemT,'<path d="M4 7h16M4 12h16M4 17h10"/>',!!S.encRem,function(v,sw){
+        if(!v){S.encRem='';persist();return}
+        encKeyGet().then(function(k){if(!k){sw.setAttribute('aria-checked','false');return}return encRemember(true).then(persist)});
+      },T.encRemSub));
+      if(ec.length)sk.push(h('div',{class:'bcells'},ec));
+      if(S.encOn)sk.push(h('div',{class:'sbtns'},[h('button',{class:'sbtn',type:'button',text:T.encChange,onclick:function(){
+        pwDialog({title:T.encChT,body:T.encChB,goLabel:T.encSetGo,confirm:true,remember:true,go:function(pw,rem){
+          var salt=crypto.getRandomValues(new Uint8Array(16));
+          return encKeyGet().then(function(old){
+            return encDerive(pw,salt,ENC_IT).then(function(k){return lkEncrypt(k,ENC_CHK).then(function(chk){
+              dPrev=old&&dSalt?{k:old,s:dSalt}:null;
+              dKey=k;dSalt=b64e(salt);S.encSalt=dSalt;S.encChk=chk;return encRemember(rem);
+            })});
+          }).then(function(){S.dirty=true;editSeq++;persist();toast(T.encChToast);openSettings();if(S.syncOn)syncNow(false)});
+        }});
+      }})]));
+    }
+    var syncDrawer=drawer('sync',T.sync,sk);syncDrawer.firstChild.classList.toggle('pend',!!(S.syncOn&&S.dirty&&!syncBusy));
   }
   function seg(l,name){return h('button',{type:'button',text:name,'aria-pressed':String(S.lang===l),onclick:function(){if(S.lang!==l)setLang(l)}})}
   var fe=document.documentElement,fsOK=!!(fe.requestFullscreen||fe.webkitRequestFullscreen);
@@ -6993,16 +7356,30 @@ function openSettings(){
   if(dl||standalone)bSave=btns.appendChild(bki('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',T.saveBackup,function(){bkAsk(T.askSaveT,T.askSaveB,T.askSaveGo,doSave)}));
   function doSave(){
     var name='yarin-defteri-yedek-'+dkey(today())+'.json';
-    if(dl){dl.save({filename:name,data:backupJson()}).then(function(){toast(T.saved)}).catch(function(){});return}
-    var url=URL.createObjectURL(new Blob([backupJson()],{type:'application/json'}));
-    var a=h('a',{href:url,download:name});document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url)},1000);toast(T.saved);
+    withBk(function(txt){
+      if(dl){dl.save({filename:name,data:txt}).then(function(){toast(T.saved)}).catch(function(){});return}
+      var url=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
+      var a=h('a',{href:url,download:name});document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},1000);toast(T.saved);
+    });
+  }
+  function withBk(cb){
+    var t=backupJson();
+    if(!(S.bkEnc&&lkOK())){cb(t);return}
+    if(S.bkKey&&S.bkSalt){
+      crypto.subtle.importKey('raw',b64d(S.bkKey),'AES-GCM',false,['encrypt','decrypt']).then(function(k){return lkEncrypt(k,t)}).then(function(c){
+        cb(JSON.stringify({app:'defter',v:2,enc:1,backup:1,s:S.bkSalt,it:ENC_IT,savedAt:Date.now(),c:c},null,1));
+      },function(){bkPackEnc(t,cb)});
+      return;
+    }
+    bkPackEnc(t,cb);
   }
   bCopy=btns.appendChild(bki('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',T.copyBackup,function(){bkAsk(T.askCopyT,T.askCopyB,T.askCopyGo,doCopy)}));
   function doCopy(){
-    var j=backupJson();
-    var fallback=function(){openBox();ta.value=j;ta.focus();ta.select()};
-    try{navigator.clipboard.writeText(j).then(function(){toast(T.copied)}).catch(fallback)}catch(e){fallback()}
+    withBk(function(j){
+      var fallback=function(){openBox();ta.value=j;ta.focus();ta.select()};
+      try{navigator.clipboard.writeText(j).then(function(){toast(T.copied)}).catch(fallback)}catch(e){fallback()}
+    });
   }
   var rbox=h('div',{class:'rbox',hidden:true});
   function openBox(){rbox.hidden=false}
@@ -7021,6 +7398,10 @@ function openSettings(){
     fr.onerror=function(){fmsg.textContent=T.bad};
     fr.onload=function(){
       var oo=null;try{oo=JSON.parse(String(fr.result||''))}catch(x){}
+      if(bkEnvOK(oo)){if(!lkOK()){fmsg.textContent=T.bad;return}bkUnlockEnc(oo,function(o2){showFile(o2)});return}
+      showFile(oo);
+    };
+    function showFile(oo){
       var it=oo&&clean(oo);
       if(!it){fmsg.textContent=T.bad;return}
       var nn=oo.nb&&Array.isArray(oo.nb.notes)?oo.nb.notes.length:0;
@@ -7031,10 +7412,11 @@ function openSettings(){
         applyBackupObj(oo,'restore');
       }});
       fact.appendChild(ab);
-    };
+    }
     fr.readAsText(f);
   });
   bk.push(btns);bk.push(fmsg);bk.push(fact);bk.push(rbox);
+  if(lkOK())bk.push(h('div',{class:'bcells bkenc'},[bcell(T.bkEncT,'<rect x="5" y="11" width="14" height="9" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',S.bkEnc,function(v,sw){if(v)bkEnable(sw);else bkDisable(sw)},S.bkEnc?T.bkEncOn:T.bkEncSub)]));
   (function(){var inner=bk.splice(0,bk.length);bk.push(drawer('bkf',T.bkFile,inner))})();
   var fsure=false,fb=h('button',{class:'sbtn dng',type:'button',text:T.freshBtn,onclick:function(){
     if(!fsure){fsure=true;fb.textContent=S.syncOn?T.freshSureSync:T.freshSure;return}
@@ -7054,14 +7436,17 @@ function openSettings(){
       }});act.appendChild(ab);
     }};
     go.addEventListener('click',function(){xferAsk(xin.value,ui)});
-    bk.push(drawer('xfer',T.xferTitle,[h('p',{class:'snote'},[document.createTextNode(T.xferNote)]),h('div',{class:'wxsearch'},[xin,go]),msg,act]));
+    /* 'Başka bir adresten veri alın' is hidden for now; flip XFER_SHOW to bring it back */
+    if(XFER_SHOW)bk.push(drawer('xfer',T.xferTitle,[h('p',{class:'snote'},[document.createTextNode(T.xferNote)]),h('div',{class:'wxsearch'},[xin,go]),msg,act]));
   })();
   var confirming=false;
   var rb=h('button',{class:'sbtn',type:'button',id:'restoreBtn',text:T.restoreGo});
   ta.addEventListener('input',function(){confirming=false;rb.textContent=T.restoreGo});
   rb.addEventListener('click',function(){
     var raw=ta.value.trim();if(!raw)return;
-    var items=null,ds=null,pn=null,pr=null,nbk=null;try{var oo=JSON.parse(raw);items=clean(oo);if(oo&&Array.isArray(oo.projects))pr=cleanProjects(oo.projects);if(oo&&typeof oo.decadeStart==='number')ds=oo.decadeStart;if(oo&&Array.isArray(oo.pins))pn=cleanPins(oo.pins);if(oo&&oo.nb)nbk=cleanNb(oo.nb)}catch(e){}
+    var items=null,ds=null,pn=null,pr=null,nbk=null;
+    try{var eo=JSON.parse(raw);if(bkEnvOK(eo)&&lkOK()){bkUnlockEnc(eo,function(o2,t){ta.value=t;confirming=false;rb.textContent=T.restoreGo;toast(T.bkOpened)});return}}catch(e){}
+    try{var oo=JSON.parse(raw);items=clean(oo);if(oo&&Array.isArray(oo.projects))pr=cleanProjects(oo.projects);if(oo&&typeof oo.decadeStart==='number')ds=oo.decadeStart;if(oo&&Array.isArray(oo.pins))pn=cleanPins(oo.pins);if(oo&&oo.nb)nbk=cleanNb(oo.nb)}catch(e){}
     if(!items){toast(T.bad);return}
     if(!confirming){confirming=true;rb.textContent=T.confirmRestore;return}
     safeSave('restore');
@@ -7080,15 +7465,16 @@ function openSettings(){
     });
     bk.push(drawer('safe',T.safeTitle,sk2));
   }
-  bk.push(h('div',{class:'sbtns bkdanger'},[fb]));
+  bk.push(drawer('fresh',T.freshT,[h('p',{class:'snote',text:T.freshNote}),h('div',{class:'sbtns bkdanger'},[fb])]));
   T.aboutIntro.split('\n').forEach(function(t){tabAbout.appendChild(h('p',{class:'snote',text:t}))});
+  tabAbout.appendChild(h('div',{class:'ownbox'},[h('div',{class:'ownt',text:T.ownT})].concat(T.ownB.split('\n').map(function(t,i){return h('p',{class:'snote'+(i===3?' ownsm':''),text:t})}))));
   if(typeof syncDrawer!=='undefined'&&syncDrawer){
     tabBk.appendChild(h('div',{class:'syncbox'},[syncDrawer]));
   }
   bk.forEach(function(e){tabBk.appendChild(e)});
   var advK=[];
   function bcell(title,ico,on,fn,sub){
-    var sw=h('button',{class:'bsw',type:'button',role:'switch','aria-checked':String(!!on),'aria-label':title,onclick:function(){var v=sw.getAttribute('aria-checked')!=='true';fn(v,sw)}});
+    var sw=h('button',{class:'bsw',type:'button',role:'switch','aria-checked':String(!!on),'aria-label':title,onclick:function(){var v=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(v));fn(v,sw)}});
     var row=h('div',{class:'bcell',onclick:function(e){if(e.target!==sw&&!sw.contains(e.target))sw.click()}},[h('i',{class:'bci',html:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ico+'</svg>'}),h('span',sub?{class:'bct'}:{class:'bct',text:title},sub?[h('span',{text:title}),h('span',{class:'bsub',text:sub})]:null),sw]);return row;
   }
   advK.push(h('section',{class:'bsec bgrid'},[
@@ -7097,9 +7483,8 @@ function openSettings(){
       bcell(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',S.selbar!==false,function(v,sw){S.selbar=v;persist();sbHide();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',S.hideDone,function(v){S.hideDone=v;revealDone=false;justDone={};persist();queueSave();render();openSettings()}),
       bcell(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',S.rmOn!==false,function(v){S.rmOn=v;persist();rmUpdate()}),
-      bcell(T.decSw,'<path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/>',!S.noDec,decToggle,S.decOffN?T.decSub.replace('{u}',S.decOffN).replace('{m}',DEC_MAX):undefined),
       bcell(T.liteMode,'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17.5l-1.9-5.8L4.5 10l5.6-1.6z"/><path d="M18.5 16.5v3M17 18h3"/>',S.lite,function(v){setLite(v)},T.betaTag)
-    ])
+    ].concat(SYNC_OK&&lkOK()?[bcell(T.encTitle,'<rect x="5" y="11" width="14" height="9" rx="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',S.encOn,function(v,sw){if(v)encEnable(sw);else encDisable(sw)},S.encOn?T.encOnSub:T.encOffSub)]:[]))
   ]));
   advK.forEach(function(e){tabSet.appendChild(e)});
   (function(){
@@ -7240,13 +7625,14 @@ function updateDrag(){
   var isChip=zone.classList.contains('dchip');
   drag.overChip=isChip;
   zone.classList.add(isChip?'over':'dz-over');
-  var rows=[].slice.call(zone.querySelectorAll('.row:not(.draft):not(.dragging),.qrow:not(.dragging)'));
+  var rows=[].slice.call(zone.querySelectorAll('.row:not(.draft):not(.dragging),.qrow:not(.dragging),.mfc[data-id]:not(.dragging)'));
   var before=null;
   for(var j=0;j<rows.length;j++){var r=rows[j].getBoundingClientRect();if(y<r.top+r.height/2){before=rows[j];break}}
   drag.target={layer:zone.dataset.layer,key:zone.dataset.key,beforeId:before?before.dataset.id:null};
   if(!isChip&&rows.length){
     var ref=before||rows[rows.length-1],rr=ref.getBoundingClientRect(),zr=zone.getBoundingClientRect();
-    dropline.style.left=(zr.left+12)+'px';dropline.style.width=Math.max(0,zr.width-24)+'px';
+    var pd2=zone.classList.contains('mfday')?3:12;
+    dropline.style.left=(zr.left+pd2)+'px';dropline.style.width=Math.max(0,zr.width-pd2*2)+'px';
     dropline.style.top=((before?rr.top:rr.bottom)-1)+'px';dropline.hidden=false;
   }
 }
@@ -7310,7 +7696,7 @@ function finishDrag(commit){
   var l=document.querySelectorAll('.dz-over,.dchip.over,.dragging,.arrow.over,.tab.over');
   for(var i=0;i<l.length;i++){l[i].classList.remove('dz-over');l[i].classList.remove('over');l[i].classList.remove('dragging')}
   setTimeout(function(){suppressClick=false},80);
-  if(commit&&d&&d.target)applyDrop(d);
+  if(commit&&d&&d.target){applyDrop(d);if(mfRedraw)mfRedraw()}
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drag)finishDrag(false)});
 /* keyboard shortcuts: arrows step through days/weeks/months/years or through quick notes */
