@@ -521,7 +521,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
   color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--blue);
 }
 .lines.margin .row.open{background:var(--sheet);box-shadow:inset 0 -1px 0 var(--rule);margin:0 -10px 0 -4px;padding:0 10px 0 4px}
-.row:not(.open) textarea{height:var(--row)!important}
+.row:not(.open) textarea{height:var(--row)!important;-webkit-touch-callout:none;cursor:default}
 .row.open textarea{color:var(--ink);-webkit-text-fill-color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .float .row textarea::placeholder,.mprev .row textarea::placeholder{font:italic 400 calc(12.5px*var(--zm))/var(--row) var(--sans);letter-spacing:.01em}
 .row textarea::placeholder{color:var(--ink-soft);-webkit-text-fill-color:var(--ink-soft);opacity:.6}
@@ -1421,6 +1421,166 @@ body.arrows-on .arrow.over{background:var(--blue-soft);box-shadow:0 0 0 2px var(
 .hdemo .naddrow{margin:0 0 4px}
 .hdemo .nbrow{margin:0;padding:0}
 .hdemo .nav.hbare{grid-template-columns:minmax(0,1fr)}
+.nbmode{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:calc(26px*var(--hs))}
+.nbm{position:relative;padding:0 calc(12px*var(--hs));min-height:40px;font:inherit;line-height:calc(36px*var(--hs));color:var(--ink-soft);background:none;border:0;cursor:pointer;white-space:nowrap}
+.nbm+.nbm{border-left:1px solid var(--blue-soft)}
+.nbm[aria-selected="true"]{color:var(--ink)}
+.nbm[aria-selected="true"]::after{content:'';position:absolute;left:calc(12px*var(--hs));right:calc(12px*var(--hs));bottom:3px;height:2px;border-radius:2px;background:var(--blue)}
+.nbmrow{display:flex;justify-content:center;margin:-10px 0 14px;overflow-x:auto;scrollbar-width:none}
+.nbmrow::-webkit-scrollbar{display:none}
+.nbmode.below{font-size:calc(23px*var(--hs));flex:none}
+.nbmode.below .nbm{padding:0 calc(10px*var(--hs))}
+.nbmode.below .nbm[aria-selected="true"]::after{left:calc(10px*var(--hs));right:calc(10px*var(--hs))}
+.plx{display:flex;flex-direction:column;gap:12px;padding:0 4px 140px}
+.plintro{margin:2px 2px 0;font:400 calc(24px*var(--hs))/1.15 var(--hand);color:var(--ink-soft)}
+.plcard{display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:14px 16px 12px;border-radius:18px;background:var(--sheet);border:1px solid var(--blue-wash);box-shadow:0 2px 8px rgba(60,48,20,.08);color:var(--ink);cursor:pointer}
+.plcard .plt{font:600 calc(28px*var(--hs))/1.08 var(--hand);color:var(--ink);overflow-wrap:anywhere}
+.plstrip{display:flex;align-items:center;margin:2px 0}
+.plsd{display:block;flex:none;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--blue);background:var(--paper)}
+.plsd.now{width:11px;height:11px;background:var(--blue)}.plsd.on{background:var(--blue)}
+.plsl{flex:1;height:2px;background:var(--blue-soft);min-width:8px}
+.plm2{display:flex;justify-content:space-between;gap:10px;font:12.5px/1.35 var(--sans);color:var(--ink-soft)}
+.plm3{flex:1;min-width:0;font:13px/1.4 var(--sans);color:var(--ink)}
+.plfoot{display:flex;align-items:flex-end;gap:8px;min-height:20px}
+.plfoot .plchev{margin:-6px -8px -8px 0}
+.plnew{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:1.5px dashed var(--blue-soft);border-radius:18px;color:var(--blue);font:600 15px var(--sans);background:none;cursor:pointer}
+.plback{align-self:flex-start;display:flex;align-items:center;gap:2px;min-height:40px;margin-left:-6px;padding:0 6px;color:var(--ink-soft);font:500 14px var(--sans);background:none;border:0;cursor:pointer}
+.plprompt{margin:0;font:600 calc(33px*var(--hs))/1.1 var(--hand);color:var(--ink)}
+.pllined{display:block;width:100%;box-sizing:border-box;height:290px;resize:none;padding:8px 14px 0;border-radius:16px;border:1px solid var(--blue-wash);outline:0;background-color:var(--sheet);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--blue-wash) 35px,var(--blue-wash) 36px);background-attachment:local;box-shadow:0 2px 8px rgba(60,48,20,.07);font:400 calc(26px*var(--hs))/36px var(--hand);color:var(--ink)}
+.pllined::placeholder{color:var(--ink-faint)}
+.plhints{display:flex;flex-direction:column;gap:8px}
+.plchips{display:flex;gap:8px;flex-wrap:wrap}
+.plhint{min-height:40px;padding:0 14px;border-radius:999px;background:var(--blue-wash);border:0;color:var(--blue);font:600 14px var(--sans);cursor:pointer}
+.plhint[aria-pressed="true"]{background:var(--blue);color:var(--paper)}
+.plend{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.plrest{margin:0;text-align:center;font:400 calc(22px*var(--hs))/1.1 var(--hand);color:var(--ink-soft)}
+.pltitle{width:100%;box-sizing:border-box;background:none;border:0;border-bottom:1px solid transparent;outline:0;border-radius:0;padding:2px 0 4px;font:600 calc(32px*var(--hs))/1.1 var(--hand);color:var(--ink)}
+.pltitle:focus{border-bottom-color:var(--blue-soft)}
+.plcap{margin:-4px 0 6px;font:13.5px/1.4 var(--sans);color:var(--ink-soft)}
+.plroad{position:relative;display:flex;flex-direction:column;gap:18px;padding:2px 0 4px}
+.plroad::before{content:'';position:absolute;left:13px;top:16px;bottom:16px;width:2px;background:var(--blue-soft)}
+.plnode{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:16px;align-items:start}
+.pldot{width:20px;height:20px;margin:3px 0 0 4px;border-radius:50%;box-sizing:border-box;background:var(--paper);border:2px dashed var(--blue);display:grid;place-items:center;padding:0}
+.plnode.placed .pldot{border:2px solid var(--sun)}
+.plnode.done .pldot{background:var(--sun)}
+.pldot.star{width:28px;height:28px;margin:0;border:0;background:var(--pj-wash);color:var(--pj)}.pldot.star svg{width:17px;height:17px}
+.pldot.now{background:var(--blue);border-color:var(--blue)}
+.pladd0{width:24px;height:24px;margin:1px 0 0 2px;border:1.5px solid var(--blue-soft);color:var(--blue);cursor:pointer}
+.pladd0 svg{width:12px;height:12px}
+.pladdt{justify-self:start;min-height:30px;background:none;border:0;color:var(--blue);font:600 14px var(--sans);cursor:pointer;padding:0}
+.pldream{text-align:left;background:none;border:0;padding:0;cursor:pointer;font:400 calc(23px*var(--hs))/1.15 var(--hand);color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line}
+.pldream.empty{color:var(--ink-faint)}
+.plnc{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
+.plwhen2{font:600 12px var(--sans);letter-spacing:.04em;color:var(--ink-soft)}
+.plstone{text-align:left;background:none;border:0;padding:0;cursor:pointer;font:400 calc(26px*var(--hs))/1.05 var(--hand);color:var(--ink);overflow-wrap:anywhere}
+.plnode.done .plstone{text-decoration:line-through;color:var(--ink-faint)}
+.plbadge{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 8px;border-radius:999px;background:var(--pj-wash);border:0;color:var(--pj);font:600 11.5px var(--sans);cursor:pointer}
+.plsetd{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--blue-wash);border:0;color:var(--blue);font:600 12.5px var(--sans);cursor:pointer}
+.plnow{font:400 calc(26px*var(--hs))/28px var(--hand);color:var(--blue)}
+.plfirst{margin:0 0 0 44px;font:400 calc(21px*var(--hs))/1.2 var(--hand);color:var(--ink-soft)}
+.plq{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.plqrows{display:flex;flex-direction:column;gap:8px}
+.plqrow{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;border:1.5px dashed var(--blue-soft);border-radius:14px}
+.plqi{flex:none;display:grid;color:var(--blue)}
+.plta{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;overflow:hidden;padding:4px 0;font:400 calc(21px*var(--hs))/1.15 var(--hand);color:var(--ink-soft)}
+.plta::placeholder{color:var(--ink-faint)}
+.plta:focus,.plta:focus-visible,.pltitle:focus-visible,.pllined:focus-visible{outline:0!important;box-shadow:none}
+.plx2{flex:none;width:28px;height:32px;background:none;border:0;color:var(--ink-faint);font:400 20px/1 var(--sans);cursor:pointer;padding:0}
+.pladd{align-self:flex-start;display:flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;color:var(--blue);font:600 14px var(--sans);cursor:pointer;padding:0 4px}
+.pldel{align-self:flex-start;margin-top:14px;min-height:44px;background:none;border:0;color:var(--danger);font:500 14px var(--sans);cursor:pointer;padding:0 4px}
+.plcard2{max-width:420px;border-radius:24px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;max-height:calc(100dvh - 40px);overflow-y:auto}
+.plcard2 :is(button,input,textarea):focus-visible{outline:0;box-shadow:none}
+.plcard2 button:focus-visible{background:var(--blue-wash)}
+.plhandle{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--blue-soft);flex:none}
+.plsh-k{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.plsh-p{margin:0;font:13.5px/1.45 var(--sans);color:var(--ink-soft)}
+.plsh-l{font:600 13px var(--sans);color:var(--blue)}
+.plopt{font-weight:400;color:var(--ink-soft)}
+.plsh-in{width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border-radius:14px;border:0;background:var(--chip);color:var(--ink);font:16px var(--sans);outline:0}
+.plsh-in::placeholder{color:var(--ink-faint)}
+.plsh-big{font:600 calc(30px*var(--hs))/1.1 var(--hand);min-height:48px;padding:0;background:none;border-radius:0}
+.plsh-note{width:100%;box-sizing:border-box;resize:none;padding:0;margin-top:-6px;border:0;background:none;color:var(--ink-soft);font:400 calc(22px*var(--hs))/1.2 var(--hand);outline:0}
+.plsh-note::placeholder{color:var(--ink-faint)}
+.plseg{display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--chip)}
+.plsb{flex:1;text-align:center;min-height:42px;border-radius:12px;background:none;border:0;color:var(--ink-soft);font:500 14px var(--sans);cursor:pointer}
+.plsb[aria-pressed="true"]{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.plnavbox{display:flex;flex-direction:column;gap:8px}
+.plnavbox[hidden]{display:none}
+.plnav{display:flex;align-items:center;justify-content:space-between;padding:0}
+.plwhen{font:600 calc(28px*var(--hs))/1.1 var(--hand);color:var(--ink)}
+.plnb{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer}.plnb.nx svg{transform:rotate(180deg)}
+.plundated{align-self:flex-start;min-height:36px;background:none;border:0;color:var(--blue);font:500 13.5px var(--sans);cursor:pointer;padding:0 2px}
+.plstl{display:flex;flex-direction:column}
+.plstrow{display:flex;align-items:center;gap:10px;min-height:40px}
+.plst{flex:1;min-width:0;font:400 calc(22px*var(--hs))/1.15 var(--hand);color:var(--ink);overflow-wrap:anywhere}
+.plsw{flex:none;padding:2px 8px;border-radius:999px;background:var(--pj-wash);color:var(--pj);font:600 11.5px var(--sans)}
+.plstadd{display:flex;gap:8px;align-items:center}
+.plstb{flex:none;width:44px;height:44px;border-radius:14px;background:none;border:0;color:var(--blue);display:grid;place-items:center;cursor:pointer}
+.plcard2 .plchips{gap:2px;margin-top:-6px}
+.plcard2 .plchips .plhint{min-height:34px;padding:0 12px;background:none;color:var(--ink-soft);font-weight:500;font-size:13.5px}
+.plcard2 .plchips .plhint[aria-pressed="true"]{background:var(--blue-wash);color:var(--blue);font-weight:600}
+.plcard2 .plstadd .plsh-in{background:none;padding:0 2px;font-size:16px}
+.plwhenb{display:flex;align-items:center;gap:10px;align-self:flex-start;min-height:40px;padding:0 12px 0 2px;margin-top:-4px;border-radius:12px;background:none;border:0;color:var(--ink-soft);font:500 15px var(--sans);cursor:pointer}
+.plwhenb.on{color:var(--ink);font-weight:600}
+.plwhenic{display:grid;place-items:center;color:var(--ink-faint)}.plwhenb.on .plwhenic{color:var(--blue)}
+.plwdr{display:flex;flex-direction:column;gap:12px}.plwdr[hidden]{display:none}
+.plstdw{position:relative;flex:none;display:grid;place-items:center}
+.plcalb{width:34px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--ink-faint);cursor:pointer;padding:0}
+.plcalb:hover{color:var(--blue)}
+.plsdin{left:auto;right:0;bottom:0}
+.plswb{border:0;cursor:pointer}.plswx{opacity:.6}
+.plrow2{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:-6px}
+.plrow2 .plundated{margin:0!important;padding:0 12px;border-radius:10px}
+.plsh-p:empty{display:none}
+.plpick{min-height:36px;background:none;border:0;border-radius:10px;padding:0 12px;color:var(--ink-soft);font:500 13.5px var(--sans);cursor:pointer}
+.pldate.plhid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;padding:0;border:0;overflow:hidden}
+.plcard2 .plsh-p{text-align:center;font-size:13px;color:var(--ink-faint);margin-top:-6px}
+.plgo{text-align:center;justify-content:center;min-height:52px;font-size:16px!important;font-weight:600;margin-top:2px}
+.plcancel{align-self:center;min-height:36px;background:none;border:0;color:var(--ink-soft);font:500 14px var(--sans);cursor:pointer}
+
+.plhead{display:flex;align-items:flex-start;gap:4px}
+.plhead .plgrip{margin:-2px 0 0 -8px}
+.plcard.ndrag{opacity:.4}
+.plcard.nins-b{box-shadow:0 -2px 0 0 var(--blue,#4a6fa5)}
+.plcard.nins-a{box-shadow:0 2px 0 0 var(--blue,#4a6fa5)}
+.plhead .plt{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;font:600 calc(28px*var(--hs))/1.08 var(--hand);color:var(--ink);overflow-wrap:anywhere}
+.plplus,.plchev{flex:none;position:relative;width:36px;height:36px;margin-top:-4px;border-radius:50%;display:grid;place-items:center;background:none;border:0;color:var(--ink-soft);cursor:pointer;padding:0}
+.plplus{color:var(--blue)}
+.plplus svg{width:18px;height:18px;transition:transform .15s}
+.plplus[aria-pressed="true"]{background:var(--blue);color:var(--paper)}
+.plplus[aria-pressed="true"] svg{transform:rotate(45deg)}
+.plchev svg{transition:transform .15s}.plchev[aria-expanded="true"] svg{transform:rotate(180deg)}
+.plchc{position:absolute;right:-2px;top:-2px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--blue);color:var(--paper);font:600 10px/16px var(--sans);text-align:center}
+.plstrip{display:flex;align-items:center;margin:0}
+.plsdb{flex:none;width:20px;height:40px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;margin:0 -2px}
+.plsdb:hover .plsd,.plsdb:focus-visible .plsd{transform:scale(1.5);background:var(--blue)}
+.plsd{transition:transform .12s}
+.plsl{flex:1 1 0;min-width:6px;height:2px;background:var(--blue-soft);border:0;padding:0}
+button.plsg{position:relative;height:40px;background:none;cursor:pointer;display:grid;place-items:center}
+button.plsg::before{content:'';position:absolute;left:0;right:0;top:19px;height:2px;background:var(--blue-soft)}
+.plsgp{position:relative;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--paper);border:1.5px dashed var(--blue);color:var(--blue);max-width:100%}
+.plsgp svg{width:10px;height:10px}
+.plmore{flex:none;margin:0 4px;font:600 12px var(--sans);color:var(--ink-soft)}
+.plss{flex:none;width:30px;height:40px;display:grid;place-items:center;background:none;border:0;color:var(--pj);cursor:pointer;padding:0}.plss svg{width:18px;height:18px}
+.plpv{position:fixed;z-index:7500;max-width:240px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--paper);box-shadow:0 6px 20px rgba(0,0,0,.28);pointer-events:none;display:flex;flex-direction:column;gap:2px}
+.plpv1{font:600 14px/1.3 var(--sans);overflow-wrap:anywhere}.plpv2{font:12px/1.35 var(--sans);opacity:.8}.plpv3{font:13px/1.35 var(--sans);opacity:.92;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pltrow0{display:flex;align-items:center;gap:6px}.pltrow0 .plplus{margin-top:0}
+.plnode.gap{margin:-8px 0}
+.plgapb{width:24px;height:24px;margin:0 0 0 2px;border-radius:50%;background:var(--paper);border:1.5px dashed var(--blue);color:var(--blue);display:grid;place-items:center;cursor:pointer;padding:0}
+.plgapb svg{width:12px;height:12px}
+.plqh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plnnew{display:flex;align-items:center;gap:6px;min-height:40px;background:none;border:0;color:var(--blue);font:600 14px var(--sans);cursor:pointer;padding:0 4px}
+.plnotes{display:flex;flex-direction:column;gap:8px}
+.plnote{display:flex;flex-direction:column;padding:8px 10px 4px 12px;border-radius:14px;background:var(--card);border:1px solid var(--blue-wash)}
+.plnta{width:100%;box-sizing:border-box;background:none;border:0;outline:0;resize:none;overflow:hidden;padding:2px 0;font:400 calc(22px*var(--hs))/1.2 var(--hand);color:var(--ink)}
+.plnta::placeholder{color:var(--ink-faint)}
+.plnf{display:flex;align-items:center;justify-content:space-between;min-height:30px}
+.plnd{font:11.5px var(--sans);color:var(--ink-soft)}
+.plnx{width:32px;height:30px;background:none;border:0;color:var(--ink-faint);cursor:pointer;display:grid;place-items:center;padding:0}.plnx svg{width:16px;height:16px}
+.pldrawer{display:flex;flex-direction:column;gap:6px;padding:10px 0 0;margin-top:4px;border-top:1px solid var(--blue-wash)}
+.plnp{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:0;border-radius:12px;padding:8px 10px;cursor:pointer}
+.plnpt{font:400 calc(20px*var(--hs))/1.2 var(--hand);color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rpn.pln{cursor:pointer}
 @media (max-width:380px){.hdemo .mgo,.hdemo .mpo,.hdemo .ntblb{display:none}.hdemo .tab{font-size:11.5px;padding:0 1px;letter-spacing:-.2px}.hdemo .tab.tabnb{width:38px}.hdemo .tabs-in{padding:3px;gap:1px}.hdemo .title{font-size:calc(25px*var(--hs))}}
 .hdemo .nbtabs{padding:2px 0}
 
@@ -1615,7 +1775,7 @@ var TX={
     pull:'bitmeyenleri bugüne alın',wkShort:'H',openDay:'Güne gidin',mprevPh:'bu gün…',mprojects:'Aktif projeler',mexp:'Genişletin',mcol:'Daraltın',moreN:'+{N} daha',days:'Bu ay',noDays:'Bu ay henüz bir güne yazılmadı.',
     srcGo:'Bağlı olduğu satıra gidin',lkPendMsg:'Taşıdığınız not, şifreyi yazınca bu sekmeye eklenecek.',
     lkBtn:'Şifre koyun',lkLockNow:'Kilitleyin',lkChange:'Şifreyi değiştirin',lkRemove:'Şifreyi kaldırın',lkSetTi:'Bu sekmeyi şifreleyin',lkSetNote:'Şifrenizi unutursanız bu sekmedeki notlar geri getirilemez; kurtarma kodu yoktur. Notlar bu cihazda ve Drive yedeğinde şifreli saklanır. Açıkken 5 dakika dokunmazsanız sekme kendiliğinden kilitlenir.',lkPw:'Şifre',lkPw2:'Şifre (tekrar)',lkCur:'Şu anki şifre',lkNew:'Yeni şifre',lkGo:'Şifreleyin',lkGoWeak:'Yine de şifreleyin',lkWeak:'Kısa şifre kolay tahmin edilir; en az 6 karakter önerilir.',lkMis:'Şifreler aynı değil',lkEmpty:'Şifreyi yazın',lkBad:'Şifre yanlış',lkFail:'Şifrelenemedi',lkSaved:'Sekme şifrelendi',lkChanged:'Şifre değişti',lkRemoved:'Şifre kaldırıldı',lkLocked:'Sekme kilitlendi',lkAuto:'Şifreli sekmeler kilitlendi',lkPanelTi:'Bu sekme şifreli',lkPanelNote:'Şifrenizi unutursanız notlar geri getirilemez.',lkOpen:'Açın',lkOpening:'Açılıyor…',lkDelTab:'Sekmeyi ve notlarını silin',lkDelSure:'Notlar da silinecek. Emin misiniz?',lkNo:'Bu tarayıcı şifrelemeyi desteklemiyor.',
-    openLink:'Linki açın',projects:'Projeler',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu güne',tmrwS:'Yarına',nextS:'Ertesi güne',toWeekS:'Haftaya',toMonthS:'Aya',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',repD:'Her … günde bir',repWd:'Haftanın günleri',repEvN:'günde bir',rmBtn:'Hatırlatıcı',rmTitle:'Hatırlatıcılar',rmSet:'Hatırlatıcı kurun',rmDate:'Tarih',rmTime:'Saat',rmClear:'Kaldırın',rmEmpty:'Bekleyen hatırlatıcı yok.',rmSnooze:'+1 sa',rmOk:'Tamam',rmNote:'Uygulama açıkken balon belirir; kapalıyken açtığınızda balonda bekler.',rmOn:'Hatırlatıcı kuruldu',rmOff:'Hatırlatıcı kaldırıldı',rmPend:'hatırlatıcı bekliyor',rmSee:'Görün',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',nb:'Zamansız Notlar',nbAll:'Diğer',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Sekme adı',nbNewTab:'Yeni sekme',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Sekmesiz',nbRename:'Adı değiştirin',nbDelTab:'Sekmeyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 sekme',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
+    openLink:'Linki açın',projects:'Projeler',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu güne',tmrwS:'Yarına',nextS:'Ertesi güne',toWeekS:'Haftaya',toMonthS:'Aya',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',repD:'Her … günde bir',repWd:'Haftanın günleri',repEvN:'günde bir',rmBtn:'Hatırlatıcı',rmTitle:'Hatırlatıcılar',rmSet:'Hatırlatıcı kurun',rmDate:'Tarih',rmTime:'Saat',rmClear:'Kaldırın',rmEmpty:'Bekleyen hatırlatıcı yok.',rmSnooze:'+1 sa',rmOk:'Tamam',rmNote:'Uygulama açıkken balon belirir; kapalıyken açtığınızda balonda bekler.',rmOn:'Hatırlatıcı kuruldu',rmOff:'Hatırlatıcı kaldırıldı',rmPend:'hatırlatıcı bekliyor',rmSee:'Görün',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',plPlaceOn:'Çizgiye taş koyma modunu açın',plPlaceOff:'Taş koyma modunu kapatın',plPlaceHint:'Taş koymak istediğiniz aralığa dokunun. Bitince + ya yeniden basın.',plNoteNew:'Yeni not',plNotePh:'Not…',plMaxNote:'En fazla 100 not',plMaxStone:'En fazla 30 taş',plStepMax:'En fazla 15 adım',plStepsN:'adım',plNotesToggle:'Notları açın ya da kapatın',plNoNotes:'Henüz not yok.',plPickDay:'Takvimden seçin',plAddDate:'Tarih ekleyin',plStepDate:'Tarih seçin',plStepClr:'Tarihi kaldırın',plTabN:'Zamansız Notlar',plTabP:'Planlar',plIntro:'Gelecek için bir yer. Önce hayal kurun, yol kendiliğinden çıkar.',plNew:'Yeni bir hayal',plPrompt:'{y}’nin sonunda bir sabah uyanıyorsunuz. Ne görüyorsunuz?',plHints:['Neredeyim?','Kiminleyim?','Nasıl hissediyorum?','Ne yapıyorum?'],plHintLead:'Takılırsanız bir ipucu seçin, ister yok sayın:',plRest:'Hazır olunca. Acele yok.',plToPath:'Yola dökün',plKeep:'Şimdilik böyle kalsın',plBack:'Planlar',plTitlePh:'Hayalin adı',plUntitled:'Adsız hayal',plWritePh:'Hayalinizi yazın…',plEditDream:'Hayali düzenleyin',plCaption:'Hayalden bugüne doğru, geriye çalışın. Taşlar kendiliğinden yıl, ay ve hafta sayfalarına düşer.',plAddStone:'Taş ekleyin',plFirst:'Yola ilk taşı koyun. Örneğin: “Mart’ta kira netleşmiş olsun.”',plToday:'Bugün',plAskT:'Merak ettiklerim ve notlar',plAskAdd:'Soru ekleyin',plAskPh:'Merak ettiğiniz…',plStone:'Taş',plStonePh0:'Bu taşta ne olmuş olacak?',plStoneNote:'Nasıl hissettirecek? (isteğe bağlı)',plWhen:'Ne zaman?',plNoDate:'Tarih vermeyin',plWithDate:'Tarih verin',plNoDateH:'Taş yolda durur; vakti gelince tarihe koyarsınız.',plNoDateL:'Zamanı sonra',plSchHint:'Seçtiğiniz katmanın sayfasına düşer; günü şimdi seçmeniz gerekmez.',plSteps:'Küçük adımlar',plOpt:'isteğe bağlı',plAddStep:'Adım ekleyin',plStepPh:'Adım…',plTmrw:'Yarın',plThisWeek:'Bu hafta',plPickDate:'Tarih',plGo:'Yola koyun',plSave:'Kaydedin',plRmStone:'Taşı kaldırın',plStoneGone:'Taş kaldırıldı; takvimdeki satırlar kaldı',plNext:'Sıradaki taş',plNoStones:'Henüz taş yok',plBlank:'Boş sayfa',plSetDate:'Tarihe koyun',plDel:'Hayali silin',plGone:'Hayal silindi; takvimdeki satırlar kaldı',plMax:'En fazla 100 hayal',plEmpty:'Henüz hayal yok. Boş bir sayfayla başlayın.',plPlan:'Hayale gidin',plPlaced:'Yola koyuldu',nb:'Zamansız Notlar',nbAll:'Diğer',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Sekme adı',nbNewTab:'Yeni sekme',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Sekmesiz',nbRename:'Adı değiştirin',nbDelTab:'Sekmeyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 sekme',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
     deleted:'Silindi',undo:'geri alın',moved:'Taşındı',archive:'Arşiv',arch:'Arşivleyin',archived:'Arşivlendi',trashT:'Çöp',archEmpty:'Arşivde madde yok.',trashEmpty:'Silinen madde yok.',archNote:'Arşivlenenler sayfalardan kalkar; Zamansız Notlar\u2019daki Arşiv sekmesiyle aynı yerdir.',trashNote:'Çöpteki maddeler 30 gün burada kalır, sonra kalıcı olarak silinir.',putBack:'Geri koyun',delForever:'Kalıcı silin',emptyTrash:'Çöpü boşaltın',emptySure:'Emin misiniz? Tekrar dokunun',backed:'Geri konuldu',hideDone:'Bitenleri gizleyin',hidS:'biten gizli',hideAgain:'Bitenleri gizleyin',hideDoneL:'Biten yok',
     settings:'Ayarlar',nbEnter:'Ekleyin (Enter)',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek/Senkron',
     backupNote:'İkinci güvence: defteriniz dosya olarak da elinizde dursun. Arada bir yedek alın.',
@@ -1766,7 +1926,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     pull:'move unfinished to today',wkShort:'W',openDay:'Go to day',mprevPh:'this day…',mprojects:'Active projects',mexp:'Expand',mcol:'Collapse',moreN:'+{N} more',days:'This month',noDays:'Nothing written on a day this month yet.',
     srcGo:'Go to the line it belongs to',lkPendMsg:'The note you moved will be added to this tab once you enter the password.',
     lkBtn:'Add password',lkLockNow:'Lock now',lkChange:'Change password',lkRemove:'Remove password',lkSetTi:'Encrypt this tab',lkSetNote:'If you forget the password, the notes in this tab cannot be recovered; there is no recovery code. Notes are stored encrypted on this device and in your Drive backup. The tab locks itself after 5 minutes without use.',lkPw:'Password',lkPw2:'Password (again)',lkCur:'Current password',lkNew:'New password',lkGo:'Encrypt',lkGoWeak:'Encrypt anyway',lkWeak:'A short password is easy to guess; 6 or more characters is recommended.',lkMis:'Passwords do not match',lkEmpty:'Enter the password',lkBad:'Wrong password',lkFail:'Could not encrypt',lkSaved:'Tab encrypted',lkChanged:'Password changed',lkRemoved:'Password removed',lkLocked:'Tab locked',lkAuto:'Encrypted tabs were locked',lkPanelTi:'This tab is encrypted',lkPanelNote:'If you forget the password, the notes cannot be recovered.',lkOpen:'Open',lkOpening:'Opening…',lkDelTab:'Delete tab and its notes',lkDelSure:'Its notes will be deleted too. Sure?',lkNo:'This browser does not support encryption.',
-    openLink:'Open link',projects:'Projects',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',repD:'Every … days',repWd:'Days of the week',repEvN:'days',rmBtn:'Reminder',rmTitle:'Reminders',rmSet:'Set a reminder',rmDate:'Date',rmTime:'Time',rmClear:'Remove',rmEmpty:'No pending reminders.',rmSnooze:'+1 h',rmOk:'Done',rmNote:'A bubble appears while the app is open; if it was closed, it waits there when you open it.',rmOn:'Reminder set',rmOff:'Reminder removed',rmPend:'reminder waiting',rmSee:'View',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',nb:'Timeless Notes',nbAll:'Other',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Tab name',nbNewTab:'New tab',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No tab',nbRename:'Rename',nbDelTab:'Delete tab',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 tabs',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
+    openLink:'Open link',projects:'Projects',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',repD:'Every … days',repWd:'Days of the week',repEvN:'days',rmBtn:'Reminder',rmTitle:'Reminders',rmSet:'Set a reminder',rmDate:'Date',rmTime:'Time',rmClear:'Remove',rmEmpty:'No pending reminders.',rmSnooze:'+1 h',rmOk:'Done',rmNote:'A bubble appears while the app is open; if it was closed, it waits there when you open it.',rmOn:'Reminder set',rmOff:'Reminder removed',rmPend:'reminder waiting',rmSee:'View',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',plPlaceOn:'Turn on stone-placing on the line',plPlaceOff:'Turn off stone-placing',plPlaceHint:'Tap the gap where you want a stone. Press + again when done.',plNoteNew:'New note',plNotePh:'Note…',plMaxNote:'Up to 100 notes',plMaxStone:'Up to 30 stones',plStepMax:'Up to 15 steps',plStepsN:'steps',plNotesToggle:'Show or hide notes',plNoNotes:'No notes yet.',plPickDay:'Pick from calendar',plAddDate:'Add a date',plStepDate:'Pick a date',plStepClr:'Remove date',plTabN:'Timeless Notes',plTabP:'Plans',plIntro:'A place for the future. Dream first; the road shows itself.',plNew:'A new dream',plPrompt:'At the end of {y} you wake up one morning. What do you see?',plHints:['Where am I?','Who is with me?','How do I feel?','What am I doing?'],plHintLead:'If you get stuck, pick a hint, or ignore them:',plRest:'When you are ready. No hurry.',plToPath:'Draw the road',plKeep:'Leave it like this for now',plBack:'Plans',plTitlePh:'Name of the dream',plUntitled:'Untitled dream',plWritePh:'Write your dream…',plEditDream:'Edit the dream',plCaption:'Work backwards, from the dream to today. Stones land on the year, month and week pages by themselves.',plAddStone:'Add a stone',plFirst:'Lay the first stone. For example: “The rent is settled by March.”',plToday:'Today',plAskT:'Things I wonder and notes',plAskAdd:'Add a question',plAskPh:'What you wonder…',plStone:'Stone',plStonePh0:'What will be true at this stone?',plStoneNote:'How will it feel? (optional)',plWhen:'When?',plNoDate:'No date',plWithDate:'Give it a date',plNoDateH:'The stone waits on the road; put it on a date when the time comes.',plNoDateL:'Time later',plSchHint:'It lands on the page of the layer you choose; no need to pick a day now.',plSteps:'Small steps',plOpt:'optional',plAddStep:'Add a step',plStepPh:'Step…',plTmrw:'Tomorrow',plThisWeek:'This week',plPickDate:'Date',plGo:'Lay the stone',plSave:'Save',plRmStone:'Remove the stone',plStoneGone:'Stone removed; its calendar lines stay',plNext:'Next stone',plNoStones:'No stones yet',plBlank:'Blank page',plSetDate:'Put on a date',plDel:'Delete the dream',plGone:'Dream deleted; its calendar lines stay',plMax:'Up to 100 dreams',plEmpty:'No dreams yet. Start with a blank page.',plPlan:'Go to the dream',plPlaced:'Stone laid',nb:'Timeless Notes',nbAll:'Other',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Tab name',nbNewTab:'New tab',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No tab',nbRename:'Rename',nbDelTab:'Delete tab',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 tabs',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
     deleted:'Deleted',undo:'undo',moved:'Moved',archive:'Archive',arch:'Archive',archived:'Archived',trashT:'Trash',archEmpty:'Nothing archived.',trashEmpty:'Nothing deleted.',archNote:'Archived items leave the pages; this is the same place as the Archive tab in Timeless Notes.',trashNote:'Items in the trash stay here for 30 days, then are removed for good.',putBack:'Put back',delForever:'Delete for good',emptyTrash:'Empty trash',emptySure:'Sure? Tap again',backed:'Put back',hideDone:'Hide done',hidS:'done hidden',hideAgain:'Hide done',hideDoneL:'No done items',
     settings:'Settings',nbEnter:'Add (Enter)',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup/Sync',
     backupNote:'A second safety net: keep a copy of your notebook as a file. A backup now and then is a good idea.',
@@ -1974,6 +2134,7 @@ function clean(o){
     if(typeof x.pj==='string'&&x.pj)o.pj=x.pj;
     if(typeof x.pt==='string'&&x.pt)o.pt=x.pt;
     if(typeof x.up==='string'&&x.up)o.up=x.up;
+    if(typeof x.pl==='string'&&x.pl){o.pl=x.pl.slice(0,40);if(typeof x.pd==='string'&&x.pd)o.pd=x.pd.slice(0,40);if(x.pa)o.pa=1}
     if(x.layer==='arch'||x.layer==='trash'||x.layer==='pin'){if(LAYERS.indexOf(x.ol)>=0&&typeof x.ok==='string'){o.ol=x.ol;o.ok=x.ok}if(typeof x.dt==='string')o.dt=x.dt}
     out.push(o);
   });
@@ -2436,7 +2597,7 @@ function ensureReps(){
       var id=r.id+'~'+k;
       if(!have[id]){
         var c={id:id,text:r.text,done:false,layer:'day',key:k,src:r.id};
-        if(r.note)c.note=r.note;
+        if(r.note)c.note=r.note;if(r.pl)c.pl=r.pl;
         S.items.push(c);have[id]=1;changed=true;
       }
       r.rto=k;changed=true;
@@ -2964,6 +3125,7 @@ function makeRow(box,it,o){
   var nd=h('span',{class:'nudge',text:o.nudge?T.still:''});
   var rmt=(it&&rmActive(it))?rmLabel(it):'';if(rmt){var rmn=h('small',{class:'rmn'+(rmOf(it)<=rmStamp(new Date())?' due':''),title:T.rmBtn});rmn.innerHTML=ALARM_I;rmn.appendChild(document.createTextNode(rmt));nd.appendChild(rmn)}
   var rpt=it?repShort(it):'';if(rpt){var rpn=h('small',{class:'rpn',title:rpt});rpn.innerHTML=REP_S;rpn.appendChild(document.createTextNode(rpt));nd.appendChild(rpn)}
+  var plk=(PLANS_ON&&it&&it.pl)?findPlan(it.pl):null;if(plk)nd.appendChild(planTag(plk));
   var more=h('button',{class:'more'+(it&&it.pt&&findProject(it.pj)?' sub':''),type:'button','aria-label':T.more,html:DOTS,onclick:function(){
     var cur=findItem(row.dataset.id);if(cur)openSheet(cur);
   }});
@@ -2973,7 +3135,7 @@ function makeRow(box,it,o){
     if(!v.trim()){if(row.dataset.id){removeItem(row.dataset.id);row.remove()}return}
     ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}))}};
   var tw=h('div',{class:'tw'},[ta,vwEl]);
-  tpkBind(ta);
+  tpkBind(ta);attachRowDrag(row);
   row.appendChild(checkBtn(row));row.appendChild(tw);row.appendChild(nd);var lb=linkBtn(it?it.text:'');row._lb=lb;row.appendChild(h('div',{class:'acts'},[lb,pjBtn(it),noteBtn(row),more]));
   ta.addEventListener('focus',function(){
     clearTimeout(row._ct);
@@ -3146,7 +3308,9 @@ function quiet(layer,always){
     }
     renderInline(qt,it.text);
     row.appendChild(qt);
-    row.appendChild(h('span',{class:'nudge',text:nud?T.still:''}));
+    var qnd=h('span',{class:'nudge',text:nud?T.still:''});
+    var qpl=(PLANS_ON&&it.pl)?findPlan(it.pl):null;if(qpl)qnd.appendChild(planTag(qpl));
+    row.appendChild(qnd);
     row.appendChild(qlb);
     row.appendChild(pjBtn(it));
     row.appendChild(noteBtn(row));
@@ -3887,7 +4051,7 @@ function render(){
     tabs[i].classList.toggle('on',on);
     if(on)tabs[i].setAttribute('aria-current','page');else tabs[i].removeAttribute('aria-current');
   }
-  pinB.hidden=false;fitAll();fitTitle();tourSoon();
+  pinB.hidden=false;fitAll();fitTitle();if(view==='nb')nbFitModes();tourSoon();
   if(S.lite){ltShow();var ae0=document.activeElement,lb0=document.getElementById('lite');if(!(ae0&&ae0.tagName==='TEXTAREA'&&lb0.contains(ae0)&&!ltD))ltRender()}
   histSync();
 }
@@ -4322,7 +4486,7 @@ function cleanNb(x){
     var id=(typeof n.id==='string'&&n.id&&!ns[n.id])?n.id:uid();ns[id]=1;
     var no={id:id,text:hasTx?n.text.slice(0,4000):'',tab:(typeof n.tab==='string'&&ts[n.tab])?n.tab:''};if(tb)no.tb=tb;if(n.c===0||n.c===1)no.c=n.c;if(typeof n.d==='number'&&n.d>0)no.d=n.d;if(typeof n.t==='number'&&n.t>0)no.t=n.t;var imn=cleanIm(n.im);if(imn&&!tb)no.im=imn;notes.push(no);
   });
-  return {tabs:tabs,notes:notes,sort:(x&&x.sort==='time')?'time':'manual'};
+  return {tabs:tabs,notes:notes,sort:(x&&x.sort==='time')?'time':'manual',plans:cleanPlans(x&&x.plans)};
 }
 var nbTab='all',nbFreshId='';
 
@@ -4630,12 +4794,500 @@ function nbDrag(more,row,n,trashMode,closeMenu){
         more.addEventListener('pointermove',mv);more.addEventListener('pointerup',up);more.addEventListener('pointercancel',cancel);
       });
 }
+/* ---------- Planlar: hayalden bugüne yol (Zamansız Notlar'ın ikinci sekmesi) ---------- */
+var PLANS_ON=false; /* Planlar bölümü şimdilik ertelendi: kodu ve verisi duruyor, arayüzde görünmüyor */
+var nbMode='notes',planId=null,planView='path',PL_LAY=['day','week','month','year','decade'];
+function plAll(){return (S.nb&&Array.isArray(S.nb.plans))?S.nb.plans:[]}
+function plList(){if(!Array.isArray(S.nb.plans))S.nb.plans=[];return S.nb.plans}
+function findPlan(id){if(!id)return null;var a=plAll();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function cleanPlans(a){
+  if(!Array.isArray(a))return [];
+  var out=[],seen={};
+  function lines(arr,mx,len,withNote,multi){
+    var o=[],s={};
+    (Array.isArray(arr)?arr:[]).slice(0,mx).forEach(function(x){
+      if(!x||typeof x.t!=='string')return;
+      var t=(multi?x.t:x.t.replace(/[\r\n]+/g,' ')).slice(0,len);if(!t.trim())return;
+      var id=(typeof x.id==='string'&&x.id&&!s[x.id])?x.id:uid();s[id]=1;
+      var r={id:id,t:t};
+      if(withNote&&typeof x.n==='string'&&x.n.trim())r.n=x.n.slice(0,1000);
+      if(withNote&&Array.isArray(x.st)){var ss=lines(x.st,15,200,false);if(ss.length)r.st=ss}
+      if(multi&&typeof x.c==='number'&&x.c>0)r.c=x.c;
+      o.push(r);
+    });
+    return o;
+  }
+  a.forEach(function(x){
+    if(!x||out.length>=100||typeof x.title!=='string')return;
+    var id=(typeof x.id==='string'&&x.id&&!seen[x.id])?x.id:uid();seen[id]=1;
+    var text=typeof x.text==='string'?x.text:(typeof x.intent==='string'?x.intent:'');
+    if(Array.isArray(x.ideas)&&x.ideas.length&&typeof x.text!=='string')text+=(text?'\n':'')+x.ideas.map(function(i){return i&&i.t||''}).filter(Boolean).join('\n');
+    var o={id:id,title:x.title.replace(/[\r\n]+/g,' ').slice(0,120),text:text.slice(0,4000),stones:lines(Array.isArray(x.stones)?x.stones:x.decs,30,300,true),nt:lines(Array.isArray(x.nt)?x.nt:(Array.isArray(x.qs)?x.qs:x.risks),100,4000,false,true),t:(typeof x.t==='number'&&x.t>0)?x.t:0};
+    out.push(o);
+  });
+  return out;
+}
+function stoneItem(pl,s){for(var i=0;i<S.items.length;i++){var x=S.items[i];if(x.pl===pl.id&&x.pd===s.id&&!x.pa&&!x.src&&PL_LAY.indexOf(x.layer)>=0)return x}return null}
+function stoneSteps(pl,s){return S.items.filter(function(x){return x.pl===pl.id&&x.pd===s.id&&x.pa&&!x.src&&PL_LAY.indexOf(x.layer)>=0}).sort(function(a,b){return a.key<b.key?-1:(a.key>b.key?1:0)})}
+function planItems(pl){return S.items.filter(function(x){return x.pl===pl.id&&!x.src&&PL_LAY.indexOf(x.layer)>=0})}
+function endKey(layer,key){
+  if(layer==='day')return key;
+  if(layer==='week')return dkey(addDays(pd(key),6));
+  if(layer==='month'){var p=key.split('-').map(Number);return dkey(new Date(p[0],p[1],0))}
+  if(layer==='year')return key+'-12-31';
+  return (parseInt(key,10)+9)+'-12-31';
+}
+function stonesOrdered(pl){return pl.stones.map(function(s){var it=stoneItem(pl,s);return {s:s,it:it,e:it?endKey(it.layer,it.key):''}})}
+var plPlaceId='',plDrawer={},plFocusNote='',plPv=null;
+function plDefaultDate(pl,index){
+  var ord=stonesOrdered(pl),near=ord[index],far=ord[index-1],e1=near&&near.e?pd(near.e):null,e2=far&&far.e?pd(far.e):null,t=today(),d;
+  if(e1&&e2)d=new Date((e1.getTime()+e2.getTime())/2);
+  else if(e1)d=new Date(e1.getFullYear(),e1.getMonth()+1,1);
+  else if(e2){d=new Date(e2.getFullYear(),e2.getMonth()-1,1);if(d<=t)d=new Date(t.getFullYear(),t.getMonth()+1,1)}
+  else d=new Date(t.getFullYear(),t.getMonth()+1,1);
+  return new Date(d.getFullYear(),d.getMonth(),1);
+}
+function planWhen(it){
+  var l=it.layer,k=it.key,tk=dkey(today());
+  if(l==='day'){
+    if(k===tk)return T.plToday;
+    if(k===dkey(addDays(today(),1)))return T.plTmrw;
+    return shortDate(pd(k))+(k.slice(0,4)!==String(today().getFullYear())?' '+k.slice(0,4):'');
+  }
+  if(l==='week'){if(k===keyOf('week',today()))return T.plThisWeek;return T.week+' · '+shortDate(pd(k))}
+  if(l==='month')return T.mo[+k.slice(5)-1]+' '+k.slice(0,4);
+  return T[l]+' '+k;
+}
+function planGo(it){view=it.layer;anchor=pd(it.key);render();window.scrollTo(0,0)}
+function openPlan(id,v){nbMode='plans';planId=id;planView=v||'path';openNotebook()}
+function planTag(pl){var t=h('small',{class:'rpn pln',title:T.plPlan,role:'button',tabindex:'0',onclick:function(e){e.stopPropagation();openPlan(pl.id)},onkeydown:function(e){if(e.key==='Enter'){e.preventDefault();e.stopPropagation();openPlan(pl.id)}}});t.innerHTML=PLN_I;t.appendChild(document.createTextNode((pl.title||T.plUntitled).slice(0,16)));return t}
+var PLN_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>';
+var PLC_I='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
+var PLB_I='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+var PLP_I='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+var PLQ_I='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2-2.5 3.7M12 17.2v.1"/></svg>';
+function plSheetBase(cls,label){
+  var ov=h('div',{class:'bkask plsheet '+cls,role:'dialog','aria-modal':'true','aria-label':label});
+  function done(){ov.remove();document.removeEventListener('keydown',key,true)}
+  function key(e){if(e.key==='Escape'){e.stopPropagation();e.preventDefault();done()}}
+  document.addEventListener('keydown',key,true);
+  ov.addEventListener('click',function(e){if(e.target===ov)done()});
+  document.body.appendChild(ov);
+  return {ov:ov,done:done};
+}
+function newPlan(){
+  if(plList().length>=100){toast(T.plMax);return}
+  var pl={id:uid(),title:'',text:'',stones:[],nt:[],t:Date.now()};
+  plList().unshift(pl);planId=pl.id;planView='write';queueSave();nbRedraw();
+}
+function planEmpty(pl){return !pl.title.trim()&&!pl.text.trim()&&!pl.stones.length&&!pl.nt.length}
+function planLeave(){
+  plPlaceId='';plPvHide();
+  var pl=findPlan(planId);
+  if(pl&&planEmpty(pl)){var i=plList().indexOf(pl);if(i>=0)plList().splice(i,1);queueSave()}
+  planId=null;nbRedraw();
+}
+function guessTitle(tx){
+  var s=tx.replace(/\s+/g,' ').trim();if(!s)return '';
+  var m=s.match(/^[^.!?]{1,80}/);if(m)s=m[0].trim();
+  if(s.length>46){s=s.slice(0,46).replace(/\s+\S*$/,'')+'…'}
+  return s;
+}
+function planBackBtn(fn){return h('button',{type:'button',class:'plback',onclick:fn},[h('span',{html:PLB_I}),h('span',{text:T.plBack})])}
+/* --- boş sayfa: hayal kurmak --- */
+function planWrite(pl){
+  var box=h('div',{class:'plx plwrite'});
+  box.appendChild(planBackBtn(planLeave));
+  var yr=today().getFullYear()+1;
+  box.appendChild(h('h1',{class:'plprompt',text:T.plPrompt.replace('{y}',yr)}));
+  var ta=h('textarea',{class:'pllined',spellcheck:'false','aria-label':T.plPrompt.replace('{y}',yr),placeholder:T.plWritePh});ta.value=pl.text;
+  ta.addEventListener('input',function(){pl.text=ta.value.slice(0,4000);queueSave()});
+  box.appendChild(ta);
+  var hs=h('div',{class:'plhints'});
+  hs.appendChild(h('span',{class:'plsh-p',text:T.plHintLead}));
+  var cw=h('div',{class:'plchips'});
+  T.plHints.forEach(function(q){cw.appendChild(h('button',{type:'button',class:'plhint',text:q,onclick:function(){
+    ta.value=ta.value+(ta.value&&!/\n$/.test(ta.value)?'\n':'')+q+' ';pl.text=ta.value.slice(0,4000);queueSave();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollTop=ta.scrollHeight}}))});
+  hs.appendChild(cw);box.appendChild(hs);
+  box.appendChild(h('div',{class:'plend'},[
+    h('p',{class:'plrest',text:T.plRest}),
+    h('button',{type:'button',class:'sbtn bkgo plgo plgo0',text:T.plToPath,onclick:function(){if(!pl.title.trim())pl.title=guessTitle(pl.text);planView='path';queueSave();nbRedraw();window.scrollTo(0,0)}}),
+    h('button',{type:'button',class:'plcancel',text:T.plKeep,onclick:planLeave})]));
+  setTimeout(function(){if(!pl.text)ta.focus()},0);
+  return box;
+}
+/* --- hayalden bugüne yol --- */
+function stoneNode(pl,s,info){
+  var it=info.it,node=h('div',{class:'plnode stone'+(it?' placed':'')+((it&&it.done)?' done':''),'data-stone':s.id});
+  node.appendChild(h('span',{class:'pldot'}));
+  var c=h('div',{class:'plnc'});
+  c.appendChild(h('span',{class:'plwhen2',text:it?planWhen(it):T.plNoDateL}));
+  c.appendChild(h('button',{type:'button',class:'plstone',text:s.t,onclick:function(){planStone(pl,s)}}));
+  if(it){
+    c.appendChild(h('button',{type:'button',class:'plbadge',title:planWhen(it),onclick:function(){planGo(it)}},[h('span',{html:PLC_I}),h('span',{text:T[it.layer]})]));
+  }else c.appendChild(h('button',{type:'button',class:'plsetd',text:T.plSetDate,onclick:function(){planStone(pl,s,true)}}));
+  node.appendChild(c);return node;
+}
+function plPlusBtn(pl,cls){
+  var on=plPlaceId===pl.id;
+  return h('button',{type:'button',class:'plplus '+(cls||''),'aria-pressed':String(on),'aria-label':on?T.plPlaceOff:T.plPlaceOn,title:on?T.plPlaceOff:T.plPlaceOn,html:PLP_I,onclick:function(e){e.stopPropagation();plPlaceId=on?'':pl.id;if(!on)toast(T.plPlaceHint);nbRedraw()}});
+}
+function plNoteDate(n){return n.c?shortDate(new Date(n.c))+(new Date(n.c).getFullYear()!==today().getFullYear()?' '+new Date(n.c).getFullYear():''):''}
+function plNotesSection(pl){
+  var q=h('div',{class:'plq'}),list=h('div',{class:'plnotes'});
+  q.appendChild(h('div',{class:'plqh'},[h('span',{class:'plsh-l',text:T.plAskT}),h('button',{type:'button',class:'plnnew','data-add':'note',html:PLP_I+'<span>'+T.plNoteNew+'</span>',onclick:function(){draft()}})]));
+  function card(n){
+    var cur=n,box=h('div',{class:'plnote'+(n?'':' fresh')});
+    var ta=h('textarea',{class:'plnta',rows:'2',spellcheck:'false',placeholder:T.plNotePh,'aria-label':T.plNotePh});ta.value=n?n.t:'';
+    var ft=h('div',{class:'plnf'});var dt=h('span',{class:'plnd',text:n?plNoteDate(n):''});ft.appendChild(dt);
+    ft.appendChild(h('button',{type:'button',class:'plnx','aria-label':T.nbDel,title:T.nbDel,html:TRASH_I,onclick:function(){rm(true)}}));
+    ta.addEventListener('input',function(){
+      if(!cur){if(!ta.value.trim()){fit(ta);return}cur={id:uid(),t:'',c:Date.now()};pl.nt.unshift(cur);dt.textContent=plNoteDate(cur);box.classList.remove('fresh')}
+      cur.t=ta.value.slice(0,4000);queueSave();fit(ta);
+    });
+    ta.addEventListener('blur',function(){if(!ta.value.trim())setTimeout(function(){if(document.activeElement!==ta&&box.isConnected)rm(false)},0)});
+    function rm(undo){
+      var i=cur?pl.nt.indexOf(cur):-1,keep=cur;
+      if(cur&&i>=0){pl.nt.splice(i,1);queueSave()}
+      box.remove();
+      if(undo&&keep&&keep.t.trim())toast(T.nbGone,{label:T.undo,fn:function(){pl.nt.splice(Math.min(i,pl.nt.length),0,keep);queueSave();nbRedraw()}});
+    }
+    box.appendChild(ta);box.appendChild(ft);
+    box._fit=function(){fit(ta)};box._ta=ta;
+    return box;
+  }
+  function draft(){
+    if(pl.nt.length>=100){toast(T.plMaxNote);return}
+    var nc=card(null);list.insertBefore(nc,list.firstChild);nc._ta.focus();
+  }
+  pl.nt.forEach(function(n){list.appendChild(card(n))});
+  q.appendChild(list);
+  q._fit=function(){list.querySelectorAll('.plnote').forEach(function(b){b._fit()})};
+  q._draft=draft;
+  return q;
+}
+function planPath(pl){
+  var box=h('div',{class:'plx plpath'});
+  box.appendChild(planBackBtn(planLeave));
+  var ti=h('input',{type:'text',class:'pltitle',maxlength:'120',placeholder:T.plTitlePh,'aria-label':T.plTitlePh});ti.value=pl.title;
+  ti.addEventListener('input',function(){pl.title=ti.value.replace(/[\r\n]+/g,' ');queueSave()});
+  ti.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ti.blur()}});
+  box.appendChild(h('div',{class:'pltrow0'},[ti,plPlusBtn(pl)]));
+  box.appendChild(h('p',{class:'plcap',text:T.plCaption}));
+  var road=h('div',{class:'plroad'}),place=plPlaceId===pl.id;
+  road.appendChild(h('div',{class:'plnode dream'},[h('span',{class:'pldot star',html:PLN_I}),h('button',{type:'button',class:'pldream'+(pl.text.trim()?'':' empty'),text:pl.text.trim()||T.plWritePh,'aria-label':T.plEditDream,onclick:function(){planView='write';nbRedraw()}})]));
+  var ord=stonesOrdered(pl);
+  function gapB(i){
+    if(!place)return;
+    road.appendChild(h('div',{class:'plnode gap'},[h('button',{type:'button',class:'plgapb','data-gap':String(i),'aria-label':T.plAddStone,html:PLP_I,onclick:function(){planStone(pl,null,false,{index:i,date:plDefaultDate(pl,i)})}}),h('span',{})]));
+  }
+  gapB(0);
+  ord.forEach(function(x,i){road.appendChild(stoneNode(pl,x.s,x));gapB(i+1)});
+  if(!ord.length)road.appendChild(h('p',{class:'plfirst',text:T.plFirst}));
+  road.appendChild(h('div',{class:'plnode add'},[h('button',{type:'button',class:'pldot pladd0','aria-label':T.plAddStone,html:PLP_I,onclick:function(){planStone(pl,null)}}),h('button',{type:'button',class:'pladdt','data-add':'stone',text:T.plAddStone,onclick:function(){planStone(pl,null)}})]));
+  road.appendChild(h('div',{class:'plnode now'},[h('span',{class:'pldot now'}),h('span',{class:'plnow',text:T.plToday})]));
+  box.appendChild(road);
+  var ns=plNotesSection(pl);box.appendChild(ns);
+  box.appendChild(h('button',{type:'button',class:'pldel',text:T.plDel,onclick:function(){plRemove(pl)}}));
+  setTimeout(function(){ns._fit();if(plFocusNote===pl.id){plFocusNote='';ns._draft()}},0);
+  return box;
+}
+/* --- bir taş: zamanı ve küçük adımları --- */
+function planStone(pl,s,focusTime,opts){
+  opts=opts||{};
+  if(!s&&pl.stones.length>=30){toast(T.plMaxStone);return}
+  var isNew=!s,it0=s?stoneItem(pl,s):null;
+  var layer=it0?it0.layer:'month',d=it0?pd(it0.key):(opts.date||new Date(today().getFullYear(),today().getMonth()+1,1));
+  if(layer==='decade'){layer='year'}
+  var dated=isNew?false:!!it0,steps=[],removed=[];
+  if(s){(s.st||[]).forEach(function(x){steps.push({sid:x.id,t:x.t,layer:null,key:null})});stoneSteps(pl,s).forEach(function(x){steps.push({it:x,t:x.text,layer:x.layer,key:x.key})})}
+  var sb=plSheetBase('plstonesh',T.plStone),card=h('div',{class:'bkcard plcard2'});
+  var tin=h('input',{type:'text',class:'plsh-in plsh-big',maxlength:'300',placeholder:T.plStonePh0,'aria-label':T.plStonePh0});tin.value=s?s.t:'';
+  card.appendChild(tin);
+  var note=h('textarea',{class:'plsh-note',rows:'2',spellcheck:'false',placeholder:T.plStoneNote,'aria-label':T.plStoneNote});note.value=s&&s.n?s.n:'';
+  card.appendChild(note);
+  /* tarih: varsayılan boş; istenirse çekmece açılır */
+  var CAL_I='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
+  var open=!!(focusTime&&it0);
+  var wrow=h('button',{type:'button',class:'plwhenb','aria-expanded':'false',onclick:function(){if(!dated){dated=true;open=true}else open=!open;sync()}});
+  var wtxt=h('span',{class:'plwhent'});wrow.appendChild(h('span',{class:'plwhenic',html:CAL_I}));wrow.appendChild(wtxt);
+  card.appendChild(wrow);
+  var drawer=h('div',{class:'plwdr'});
+  var seg=h('div',{class:'plseg'}),when=h('span',{class:'plwhen'}),din=h('input',{type:'date',class:'plsh-in pldate','aria-label':T.rmDate});
+  var lb={};
+  ['day','week','month','year'].forEach(function(l){lb[l]=h('button',{type:'button',class:'plsb','data-lay':l,text:T[l],onclick:function(){layer=l;dated=true;sync()}});seg.appendChild(lb[l])});
+  var navBox=h('div',{class:'plnavbox'});
+  function shift(n){
+    if(layer==='day')d=addDays(d,n);else if(layer==='week')d=addDays(d,7*n);
+    else if(layer==='month')d=new Date(d.getFullYear(),d.getMonth()+n,1);
+    else d=new Date(d.getFullYear()+n,0,1);
+    sync();
+  }
+  navBox.appendChild(h('div',{class:'plnav'},[h('button',{type:'button',class:'plnb','aria-label':T.prev,html:PLB_I,onclick:function(){shift(-1)}}),when,h('button',{type:'button',class:'plnb nx','aria-label':T.next,html:PLB_I,onclick:function(){shift(1)}})]));
+  din.addEventListener('change',function(){if(din.value){d=pd(din.value);sync()}});
+  din.classList.add('plhid');navBox.appendChild(din);
+  var pick=h('button',{type:'button',class:'plpick',text:T.plPickDay,onclick:function(){try{din.showPicker()}catch(e){din.focus();din.click()}}});
+  var nod=h('button',{type:'button',class:'plundated',text:T.plNoDate,onclick:function(){dated=false;open=false;sync()}});
+  drawer.appendChild(seg);drawer.appendChild(navBox);drawer.appendChild(h('div',{class:'plrow2'},[pick,nod]));
+  card.appendChild(drawer);
+  /* küçük adımlar */
+  card.appendChild(h('div',{class:'plsh-l'},[h('span',{text:T.plSteps+' '}),h('span',{class:'plopt',text:'· '+T.plOpt})]));
+  var sl=h('div',{class:'plstl'});card.appendChild(sl);
+  var sIn=h('input',{type:'text',class:'plsh-in plstin',maxlength:'200',placeholder:T.plStepPh,'aria-label':T.plStepPh});
+  function addStep(){
+    var t=sIn.value.replace(/[\r\n]+/g,' ').trim();if(!t){sIn.focus();return}
+    if(steps.length>=15){toast(T.plStepMax);return}
+    steps.push({t:t,layer:null,key:null});sIn.value='';drawSteps();sIn.focus();
+  }
+  sIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addStep()}});
+  card.appendChild(h('div',{class:'plstadd'},[sIn,h('button',{type:'button',class:'plstb','aria-label':T.plAddStep,html:PLP_I,onclick:addStep})]));
+  function drawSteps(){
+    sl.innerHTML='';
+    var full=steps.length>=15;sIn.disabled=full;sIn.placeholder=full?T.plStepMax:T.plStepPh;
+    steps.forEach(function(st,i){
+      var sd=h('input',{type:'date',class:'pldate plhid plsdin',tabindex:'-1','aria-hidden':'true'});
+      if(st.key)sd.value=st.key;
+      sd.addEventListener('change',function(){if(sd.value){st.layer='day';st.key=sd.value}else{st.layer=null;st.key=null}drawSteps()});
+      var kids=[h('span',{class:'plst',text:st.t})];
+      if(st.key)kids.push(h('button',{type:'button',class:'plsw plswb','aria-label':T.plStepClr,title:T.plStepClr,onclick:function(){st.layer=null;st.key=null;drawSteps()}},[h('span',{text:planWhen({layer:st.layer,key:st.key})}),h('span',{class:'plswx',text:' ×'})]));
+      kids.push(h('span',{class:'plstdw'},[h('button',{type:'button',class:'plcalb','aria-label':T.plStepDate,title:T.plStepDate,html:CAL_I,onclick:function(){try{sd.showPicker()}catch(e){sd.focus();sd.click()}}}),sd]));
+      kids.push(h('button',{type:'button',class:'plx2','aria-label':T.nbDel,title:T.nbDel,text:'×',onclick:function(){var r=steps.splice(i,1)[0];if(r.it)removed.push(r.it);drawSteps()}}));
+      sl.appendChild(h('div',{class:'plstrow','data-step':String(i)},kids));
+    });
+  }
+  var go=h('button',{type:'button',class:'sbtn bkgo plgo',text:isNew?T.plGo:T.plSave,onclick:commit});
+  card.appendChild(go);
+  if(!isNew)card.appendChild(h('button',{type:'button',class:'pldel plrmstone',text:T.plRmStone,onclick:function(){
+    var i=pl.stones.indexOf(s);if(i>=0)pl.stones.splice(i,1);
+    var linked=S.items.filter(function(x){return x.pl===pl.id&&x.pd===s.id}),keep=linked.map(function(x){return [x,x.pa]});
+    linked.forEach(function(x){delete x.pl;delete x.pd;delete x.pa});
+    sb.done();queueSave();render();
+    toast(T.plStoneGone,{label:T.undo,fn:function(){pl.stones.splice(Math.min(i,pl.stones.length),0,s);keep.forEach(function(k){k[0].pl=pl.id;k[0].pd=s.id;if(k[1])k[0].pa=1});queueSave();render()}});
+  }}));
+  card.appendChild(h('button',{type:'button',class:'plcancel',text:T.askCancel,onclick:function(){sb.done()}}));
+  function sync(){
+    Object.keys(lb).forEach(function(l){lb[l].setAttribute('aria-pressed',String(dated&&l===layer))});
+    wrow.setAttribute('aria-expanded',String(dated&&open));drawer.hidden=!(dated&&open);
+    wtxt.textContent=dated?planWhen({layer:layer,key:keyOf(layer,d)}):T.plAddDate;wrow.classList.toggle('on',dated);
+    when.textContent=planWhen({layer:layer,key:keyOf(layer,d)});
+    din.value=dkey(d);
+  }
+  function commit(){
+    var tx=tin.value.replace(/[\r\n]+/g,' ').trim();
+    if(!tx){tin.focus();return}
+    if(!s){
+      s={id:uid(),t:tx.slice(0,300)};
+      if(typeof opts.index==='number')pl.stones.splice(Math.min(opts.index,pl.stones.length),0,s);
+      else{
+        var pos=-1;
+        if(dated){var ne=endKey(layer,keyOf(layer,d));for(var si=0;si<pl.stones.length;si++){var o2=stoneItem(pl,pl.stones[si]);if(o2&&endKey(o2.layer,o2.key)<ne){pos=si;break}}}
+        if(pos<0)pl.stones.push(s);else pl.stones.splice(pos,0,s);
+      }
+    }else s.t=tx.slice(0,300);
+    var nt=note.value.trim();if(nt)s.n=nt.slice(0,1000);else delete s.n;
+    var it=stoneItem(pl,s);
+    if(dated){
+      var key=keyOf(layer,d);
+      if(it){it.text=tx;it.layer=layer;it.key=key}
+      else{it=addItem(layer,key,tx);it.pl=pl.id;it.pd=s.id}
+    }else if(it){stash(it,'trash')}
+    removed.forEach(function(x){stash(x,'trash')});
+    var und=[];
+    steps.forEach(function(st){
+      if(!st.key){und.push({id:st.sid||uid(),t:st.t.slice(0,200)});if(st.it)stash(st.it,'trash');return}
+      if(st.it){if(st.it.layer!==st.layer||st.it.key!==st.key){st.it.layer=st.layer;st.it.key=st.key}return}
+      var x=addItem(st.layer,st.key,st.t);x.pl=pl.id;x.pd=s.id;x.pa=1});
+    if(und.length)s.st=und;else delete s.st;
+    sb.done();queueSave();render();
+    toast(T.plPlaced+(dated?' · '+planWhen({layer:layer,key:keyOf(layer,d)}):''));
+  }
+  sync();drawSteps();
+  sb.ov.appendChild(card);
+  if(focusTime){var f=card.querySelector('.plseg');if(f)f.scrollIntoView({block:'center'})}
+  setTimeout(function(){if(isNew&&!focusTime)tin.focus()},0);
+}
+/* --- hayaller listesi --- */
+function plPvHide(){if(plPv){plPv.remove();plPv=null}}
+function plPvShow(btn,pl,s,it){
+  plPvHide();
+  var n=stoneSteps(pl,s).length+(s.st?s.st.length:0),pv=h('div',{class:'plpv',role:'tooltip'});
+  pv.appendChild(h('div',{class:'plpv1',text:s.t}));
+  pv.appendChild(h('div',{class:'plpv2',text:it?planWhen(it):T.plNoDateL}));
+  if(s.n)pv.appendChild(h('div',{class:'plpv3',text:s.n}));
+  if(n)pv.appendChild(h('div',{class:'plpv2',text:n+' '+T.plStepsN}));
+  document.body.appendChild(pv);plPv=pv;
+  var r=btn.getBoundingClientRect(),w=pv.offsetWidth,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-pv.offsetHeight-8;
+  if(y<8)y=r.bottom+8;
+  pv.style.left=x+'px';pv.style.top=y+'px';
+}
+function plStrip(pl,ord){
+  var D=ord.slice().reverse(),vis=D.slice(0,8),more=D.length-vis.length,n=ord.length,place=plPlaceId===pl.id;
+  var st=h('div',{class:'plstrip'+(place?' placing':'')});
+  st.appendChild(h('span',{class:'plsd now','aria-hidden':'true'}));
+  function gap(k){
+    if(place&&pl.stones.length<30)st.appendChild(h('button',{type:'button',class:'plsl plsg','data-gap':String(k),'aria-label':T.plAddStone,onclick:function(e){e.stopPropagation();plPvHide();var idx=n-k;planStone(pl,null,false,{index:idx,date:plDefaultDate(pl,idx)})}},[h('span',{class:'plsgp',html:PLP_I})]));
+    else st.appendChild(h('span',{class:'plsl','aria-hidden':'true'}));
+  }
+  vis.forEach(function(x,k){
+    gap(k);
+    var b=h('button',{type:'button',class:'plsdb'+((x.it&&x.it.done)?' on':''),'data-stone':x.s.id,'aria-label':x.s.t+(x.it?' · '+planWhen(x.it):''),onclick:function(e){e.stopPropagation();plPvHide();planStone(pl,x.s)}},[h('span',{class:'plsd'})]);
+    b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')plPvShow(b,pl,x.s,x.it)});
+    b.addEventListener('pointerleave',plPvHide);
+    b.addEventListener('focus',function(){plPvShow(b,pl,x.s,x.it)});
+    b.addEventListener('blur',plPvHide);
+    st.appendChild(b);
+  });
+  gap(vis.length);
+  if(more>0)st.appendChild(h('span',{class:'plmore',text:'+'+more}));
+  st.appendChild(h('button',{type:'button',class:'plss','aria-label':T.plPlan,html:PLN_I,onclick:function(e){e.stopPropagation();plPvHide();planId=pl.id;planView='path';nbRedraw();window.scrollTo(0,0)}}));
+  return st;
+}
+/* bir hayali (ve bağlı satırların bağını) kaldırır; geri alınabilir */
+function plRemove(pl){
+  var i=plList().indexOf(pl);if(i<0)return;
+  var linked=S.items.filter(function(x){return x.pl===pl.id}),keep=linked.map(function(x){return [x,x.pd,x.pa]});
+  plList().splice(i,1);linked.forEach(function(x){delete x.pl;delete x.pd;delete x.pa});
+  if(plPlaceId===pl.id)plPlaceId='';
+  if(planId===pl.id)planId=null;
+  plPvHide();queueSave();nbRedraw();
+  toast(T.plGone,{label:T.undo,fn:function(){plList().splice(Math.min(i,plList().length),0,pl);keep.forEach(function(k){k[0].pl=pl.id;if(k[1])k[0].pd=k[1];if(k[2])k[0].pa=k[2]});queueSave();nbRedraw()}});
+}
+/* hayal kartını altı noktadan tutup sürükle: araya bırak = sırala, çöpe bırak = sil (Zamansız Notlar'daki gibi) */
+function plDragCard(more,card,pl){
+  more.addEventListener('pointerdown',function(e){
+    if(e.button>0)return;
+    var sx=e.clientX,sy=e.clientY,lx=sx,ly=sy,go=false,ghost=null,tip=null,fb=null,over=null,raf=0,ins=null;
+    try{more.setPointerCapture(e.pointerId)}catch(x){}
+    function clearIns(){[].forEach.call(document.querySelectorAll('.plcard.nins-a,.plcard.nins-b'),function(r){r.classList.remove('nins-a','nins-b')})}
+    function tipUp(){
+      if(!tip)return;
+      if(!over){tip.hidden=true;return}
+      tip.hidden=false;tip.classList.add('dng');tip.textContent=T.nbTrash;
+      var w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(window.innerWidth-w-8,lx-w/2))+'px';tip.style.top=Math.max(8,ly-88)+'px';
+    }
+    function pick(){
+      var el=document.elementFromPoint(lx,ly),c=el&&el.closest?el.closest('.ntrash'):null;
+      if(c!==over){if(over)over.classList.remove('over');over=c;if(over)over.classList.add('over')}
+      clearIns();ins=null;
+      if(!over&&card.parentNode){
+        var cards=[].filter.call(card.parentNode.children,function(r){return r!==card&&r.classList.contains('plcard')});
+        if(cards.length){
+          var tg=null,after=false;
+          for(var i=0;i<cards.length;i++){var rc=cards[i].getBoundingClientRect();if(ly<rc.top+rc.height/2){tg=cards[i];break}}
+          if(!tg){tg=cards[cards.length-1];after=true}
+          ins={id:tg.getAttribute('data-plan'),after:after};tg.classList.add(after?'nins-a':'nins-b');
+        }
+      }
+      tipUp();
+    }
+    function loop(){
+      if(!go)return;
+      if(!over){if(ly<110)window.scrollBy(0,-12);else if(ly>window.innerHeight-170)window.scrollBy(0,12)}
+      pick();raf=requestAnimationFrame(loop);
+    }
+    function clean(){
+      more.removeEventListener('pointermove',mv);more.removeEventListener('pointerup',up);more.removeEventListener('pointercancel',cancel);
+      cancelAnimationFrame(raf);
+      if(ghost)ghost.remove();if(tip)tip.remove();if(fb)fb.remove();
+      if(over)over.classList.remove('over');clearIns();
+      card.classList.remove('ndrag');document.body.classList.remove('nbdragging');
+    }
+    function mv(ev){
+      lx=ev.clientX;ly=ev.clientY;
+      if(!go){
+        if(Math.hypot(lx-sx,ly-sy)<8)return;
+        go=true;more._drag=true;plPvHide();
+        ghost=h('div',{class:'nghost',text:(pl.title||guessTitle(pl.text)||T.plUntitled).slice(0,40)});document.body.appendChild(ghost);
+        tip=h('div',{class:'nbtip',hidden:true,'aria-hidden':'true'});document.body.appendChild(tip);
+        fb=h('div',{class:'nbtabs nbfl'},[h('div',{class:'ntrash nbftr','aria-label':T.nbTrash},[h('span',{class:'ico',html:TRASH_I}),h('span',{class:'lb',text:T.nbTrash})])]);document.body.appendChild(fb);
+        card.classList.add('ndrag');document.body.classList.add('nbdragging');loop();
+      }
+      ghost.style.left=Math.min(lx+14,window.innerWidth-200)+'px';ghost.style.top=(ly+26)+'px';
+      pick();
+    }
+    function up(){
+      var isTr=!!over,insv=ins,was=go;
+      clean();
+      if(!was)return;
+      setTimeout(function(){more._drag=false},0);
+      if(isTr){plRemove(pl);return}
+      if(!insv)return;
+      var arr=plList(),before=arr.map(function(x){return x.id}),tg=findPlan(insv.id);
+      if(!tg||tg===pl)return;
+      arr.splice(arr.indexOf(pl),1);
+      arr.splice(arr.indexOf(tg)+(insv.after?1:0),0,pl);
+      if(arr.map(function(x){return x.id}).join()===before.join())return;
+      queueSave();nbRedraw();
+      toast(T.nbOrd,{label:T.undo,fn:function(){
+        var by={};plList().forEach(function(x){by[x.id]=x});
+        var back=before.map(function(id){return by[id]}).filter(Boolean);
+        plList().forEach(function(x){if(before.indexOf(x.id)<0)back.push(x)});
+        S.nb.plans=back;queueSave();nbRedraw();
+      }});
+    }
+    function cancel(){clean();setTimeout(function(){more._drag=false},0)}
+    more.addEventListener('pointermove',mv);more.addEventListener('pointerup',up);more.addEventListener('pointercancel',cancel);
+  });
+}
+function plDreamCard(pl){
+  var ord=stonesOrdered(pl),tk=dkey(today()),placed=ord.filter(function(x){return x.it}),open=!!plDrawer[pl.id];
+  function openIt(){plPvHide();planId=pl.id;planView=(planEmpty(pl)||(!pl.stones.length&&!pl.title.trim()))?'write':'path';nbRedraw();window.scrollTo(0,0)}
+  var card=h('div',{class:'plcard','data-plan':pl.id,onclick:function(e){if(e.target.closest('button'))return;openIt()}});
+  var chev=h('button',{type:'button',class:'plchev','aria-expanded':String(open),'aria-label':T.plNotesToggle,title:T.plNotesToggle,html:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',onclick:function(e){e.stopPropagation();plDrawer[pl.id]=!plDrawer[pl.id];nbRedraw()}});
+  var grip=h('button',{type:'button',class:'nmore plgrip','aria-label':T.nbDrag,title:T.nbDrag,html:GRIP_I});plDragCard(grip,card,pl);
+  card.appendChild(h('div',{class:'plhead'},[grip,h('button',{type:'button',class:'plt',text:pl.title||guessTitle(pl.text)||T.plUntitled,onclick:function(e){e.stopPropagation();openIt()}}),plPlusBtn(pl)]));
+  card.appendChild(plStrip(pl,ord));
+  var far=placed.length?placed.slice().sort(function(a,b){return a.e<b.e?1:(a.e>b.e?-1:0)})[0].it:null;
+  card.appendChild(h('span',{class:'plm2'},[h('span',{text:T.plToday}),h('span',{text:far?planWhen(far):''})]));
+  var next=placed.filter(function(x){return x.e>=tk&&!x.it.done}).sort(function(a,b){return a.e<b.e?-1:(a.e>b.e?1:0)})[0];
+  var line=next?T.plNext+' · '+planWhen(next.it)+' · '+next.s.t:(pl.stones.length?'':(pl.text.trim()?T.plNoStones:T.plBlank));
+  card.appendChild(h('div',{class:'plfoot'},[h('span',{class:'plm3',text:line}),chev]));
+  if(open){
+    var dr=h('div',{class:'pldrawer'});
+    dr.appendChild(h('div',{class:'plsh-l',text:T.plAskT}));
+    if(!pl.nt.length)dr.appendChild(h('p',{class:'plsh-p',text:T.plNoNotes}));
+    pl.nt.slice(0,4).forEach(function(n){dr.appendChild(h('button',{type:'button',class:'plnp',onclick:function(e){e.stopPropagation();openIt()}},[h('span',{class:'plnpt',text:n.t}),h('span',{class:'plnd',text:plNoteDate(n)})]))});
+    if(pl.nt.length>4)dr.appendChild(h('span',{class:'plsh-p',text:'+'+(pl.nt.length-4)}));
+    dr.appendChild(h('button',{type:'button',class:'plnnew',onclick:function(e){e.stopPropagation();plFocusNote=pl.id;planId=pl.id;planView='path';nbRedraw();window.scrollTo(0,0)},html:PLP_I+'<span>'+T.plNoteNew+'</span>'}));
+    card.appendChild(dr);
+  }
+  return card;
+}
+function planListView(){
+  var box=h('div',{class:'plx pllist'}),ps=plAll();
+  box.appendChild(h('p',{class:'plintro',text:T.plIntro}));
+  if(!ps.length)box.appendChild(h('p',{class:'pjempty',text:T.plEmpty}));
+  ps.forEach(function(pl){box.appendChild(plDreamCard(pl))});
+  box.appendChild(h('button',{type:'button',class:'plnew',onclick:newPlan},[h('span',{html:PLP_I}),h('span',{text:T.plNew})]));
+  return box;
+}
+function planBody(){
+  plPvHide();
+  var pl=planId?findPlan(planId):null;if(planId&&!pl)planId=null;
+  if(!pl)return planListView();
+  return planView==='write'?planWrite(pl):planPath(pl);
+}
+function nbFitModes(){
+  var seg=document.querySelector('#page .nbmode');if(!seg)return;
+  var nav=document.querySelector('#page .nav'),cen=nav&&nav.querySelector('.ncenter'),host=cen&&cen.querySelector('.t'),row=document.querySelector('#page .nbmrow');
+  if(!cen||!host)return;
+  if(row){host.appendChild(seg);row.remove()}
+  seg.classList.remove('below');host.style.maxWidth='none';
+  if(seg.scrollWidth>cen.clientWidth+1){
+    var r=h('div',{class:'nbmrow'});nav.parentNode.insertBefore(r,nav.nextSibling);r.appendChild(seg);seg.classList.add('below');
+  }
+}
+
 function pageNb(){
   var tabs=S.nb.tabs;
   if(lkPend&&lkPend.tab!==nbTab)lkPend=null;
   if(nbTab!=='all'&&nbTab!=='every'&&nbTab!=='def'&&nbTab!=='trash'&&!tabs.some(function(t){return t.id===nbTab}))nbTab='all';
   var p=h('div',{class:'nbp'});
-  p.appendChild(h('div',{class:'nav'},[h('div',{class:'nslot l'}),h('div',{class:'ncenter'},[h('div',{class:'t'},[h('div',{class:'title',text:T.nb})])]),h('div',{class:'nslot r'})]));
+  function mkMode(m,l){return h('button',{type:'button',class:'nbm',role:'tab','data-mode':m,'aria-selected':String(nbMode===m),text:l,onclick:function(){if(nbMode!==m){nbMode=m;plPlaceId='';plPvHide();nbRedraw()}}})}
+  if(!PLANS_ON)nbMode='notes';
+  var modeSeg=PLANS_ON?h('div',{class:'title nbmode',role:'tablist','aria-label':T.nb},[mkMode('notes',T.plTabN),mkMode('plans',T.plTabP)]):h('div',{class:'title',text:T.nb});
+  p.appendChild(h('div',{class:'nav'},[h('div',{class:'nslot l'}),h('div',{class:'ncenter'},[h('div',{class:'t'},[modeSeg])]),h('div',{class:'nslot r'})]));
+  if(nbMode==='plans'){p.appendChild(planBody());return p}
   var strip=h('div',{class:'nbtabs'}),trow=h('div',{class:'nbrow'});
   function chip(id,label){return h('button',{type:'button',class:'nbt','data-nbtab':id,'aria-pressed':String(nbTab===id),text:label,onclick:function(){nbRedraw(id)}})}
   var ev=h('button',{type:'button',class:'nbt defc evc','data-nbtab':'every','aria-pressed':String(nbTab==='every'),'aria-label':T.nbEvery,title:T.nbEvery,html:EVERY_I,onclick:function(){nbRedraw('every')}});strip.appendChild(ev);
@@ -6277,7 +6929,7 @@ function sameProj(rp){
   return JSON.stringify(cleanProjects(S.projects)||[])===JSON.stringify(cleanProjects(rp||[])||[]);
 }
 function sameNb(rn){return JSON.stringify(cleanNb(realNb()))===JSON.stringify(cleanNb(rn))}
-function nbCount(n){return n?(n.notes.length+n.tabs.length):0}
+function nbCount(n){return n?(n.notes.length+n.tabs.length+(n.plans?n.plans.length:0)):0}
 function samePins(rp){
   function n(l){return JSON.stringify((l||[]).map(function(i){return [i.id,i.text,i.ti||'',i.d||0]}).sort())}
   return n(S.pins)===n(rp);
@@ -6320,7 +6972,7 @@ function syncOff(){
 /* ---- quiet merge: this device, Drive and the last state both agreed on are compared item by item ---- */
 var BASE_KEY=STORE+'.base',syncBase=null;
 function baseLoad(){if(syncBase)return syncBase;try{var b=JSON.parse(localStorage.getItem(BASE_KEY)||'null');syncBase=(b&&typeof b==='object')?b:{}}catch(e){syncBase={}}return syncBase}
-function baseSet(st){var b={i:hmap(st.items),p:hmap(st.pins),t:hmap(st.tabs),n:hmap(st.notes),j:hmap(st.projects),ds:st.ds||null,sort:st.sort||'manual'};syncBase=b;try{localStorage.setItem(BASE_KEY,JSON.stringify(b))}catch(e){}}
+function baseSet(st){var b={i:hmap(st.items),p:hmap(st.pins),t:hmap(st.tabs),n:hmap(st.notes),pl:hmap(st.plans),j:hmap(st.projects),ds:st.ds||null,sort:st.sort||'manual'};syncBase=b;try{localStorage.setItem(BASE_KEY,JSON.stringify(b))}catch(e){}}
 function stab(o){
   if(o&&typeof o==='object'){
     if(Array.isArray(o))return '['+o.map(stab).join(',')+']';
@@ -6330,10 +6982,10 @@ function stab(o){
 }
 function hsh(x){var str=stab(x),a=2166136261,b=5381;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);a^=c;a=Math.imul(a,16777619);b=(Math.imul(b,33)^c)|0}return (a>>>0).toString(36)+(b>>>0).toString(36)+str.length.toString(36)}
 function hmap(list){var m={};(list||[]).forEach(function(x){m[x.id]=hsh(x)});return m}
-function mkState(items,pins,nb,projects,ds){return {items:items||[],pins:pins||[],tabs:(nb&&nb.tabs)||[],notes:(nb&&nb.notes)||[],sort:(nb&&nb.sort)||'manual',projects:projects||[],ds:ds||null}}
+function mkState(items,pins,nb,projects,ds){return {items:items||[],pins:pins||[],tabs:(nb&&nb.tabs)||[],notes:(nb&&nb.notes)||[],plans:(nb&&nb.plans)||[],sort:(nb&&nb.sort)||'manual',projects:projects||[],ds:ds||null}}
 function localState(){return mkState(clean({items:realItems()})||[],cleanPins(S.pins),cleanNb(realNb()),cleanProjects(S.projects),S.decadeStart)}
 function remoteState(rm){return mkState(rm.items,rm.pins,rm.nb,rm.projects,rm.ds)}
-function stateSig(st){return hsh([hmap(st.items),hmap(st.pins),hmap(st.tabs),hmap(st.notes),hmap(st.projects),st.ds,st.sort])}
+function stateSig(st){return hsh([hmap(st.items),hmap(st.pins),hmap(st.tabs),hmap(st.notes),hmap(st.plans),hmap(st.projects),st.ds,st.sort])}
 function mergeList(L,R,B,lNew){
   var lm={},rm={},hL=hmap(L),hR=hmap(R);
   L.forEach(function(x){lm[x.id]=x});R.forEach(function(x){rm[x.id]=x});
@@ -6364,7 +7016,7 @@ function mergeList(L,R,B,lNew){
 }
 function mergeState(L,R,B,lNew){
   B=B||{};
-  var nb=cleanNb({tabs:mergeList(L.tabs,R.tabs,B.t||{},lNew),notes:mergeList(L.notes,R.notes,B.n||{},lNew),
+  var nb=cleanNb({tabs:mergeList(L.tabs,R.tabs,B.t||{},lNew),notes:mergeList(L.notes,R.notes,B.n||{},lNew),plans:mergeList(L.plans||[],R.plans||[],B.pl||{},lNew),
     sort:B.sort===undefined?(lNew?L.sort:R.sort):(L.sort!==B.sort?L.sort:R.sort)});
   var ds=B.ds===undefined?(lNew?L.ds:(R.ds||L.ds)):(L.ds!==B.ds?L.ds:(R.ds||L.ds));
   return {items:mergeList(L.items,R.items,B.i||{},lNew),pins:mergeList(L.pins,R.pins,B.p||{},lNew),nb:nb,projects:mergeList(L.projects,R.projects,B.j||{},lNew),ds:ds};
@@ -7014,6 +7666,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
+['Satırın tamamından taşıyın','Gün, hafta ve ay sayfalarındaki satırları artık yalnızca kutudan değil, yazının üstünden de tutup taşıyabilirsiniz. Fareyle yazının üstüne basıp sürüklemeniz yeterli; telefonda yazıya bir an basılı tutup sürükleyin. Kısa dokunuş ya da tıklama yine yazmaya geçirir, kaydırma da eskisi gibi çalışır. Satırın içinde yazarken metin seçmek değişmedi; satır düzenlemeye geçmemişken fare imleci yazı imleci yerine ok olarak görünür.'],
 ['Tam ekran takvim','Ay görünümündeki takvimin sağ üst köşesindeki küçük düğme, ayı tam ekran açar. Günlerdeki satırlar daha geniş görünür; satırı basılı tutup başka güne ya da aynı günde başka sıraya sürükleyebilir, çöpe bırakabilirsiniz. Oklarla ya da kaydırarak ay değiştirebilir, bir güne dokunarak o güne gidebilirsiniz. Alttaki Gün / Hafta / Ay çubuğu yerinde durur.'],
 ['Drive kopyasını şifreleyin','İsterseniz Drive’a giden kopya bir parolayla şifrelenir; Google dahil kimse okuyamaz. Ayarlar › Yedek/Senkron › Google Drive bölümünden açılır. Yedek dosyasını da ayrıca parolayla şifreleyebilirsiniz. Ayrıca Ayarlar › Hakkında’ya, verilerin nerede durduğunu anlatan kısa bir “Verileriniz sizde” yazısı eklendi.'],
 ['Sürüklerken hedef adı görünür','Zamansız Notlar’da bir notu sekmeye ya da çöpe sürüklerken, parmağınızın üstünde hedefin adını gösteren bir balon çıkar. Parmak altında kalsa bile hangi kategoriye bıraktığınızı görürsünüz.'],
@@ -7050,6 +7703,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
+['Move a line by grabbing it anywhere','On the day, week and month pages you can now move a line by its text, not just by the box. With a mouse, press on the text and drag; on a phone, press and hold the text for a moment, then drag. A short tap or click still starts typing, and scrolling works as before. Selecting text while you type is unchanged; when a line isn’t being edited, the mouse shows an arrow instead of the text cursor.'],
 ['Full-screen calendar','The small button at the top right of the month calendar opens the month full screen. Day lines show wider; hold a line to drag it to another day, to another spot in the same day, or to the trash. Change months with the arrows or by swiping, and tap a day to jump to it. The Day / Week / Month bar stays at the bottom.'],
 ['Encrypt your Drive copy','If you like, the copy sent to Drive is encrypted with a password, so nobody can read it, Google included. Turn it on in Settings › Backup/Sync › Google Drive. Backup files can be password-protected separately too. Settings › About also got a short “Your data is yours” note on where your data lives.'],
 ['Drop target name while dragging','When you drag a note onto a tab or the Trash in Timeless Notes, a bubble above your finger shows the target\u2019s name. Even with the tab hidden under your finger, you can see where it will land.'],
@@ -7113,7 +7767,7 @@ function openInstall(){
   p.appendChild(ol);
   showSheet(p,true);
 }
-var UPD_IC=[['cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
+var UPD_IC=[['cal','cal','lock','nbd','add','nbd','cld','cal','arch','sy','sy','ent','arch','set','add','rep','pin','rep','rm','rm','bub','rpn','tbl','upd'],['rep','arch','img','nbd','set','trash',null]];
 function upIc(k){
   var G=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
   return {add:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v6M9 11h6"/></svg>',pin:NOTE,sy:SYNC_I,dec:DEC_I,ent:ENT_I,rm:ALARM_I,bub:ALARM_I,rpn:REP_I,rep:REP_I,arch:ARCH_I,img:IMG_I,nbd:NB_I,trash:TRASH_I,cal:CAL_I,cld:wxIcon('part',20),
@@ -7557,6 +8211,43 @@ function attachDrag(btn,row){
   btn.addEventListener('pointerup',function(){if(drag)finishDrag(true);else{clearTimeout(holdTimer);pending=null}});
   btn.addEventListener('pointercancel',function(){if(drag)finishDrag(false);else{clearTimeout(holdTimer);pending=null}});
   btn.addEventListener('touchmove',function(e){if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+}
+/* satırın tamamından tutup taşı: yazı alanı ve etiketler de tutamaç olur.
+   Satır düzenleme modunda değilken: fare 6px sürükleyince, dokunma ~0,3 sn basılı tutunca başlar;
+   kısa dokunuş/tıklama yine yazmaya geçirir, düzenlerken seçim bozulmaz. */
+function attachRowDrag(row){
+  row.addEventListener('contextmenu',function(e){if((pending&&pending.row===row)||(drag&&drag.row===row))e.preventDefault()});
+  row.addEventListener('click',function(e){if(suppressClick){e.stopImmediatePropagation();e.preventDefault()}},true);
+  row.addEventListener('touchend',function(e){if((drag&&drag.row===row)||Date.now()-lastDragEnd<400){if(e.cancelable)e.preventDefault()}},{passive:false});
+  row.addEventListener('touchmove',function(e){if(drag&&drag.row===row&&e.cancelable)e.preventDefault()},{passive:false});
+  row.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(!row.dataset.id||row.classList.contains('open')||drag)return;
+    var t=e.target;
+    if(t.closest&&t.closest('button,a,.ibx,.acts'))return;
+    var pid=e.pointerId,mouse=e.pointerType==='mouse';
+    pending={btn:row,row:row,id:row.dataset.id,x:e.clientX,y:e.clientY,mouse:mouse};
+    var me=pending;
+    clearTimeout(holdTimer);
+    function begin(x,y){
+      var a=document.activeElement;if(a&&a!==document.body&&a.blur)try{a.blur()}catch(x1){}
+      try{var sel=window.getSelection();if(sel)sel.removeAllRanges()}catch(x2){}
+      beginDrag(x,y);
+    }
+    function off(){document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cx,true)}
+    function mv(ev){
+      if(ev.pointerId!==pid)return;
+      if(drag){drag.x=ev.clientX;drag.y=ev.clientY;updateDrag();return}
+      if(pending!==me)return off();
+      var dx=ev.clientX-me.x,dy=ev.clientY-me.y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(mouse){if(dist>6)begin(ev.clientX,ev.clientY)}
+      else if(dist>10){clearTimeout(holdTimer);pending=null;off()}
+    }
+    function up(ev){if(ev.pointerId!==pid)return;off();if(drag)finishDrag(true);else{clearTimeout(holdTimer);if(pending===me)pending=null}}
+    function cx(ev){if(ev.pointerId!==pid)return;off();if(drag)finishDrag(false);else{clearTimeout(holdTimer);if(pending===me)pending=null}}
+    document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cx,true);
+    if(!mouse)holdTimer=setTimeout(function(){if(pending===me&&!drag)begin(me.x,me.y)},320);
+  });
 }
 function beginDrag(x,y){
   var it=pending?findItem(pending.id):null;
@@ -8501,7 +9192,8 @@ document.addEventListener('visibilitychange',function(){
   if(SYNC_OK&&S.syncOn&&Date.now()-lastAuto>30000)syncNow(true,true);
   wxFetch(false);
 });
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitAll();fitTitle()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitAll();fitTitle();if(view==='nb')nbFitModes()});
+window.addEventListener('resize',function(){if(view==='nb')nbFitModes()});
 window.addEventListener('resize',function(){fitAll();fitTitle()});
 
 if(!S.seeded){S.seeded=true;persist()}
