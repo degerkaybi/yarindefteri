@@ -467,6 +467,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 .quiet.dz-over,.qempty.dz-over{background:var(--chip);border-radius:10px}
 .float{margin-bottom:18px}
 .float .lines{background-image:none;min-height:0}
+.qrow .qtext:not(.qedit){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .qrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto auto 34px;align-items:start;min-height:30px}
 .qrow .cb{height:30px}
 .qrow .cb svg{width:16px;height:16px}
@@ -3315,7 +3316,7 @@ function quiet(layer,always){
     row.appendChild(pjBtn(it));
     row.appendChild(noteBtn(row));
     row.appendChild(h('button',{class:'more'+(it.pt&&findProject(it.pj)?' sub':''),type:'button','aria-label':T.more,html:DOTS,onclick:function(){openSheet(it)}}));
-    box.appendChild(row);
+    attachRowDrag(row);box.appendChild(row);
   });
   var hc=hidChip();
   if(always){var ft=h('div',{class:'qfoot'},[qAdd(layer,key,false)]);if(hc)ft.appendChild(hc);box.appendChild(ft)}
@@ -7666,7 +7667,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Satırın tamamından taşıyın','Gün, hafta ve ay sayfalarındaki satırları artık yalnızca kutudan değil, yazının üstünden de tutup taşıyabilirsiniz. Fareyle yazının üstüne basıp sürüklemeniz yeterli; telefonda yazıya bir an basılı tutup sürükleyin. Kısa dokunuş ya da tıklama yine yazmaya geçirir, kaydırma da eskisi gibi çalışır. Satırın içinde yazarken metin seçmek değişmedi; satır düzenlemeye geçmemişken fare imleci yazı imleci yerine ok olarak görünür.'],
+['Satırın tamamından taşıyın','Gün, hafta ve ay sayfalarındaki satırları (günün içindeki “Bu hafta içinde” ve “Bu ay içinde” satırları dahil) artık yalnızca kutudan değil, yazının üstünden de tutup taşıyabilirsiniz. Fareyle yazının üstüne basıp sürüklemeniz yeterli; telefonda yazıya bir an basılı tutup sürükleyin. Kısa dokunuş ya da tıklama yine yazmaya geçirir, kaydırma da eskisi gibi çalışır. Satırın içinde yazarken metin seçmek değişmedi; satır düzenlemeye geçmemişken fare imleci yazı imleci yerine ok olarak görünür.'],
 ['Tam ekran takvim','Ay görünümündeki takvimin sağ üst köşesindeki küçük düğme, ayı tam ekran açar. Günlerdeki satırlar daha geniş görünür; satırı basılı tutup başka güne ya da aynı günde başka sıraya sürükleyebilir, çöpe bırakabilirsiniz. Oklarla ya da kaydırarak ay değiştirebilir, bir güne dokunarak o güne gidebilirsiniz. Alttaki Gün / Hafta / Ay çubuğu yerinde durur.'],
 ['Drive kopyasını şifreleyin','İsterseniz Drive’a giden kopya bir parolayla şifrelenir; Google dahil kimse okuyamaz. Ayarlar › Yedek/Senkron › Google Drive bölümünden açılır. Yedek dosyasını da ayrıca parolayla şifreleyebilirsiniz. Ayrıca Ayarlar › Hakkında’ya, verilerin nerede durduğunu anlatan kısa bir “Verileriniz sizde” yazısı eklendi.'],
 ['Sürüklerken hedef adı görünür','Zamansız Notlar’da bir notu sekmeye ya da çöpe sürüklerken, parmağınızın üstünde hedefin adını gösteren bir balon çıkar. Parmak altında kalsa bile hangi kategoriye bıraktığınızı görürsünüz.'],
@@ -7703,7 +7704,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Move a line by grabbing it anywhere','On the day, week and month pages you can now move a line by its text, not just by the box. With a mouse, press on the text and drag; on a phone, press and hold the text for a moment, then drag. A short tap or click still starts typing, and scrolling works as before. Selecting text while you type is unchanged; when a line isn’t being edited, the mouse shows an arrow instead of the text cursor.'],
+['Move a line by grabbing it anywhere','On the day, week and month pages (including the “This week” and “This month” lines shown inside a day) you can now move a line by its text, not just by the box. With a mouse, press on the text and drag; on a phone, press and hold the text for a moment, then drag. A short tap or click still starts typing, and scrolling works as before. Selecting text while you type is unchanged; when a line isn’t being edited, the mouse shows an arrow instead of the text cursor.'],
 ['Full-screen calendar','The small button at the top right of the month calendar opens the month full screen. Day lines show wider; hold a line to drag it to another day, to another spot in the same day, or to the trash. Change months with the arrows or by swiping, and tap a day to jump to it. The Day / Week / Month bar stays at the bottom.'],
 ['Encrypt your Drive copy','If you like, the copy sent to Drive is encrypted with a password, so nobody can read it, Google included. Turn it on in Settings › Backup/Sync › Google Drive. Backup files can be password-protected separately too. Settings › About also got a short “Your data is yours” note on where your data lives.'],
 ['Drop target name while dragging','When you drag a note onto a tab or the Trash in Timeless Notes, a bubble above your finger shows the target\u2019s name. Even with the tab hidden under your finger, you can see where it will land.'],
@@ -8224,7 +8225,7 @@ function attachRowDrag(row){
     if(e.pointerType==='mouse'&&e.button!==0)return;
     if(!row.dataset.id||row.classList.contains('open')||drag)return;
     var t=e.target;
-    if(t.closest&&t.closest('button,a,.ibx,.acts'))return;
+    if(t.closest&&t.closest('button,a,.ibx,.acts,.qedit'))return;
     var pid=e.pointerId,mouse=e.pointerType==='mouse';
     pending={btn:row,row:row,id:row.dataset.id,x:e.clientX,y:e.clientY,mouse:mouse};
     var me=pending;
