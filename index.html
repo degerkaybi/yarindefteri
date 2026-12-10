@@ -545,6 +545,8 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .ibl.on{color:var(--ink-faint);text-decoration:line-through;text-decoration-thickness:1.4px}
 .view{position:absolute;left:0;right:0;top:0;height:var(--row);padding:0 0 0 6px;font-family:var(--hand);font-size:calc(var(--row)*.76*var(--hs));line-height:var(--row);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .row.open .view{display:none}
+.row.isproj:not(.done) .view,.row.isproj.open:not(.done) textarea,.qrow.isproj:not(.done) .qtext{color:var(--pj);-webkit-text-fill-color:var(--pj)}
+.pjbtn.fp{color:var(--pj)}
 .done .view{color:var(--ink-faint);text-decoration:line-through;text-decoration-thickness:1.5px}
 .done.open textarea{color:var(--ink-soft);-webkit-text-fill-color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1.5px}
 .pjbtn{height:var(--row,30px);width:26px;display:grid;place-items:center;color:var(--blue)}
@@ -3182,7 +3184,7 @@ function makeRow(box,it,o){
     ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}))}};
   var tw=h('div',{class:'tw'},[ta,vwEl]);
   tpkBind(ta);attachRowDrag(row);
-  row.appendChild(checkBtn(row));row.appendChild(tw);row.appendChild(nd);var lb=linkBtn(it?it.text:'');row._lb=lb;row.appendChild(h('div',{class:'acts'},[lb,pjBtn(it),noteBtn(row),more]));
+  row.appendChild(checkBtn(row));row.appendChild(tw);row.appendChild(nd);var lb=linkBtn(it?it.text:'');row._lb=lb;var pjb=pjBtn(it);if(!pjb.hidden)row.classList.add('isproj');row.appendChild(h('div',{class:'acts'},[lb,pjb,noteBtn(row),more]));
   ta.addEventListener('focus',function(){
     clearTimeout(row._ct);
     var cur=row.dataset.id?findItem(row.dataset.id):null;
@@ -3358,7 +3360,8 @@ function quiet(layer,always){
     var qpl=(PLANS_ON&&it.pl)?findPlan(it.pl):null;if(qpl)qnd.appendChild(planTag(qpl));
     row.appendChild(qnd);
     row.appendChild(qlb);
-    row.appendChild(pjBtn(it));
+    var qpb=pjBtn(it);if(!qpb.hidden)row.classList.add('isproj');
+    row.appendChild(qpb);
     row.appendChild(noteBtn(row));
     row.appendChild(h('button',{class:'more'+(it.pt&&findProject(it.pj)?' sub':''),type:'button','aria-label':T.more,html:DOTS,onclick:function(){openSheet(it)}}));
     attachRowDrag(row);box.appendChild(row);
@@ -7881,7 +7884,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Projeler geri geldi, başlıklarla','Zamansız Notlar sayfasının üstündeki “Zamansız Notlar | Projeler” geçişinden projelerinizi bantlar hâlinde görebilirsiniz. Proje sayfasının altındaki “Başlık ekleyin” ile maddelerinizi gruplayabilirsiniz (örneğin Araştırma, Tasarım, İçerik). Başlığın yanındaki noktalardan tutup taşıyabilir, başlığın altına Enter ile yeni madde ekleyebilirsiniz. Başlıklar ilerleme çubuğuna sayılmaz. Maddelerin altına alt madde de ekleyebilirsiniz: satıra dokununca beliren ok düğmesine basın ya da klavyede Tab’a basın. Ana maddeyi taşıyınca alt maddeleri de birlikte gelir. Proje adı artık turuncu “Proje” sekmesinin içinde yazılıyor. Projeleri listede tutup sürükleyerek sıralayabilir, projeleri arşivleyebilir (proje sayfasının altında “Projeyi arşivleyin”), arşivden geri çıkarabilir, projelere görsel ekleyebilir, günlere atanan projeleri satırdaki klasör simgesinden tanıyabilir ve atadığınız tarihi listeden kaldırabilirsiniz.'],
+['Projeler geri geldi, başlıklarla','Zamansız Notlar sayfasının üstündeki “Zamansız Notlar | Projeler” geçişinden projelerinizi bantlar hâlinde görebilirsiniz. Proje sayfasının altındaki “Başlık ekleyin” ile maddelerinizi gruplayabilirsiniz (örneğin Araştırma, Tasarım, İçerik). Başlığın yanındaki noktalardan tutup taşıyabilir, başlığın altına Enter ile yeni madde ekleyebilirsiniz. Başlıklar ilerleme çubuğuna sayılmaz. Maddelerin altına alt madde de ekleyebilirsiniz: satıra dokununca beliren ok düğmesine basın ya da klavyede Tab’a basın. Ana maddeyi taşıyınca alt maddeleri de birlikte gelir. Proje adı artık turuncu “Proje” sekmesinin içinde yazılıyor. Güne, haftaya ya da aya atanan projeler satırda turuncu yazıyla ve turuncu klasör simgesiyle görünür. Projeleri listede tutup sürükleyerek sıralayabilir, projeleri arşivleyebilir (proje sayfasının altında “Projeyi arşivleyin”), arşivden geri çıkarabilir, projelere görsel ekleyebilir, günlere atanan projeleri satırdaki klasör simgesinden tanıyabilir ve atadığınız tarihi listeden kaldırabilirsiniz.'],
 ['Geri bildirim gönderin','Ayarlar’ın en üstünde artık “Güncellemeler” ve “Geri bildirim gönderin” yan yana duruyor. Önerinizi ya da gördüğünüz bir hatayı yazın; “Gönderin”e basmanız yeterli; mesajınız doğrudan bana ulaşır, kimlik ya da e-posta bilgisi toplanmaz.'],
 ['Satırın tamamından taşıyın','Gün, hafta ve ay sayfalarındaki satırları (günün içindeki “Bu hafta içinde” ve “Bu ay içinde” satırları dahil) artık yalnızca kutudan değil, yazının üstünden de tutup taşıyabilirsiniz. Fareyle yazının üstüne basıp sürüklemeniz yeterli; telefonda yazıya bir an basılı tutup sürükleyin. Kısa dokunuş ya da tıklama yine yazmaya geçirir, kaydırma da eskisi gibi çalışır. Telefonda yazı üstüne uzun basmak her zaman satırı taşır (yazarken de); kelime seçmek için kelimeye çift dokunun. Satırın içinde yazarken metin seçmek değişmedi; satır düzenlemeye geçmemişken fare imleci yazı imleci yerine ok olarak görünür.'],
 ['Tam ekran takvim','Ay görünümündeki takvimin sağ üst köşesindeki küçük düğme, ayı tam ekran açar. Günlerdeki satırlar daha geniş görünür; satırı basılı tutup başka güne ya da aynı günde başka sıraya sürükleyebilir, çöpe bırakabilirsiniz. Oklarla ya da kaydırarak ay değiştirebilir, bir güne dokunarak o güne gidebilirsiniz. Alttaki Gün / Hafta / Ay çubuğu yerinde durur.'],
@@ -7920,7 +7923,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Projects are back, with headings','Switch between “Timeless Notes | Projects” at the top of the Timeless Notes page to see your projects as bands. Use “Add heading” at the bottom of a project page to group its lines (for example Research, Design, Content). Drag a heading by its dots, and press Enter under it to add a line. Headings are not counted in the progress bar. You can also add sub-items under a line: tap the arrow button that appears on the line, or press Tab on a keyboard. Moving a line takes its sub-items along. The project name now sits inside the orange “Project” tab. You can reorder projects by dragging them in the list, archive projects (“Archive project” at the bottom of a project page) and restore them, add images to projects, spot scheduled projects by the folder icon on the line, and remove a project’s date from the list.'],
+['Projects are back, with headings','Switch between “Timeless Notes | Projects” at the top of the Timeless Notes page to see your projects as bands. Use “Add heading” at the bottom of a project page to group its lines (for example Research, Design, Content). Drag a heading by its dots, and press Enter under it to add a line. Headings are not counted in the progress bar. You can also add sub-items under a line: tap the arrow button that appears on the line, or press Tab on a keyboard. Moving a line takes its sub-items along. The project name now sits inside the orange “Project” tab. Projects scheduled on a day, week or month show in orange with an orange folder icon. You can reorder projects by dragging them in the list, archive projects (“Archive project” at the bottom of a project page) and restore them, add images to projects, spot scheduled projects by the folder icon on the line, and remove a project’s date from the list.'],
 ['Send feedback','“Updates” and “Send feedback” now sit side by side at the top of Settings. Write a suggestion or a bug; just press Send and your message reaches me directly; no identity or email is collected.'],
 ['Move a line by grabbing it anywhere','On the day, week and month pages (including the “This week” and “This month” lines shown inside a day) you can now move a line by its text, not just by the box. With a mouse, press on the text and drag; on a phone, press and hold the text for a moment, then drag. A short tap or click still starts typing, and scrolling works as before. On a phone, a long press on the text always moves the line (even while typing); to select a word, double-tap it. Selecting text while you type is unchanged; when a line isn’t being edited, the mouse shows an arrow instead of the text cursor.'],
 ['Full-screen calendar','The small button at the top right of the month calendar opens the month full screen. Day lines show wider; hold a line to drag it to another day, to another spot in the same day, or to the trash. Change months with the arrows or by swiping, and tap a day to jump to it. The Day / Week / Month bar stays at the bottom.'],
