@@ -523,6 +523,7 @@ body.nbdragging .nbtabs .nbt[data-nbtab]{box-shadow:inset 0 0 0 1.5px var(--blue
 }
 .lines.margin .row.open{background:var(--sheet);box-shadow:inset 0 -1px 0 var(--rule);margin:0 -10px 0 -4px;padding:0 10px 0 4px}
 .row:not(.open) textarea{height:var(--row)!important;-webkit-touch-callout:none;cursor:default}
+body.rowhold .row textarea,body.rowhold .qrow .qtext,body.dragging-now .row textarea{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .row.open textarea{color:var(--ink);-webkit-text-fill-color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
 .float .row textarea::placeholder,.mprev .row textarea::placeholder{font:italic 400 calc(12.5px*var(--zm))/var(--row) var(--sans);letter-spacing:.01em}
 .row textarea::placeholder{color:var(--ink-soft);-webkit-text-fill-color:var(--ink-soft);opacity:.6}
@@ -8213,6 +8214,8 @@ function attachDrag(btn,row){
   btn.addEventListener('pointercancel',function(){if(drag)finishDrag(false);else{clearTimeout(holdTimer);pending=null}});
   btn.addEventListener('touchmove',function(e){if(drag&&e.cancelable)e.preventDefault()},{passive:false});
 }
+document.addEventListener('selectstart',function(e){var c=document.body.classList;if(c.contains('rowhold')||c.contains('dragging-now'))e.preventDefault()},true);
+document.addEventListener('contextmenu',function(e){var c=document.body.classList;if((c.contains('rowhold')||c.contains('dragging-now'))&&e.target.closest&&e.target.closest('.row,.qrow,.ghost'))e.preventDefault()},true);
 /* satırın tamamından tutup taşı: yazı alanı ve etiketler de tutamaç olur.
    Satır düzenleme modunda değilken: fare 6px sürükleyince, dokunma ~0,3 sn basılı tutunca başlar;
    kısa dokunuş/tıklama yine yazmaya geçirir, düzenlerken seçim bozulmaz. */
@@ -8235,7 +8238,7 @@ function attachRowDrag(row){
       try{var sel=window.getSelection();if(sel)sel.removeAllRanges()}catch(x2){}
       beginDrag(x,y);
     }
-    function off(){document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cx,true)}
+    function off(){document.body.classList.remove('rowhold');document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cx,true)}
     function mv(ev){
       if(ev.pointerId!==pid)return;
       if(drag){drag.x=ev.clientX;drag.y=ev.clientY;updateDrag();return}
@@ -8247,7 +8250,7 @@ function attachRowDrag(row){
     function up(ev){if(ev.pointerId!==pid)return;off();if(drag)finishDrag(true);else{clearTimeout(holdTimer);if(pending===me)pending=null}}
     function cx(ev){if(ev.pointerId!==pid)return;off();if(drag)finishDrag(false);else{clearTimeout(holdTimer);if(pending===me)pending=null}}
     document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cx,true);
-    if(!mouse)holdTimer=setTimeout(function(){if(pending===me&&!drag)begin(me.x,me.y)},320);
+    if(!mouse){document.body.classList.add('rowhold');holdTimer=setTimeout(function(){if(pending===me&&!drag)begin(me.x,me.y)},320)}
   });
 }
 function beginDrag(x,y){
