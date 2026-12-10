@@ -8215,6 +8215,12 @@ function attachDrag(btn,row){
   btn.addEventListener('pointercancel',function(){if(drag)finishDrag(false);else{clearTimeout(holdTimer);pending=null}});
   btn.addEventListener('touchmove',function(e){if(drag&&e.cancelable)e.preventDefault()},{passive:false});
 }
+/* telefon yine de bir seçim başlatırsa (kelime seçici) hemen kaldır */
+document.addEventListener('selectionchange',function(){
+  var c=document.body.classList;if(!c.contains('rowhold')&&!c.contains('dragging-now'))return;
+  try{var sel=window.getSelection();if(sel&&!sel.isCollapsed)sel.removeAllRanges()}catch(e){}
+  var a=document.activeElement;if(a&&a.tagName==='TEXTAREA'&&a.closest&&a.closest('.row')&&c.contains('dragging-now'))try{a.blur()}catch(e2){}
+});
 document.addEventListener('selectstart',function(e){var c=document.body.classList;if(c.contains('rowhold')||c.contains('dragging-now'))e.preventDefault()},true);
 document.addEventListener('contextmenu',function(e){var c=document.body.classList;if((c.contains('rowhold')||c.contains('dragging-now'))&&e.target.closest&&e.target.closest('.row,.qrow,.ghost'))e.preventDefault()},true);
 /* satırın tamamından tutup taşı: yazı alanı ve etiketler de tutamaç olur.
@@ -8252,14 +8258,14 @@ function attachRowDrag(row){
     pending={btn:row,row:row,id:row.dataset.id,x:e.clientX,y:e.clientY,mouse:mouse};
     var me=pending;
     clearTimeout(holdTimer);
-    var rta=row.querySelector('textarea');
+    var rta=row.querySelector('textarea'),rtaDis=!!(rta&&rta.disabled);
     function begin(x,y){
-      if(rta&&!mouse)rta.style.pointerEvents='none';
+      if(rta&&!mouse){rta.style.pointerEvents='none';rta.disabled=true}
       var a=document.activeElement;if(a&&a!==document.body&&a.blur)try{a.blur()}catch(x1){}
       try{var sel=window.getSelection();if(sel)sel.removeAllRanges()}catch(x2){}
       beginDrag(x,y);
     }
-    function off(){if(rta)rta.style.pointerEvents='';document.body.classList.remove('rowhold');document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cx,true)}
+    function off(){if(rta){rta.style.pointerEvents='';rta.disabled=rtaDis}document.body.classList.remove('rowhold');document.removeEventListener('pointermove',mv,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cx,true)}
     function mv(ev){
       if(ev.pointerId!==pid)return;
       if(drag){drag.x=ev.clientX;drag.y=ev.clientY;updateDrag();return}
@@ -8271,7 +8277,7 @@ function attachRowDrag(row){
     function up(ev){if(ev.pointerId!==pid)return;off();if(drag)finishDrag(true);else{clearTimeout(holdTimer);if(pending===me)pending=null}}
     function cx(ev){if(ev.pointerId!==pid)return;off();if(drag)finishDrag(false);else{clearTimeout(holdTimer);if(pending===me)pending=null}}
     document.addEventListener('pointermove',mv,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cx,true);
-    if(!mouse){document.body.classList.add('rowhold');holdTimer=setTimeout(function(){if(pending===me&&!drag)begin(me.x,me.y)},320)}
+    if(!mouse){document.body.classList.add('rowhold');holdTimer=setTimeout(function(){if(pending===me&&!drag)begin(me.x,me.y)},280)}
   });
 }
 function beginDrag(x,y){
