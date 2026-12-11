@@ -113,10 +113,16 @@ h1{margin:0;font-weight:inherit}
 .pinwrap.inl .pinpill .pph svg{width:15px;height:15px;display:block}
 .pinwrap.inl .pinpill{cursor:pointer}
 .pinwrap.inl .pin{width:min(78%,440px);left:calc((100% - min(78%,440px))/2)}
+@media (min-width:700px){
+  .pinwrap.inl .pstack{height:250px}
+  .pinwrap.inl .pin{width:228px;left:calc((100% - 228px)/2);padding-left:12px;padding-right:12px}
+  .pinwrap.inl .pin .pact .pi{padding:8px 3px}
+  .pinwrap.inl .pin .pact button{padding:10px 3px}
+}
 .pinwrap.inl .pinpill{gap:6px}
 .pinwrap.inl .pinbar .xbtn{box-shadow:none;background:var(--chip);color:var(--ink-soft)}
 @media (max-width:350px){.pinwrap.inl .pinpill .pll{display:none}.pinwrap.inl .pinbar{gap:4px}.pinwrap.inl .pinbar .pinpill{padding:9px 10px}}
-.pdrawer{margin:6px 0 4px;padding:6px 14px 0;border-radius:18px;background:none;border:1px dashed var(--rule-strong)}
+.pdrawer{margin:6px 0 4px;padding:6px 14px 0;border-radius:18px;background:none;border:0}
 .pdclosed{margin:8px 0 2px}
 .pdh{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:999px;background:rgba(240,206,92,.10);border:1px dashed rgba(240,206,92,.38);color:var(--ink-soft);font:600 13px/1 var(--sans)}
 .pdh .pdn{background:rgba(240,206,92,.22);color:var(--ink);border-radius:999px;padding:3px 8px;font-size:12px}
