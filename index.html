@@ -1202,6 +1202,8 @@ html.pinpre body>#pinLock{visibility:visible}
 
 .pjghost{position:fixed;z-index:90;pointer-events:none;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--sheet);box-shadow:0 8px 22px rgba(0,0,0,.28),0 0 0 1px var(--rule-strong);font:400 calc(19px*var(--hs))/1.2 var(--hand);color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pjar.pjarp.dragging{opacity:.35}
+.pjarcbox .pjar.pjins{box-shadow:0 -3px 0 0 var(--pj)}
+.pjarcbox.pjinsend{box-shadow:0 3px 0 0 var(--pj)}
 .pjlist.pjhot{outline:1.5px dashed var(--pj);outline-offset:4px;border-radius:12px}
 .pjlist .pjrow.pjins{box-shadow:0 -3px 0 0 var(--pj)}
 .pjlist.pjinsend{box-shadow:0 3px 0 0 var(--pj)}
@@ -7231,15 +7233,19 @@ function pjRowDrag(row,list,redraw){
 function pjArcDrag(row,pj,list,redraw){
   var st=null;
   function actRows(){return [].slice.call(list.children).filter(function(r){return r._pj})}
+  function arcRows(){return [].slice.call(document.querySelectorAll('.pjarcbox .pjarp')).filter(function(r){return r._pj})}
+  function arcSlot(y){var rs=arcRows().filter(function(r){return r!==row}),n=0;rs.forEach(function(r){var q=r.getBoundingClientRect();if(q.top+q.height/2<y)n++});return {n:n,rows:rs}}
   function slotAt(y){var rs=actRows(),n=0;rs.forEach(function(r){var q=r.getBoundingClientRect();if(q.top+q.height/2<y)n++});return {n:n,rows:rs}}
   function mark(){
     if(!st)return;
     var q=list.getBoundingClientRect(),lb=document.querySelector('.pjwrap .pjnew'),nb=lb?lb.getBoundingClientRect().bottom:q.bottom;
     st.over=st.y<nb+4;
     list.classList.toggle('pjhot',st.over);
-    actRows().forEach(function(r){r.classList.remove('pjins')});
+    actRows().concat(arcRows()).forEach(function(r){r.classList.remove('pjins')});
+    var abx=document.querySelector('.pjarcbox');if(abx)abx.classList.remove('pjinsend');
     if(st.over){var sl=slotAt(st.y);var t=sl.rows[sl.n];if(t)t.classList.add('pjins');else list.classList.add('pjinsend')}
     if(!st.over||slotAt(st.y).rows[slotAt(st.y).n])list.classList.remove('pjinsend');
+    if(!st.over){var as=arcSlot(st.y),at2=as.rows[as.n];if(at2)at2.classList.add('pjins');else if(abx)abx.classList.add('pjinsend')}
   }
   function mv(e){
     if(!st||e.pointerId!==st.id)return;
@@ -7253,9 +7259,23 @@ function pjArcDrag(row,pj,list,redraw){
     var m=st;st=null;clearTimeout(m.timer);
     if(!m.on)return;
     off();m.ghost.remove();row.classList.remove('dragging');document.body.classList.remove('dragging-now');
-    list.classList.remove('pjhot');list.classList.remove('pjinsend');actRows().forEach(function(r){r.classList.remove('pjins')});
+    list.classList.remove('pjhot');list.classList.remove('pjinsend');actRows().concat(arcRows()).forEach(function(r){r.classList.remove('pjins')});
+    var abx2=document.querySelector('.pjarcbox');if(abx2)abx2.classList.remove('pjinsend');
     pjDragLast=Date.now();
-    if(!commit||!m.over)return;
+    if(!commit)return;
+    if(!m.over){
+      /* dropped among the archived ones: only the order changes */
+      var as=arcSlot(m.y),tg2=as.rows[as.n]?as.rows[as.n]._pj:null,i0=S.projects.indexOf(pj);
+      if(i0<0)return;
+      var before=S.projects.slice();
+      S.projects.splice(i0,1);
+      var at3=tg2?S.projects.indexOf(tg2):-1;
+      if(at3<0){var lastA=as.rows.length?as.rows[as.rows.length-1]._pj:null,li2=lastA?S.projects.indexOf(lastA):-1;at3=li2>=0?li2+1:S.projects.length}
+      S.projects.splice(at3,0,pj);
+      var same=before.every(function(p,k){return p===S.projects[k]});
+      if(same)return;
+      queueSave();render();redraw();return;
+    }
     var sl=slotAt(m.y),tgt=sl.rows[sl.n]?sl.rows[sl.n]._pj:null;
     var i=S.projects.indexOf(pj);if(i>=0)S.projects.splice(i,1);
     delete pj.ar;
@@ -7338,7 +7358,7 @@ function pjListEl(redraw){
         h('button',{class:'pt',type:'button',text:pj.title.trim()||T.pjUntitled,onclick:function(){leaveSheet();openProject(pj.id)}}),
         h('button',{type:'button','aria-label':T.pjUnarc,title:T.pjUnarc,text:'\u21a9',onclick:function(){delete pj.ar;queueSave();render();redraw()}})
       ]));
-      pjArcDrag(arow,pj,list,redraw);
+      arow._pj=pj;pjArcDrag(arow,pj,list,redraw);
     });
     wrap.appendChild(box);
   }
