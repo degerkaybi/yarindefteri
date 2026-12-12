@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışsın diye: önce ağdan dener, olmazsa kayıtlı kopyayı açar. */
-var CACHE = 'defter-v4';
+var CACHE = 'defter-v5';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -12,6 +12,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (/\.mp4$/i.test(new URL(req.url).pathname) || req.headers.has('range')) return;
   e.respondWith(fetch(req).then(function (res) {
     var copy = res.clone();
     caches.open(CACHE).then(function (c) { c.put(req, copy); });
