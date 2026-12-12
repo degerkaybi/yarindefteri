@@ -128,9 +128,13 @@ h1{margin:0;font-weight:inherit}
 .jrmenu[hidden]{display:none}
 .jrmenu .lksm{margin:0}
 .jrmenu .sbtn{text-align:center}
+.jrrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jrmb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;line-height:1.2;font-size:12.5px;min-width:0}
+.jrmb svg{width:20px;height:20px;flex:none}
+.jrmenu>.jrmb{flex-direction:row;gap:8px;font-size:inherit}
 @keyframes jrsl{from{opacity:.4;transform:translateX(34px)}to{opacity:1;transform:none}}@keyframes jrsr{from{opacity:.4;transform:translateX(-34px)}to{opacity:1;transform:none}}
 .backdrop.center .panel.jrpanel.sl{animation:jrsl .2s ease}.backdrop.center .panel.jrpanel.sr{animation:jrsr .2s ease}
-@media (max-width:350px){.jrbtn{width:30px}.pinbtn{width:31px}}
+@media (max-width:350px){.jrrow{gap:6px}.jrmb{font-size:11.5px;padding:10px 2px}.jrbtn{width:30px}.pinbtn{width:31px}}
 
 .pinwrap.pdk{--pin:#3a3b41;--pin-ink:#ebe5cd;--pin-scroll:rgba(235,229,205,.3)}
 .pinwrap.pdk .pthead{border-bottom-color:rgba(235,229,205,.2)}
@@ -4666,6 +4670,8 @@ document.addEventListener('keydown',function(e){
 /* ---------- Günlük: a writing-first page for one day; optionally encrypted; opened from the day view and from month days ---------- */
 var JR_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3.5" width="12" height="17" rx="2.2"/><path d="M3.8 8h3.4M3.8 12h3.4M3.8 16h3.4"/><path d="M10.6 8.5h5M10.6 12h5M10.6 15.5h3"/></svg>';
 var JRLK_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.4"/><path d="M8.2 11V8.2a3.8 3.8 0 0 1 7.6 0V11"/></svg>';
+var JRKEY_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="3.8"/><path d="M10.7 12.8L19.5 4M16 8l2.8 2.8M13.6 10.4l2 2"/></svg>';
+var JRUNL_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.4"/><path d="M8.2 11V8.2a3.8 3.8 0 0 1 7.3-1.5"/></svg>';
 var jrCur=null,jrBtnEl=h('button',{class:'gear jrbtn',id:'jrBtn',type:'button',html:JR_I,onclick:function(){openJournal(dkey(anchor))}});
 function jrNavBtn(){
   jrBtnEl.setAttribute('aria-label',T.jrTi);jrBtnEl.title=T.jrTi;
@@ -4706,14 +4712,15 @@ function openJournal(key,dir){
   var menu=null;
   if(!locked&&lkOK()){
     menu=h('div',{class:'jrmenu',hidden:true});
-    function mbtn(t,fn){return h('button',{type:'button',class:'sbtn',text:t,onclick:fn})}
+    function mbtn(t,fn,ic){return h('button',{type:'button',class:'sbtn'+(ic?' jrmb':''),onclick:fn,html:ic?ic+'<span>'+t.replace(/</g,'&lt;')+'</span>':null,text:ic?null:t})}
     if(!jrEnc()){
       menu.appendChild(h('p',{class:'lksm',text:T.jrEncNote}));
-      menu.appendChild(mbtn(T.jrEncOn,function(){jrDlgSet(key)}));
+      menu.appendChild(mbtn(T.jrEncOn,function(){jrDlgSet(key)},JRLK_I));
     }else{
-      menu.appendChild(mbtn(T.jrLockNow,function(){jrCommit();jrLock(false)}));
-      menu.appendChild(mbtn(T.jrChg,function(){jrDlgChange(key)}));
-      menu.appendChild(mbtn(T.jrRm,function(){jrDlgRemove(key)}));
+      menu.appendChild(h('div',{class:'jrrow'},[
+        mbtn(T.jrLockNow,function(){jrCommit();jrLock(false)},JRLK_I),
+        mbtn(T.jrChg,function(){jrDlgChange(key)},JRKEY_I),
+        mbtn(T.jrRm,function(){jrDlgRemove(key)},JRUNL_I)]));
     }
     head.appendChild(h('button',{class:'xbtn jrlk'+(jrEnc()?' on':''),type:'button','aria-label':T.jrMenu,title:T.jrMenu,html:JRLK_I,onclick:function(){menu.hidden=!menu.hidden}}));
   }
