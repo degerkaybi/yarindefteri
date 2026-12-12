@@ -1825,8 +1825,9 @@ button.plsg::before{content:'';position:absolute;left:0;right:0;top:19px;height:
 .welc .wpl svg{width:18px;height:18px;display:block;margin-left:2px}
 .welc .wvt{font:600 14.5px/1.25 var(--sans)}.welc .wvt small{display:block;font:400 12px/1.3 var(--sans);opacity:.7;margin-top:2px}
 .welc .wgo{display:block;width:100%;font:600 15px/1 var(--sans);padding:14px 8px;border-radius:12px;background:var(--blue);color:var(--paper)}
-.welv{position:fixed;inset:0;z-index:2200;background:#000;display:grid;place-items:center}
-.welv video{max-width:100%;max-height:100%;width:auto;height:100%;display:block;background:#000}
+.welv{position:fixed;inset:0;z-index:2200;background:rgba(8,9,12,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center}
+.welv video{--vh:80vh;display:block;height:auto;max-height:var(--vh);width:min(86vw,calc(var(--vh)*9/16));aspect-ratio:9/16;object-fit:contain;border-radius:16px;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+@supports (height:1dvh){.welv video{--vh:80dvh}}
 .welv .welx{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font:400 26px/1 var(--sans)}
 .tcard .tt2{font:400 12.5px/1.5 var(--sans);color:var(--ink-soft);opacity:.8;margin-top:9px}
 .tcard .tb{display:flex;align-items:center;gap:8px;margin-top:14px}
@@ -9884,6 +9885,7 @@ function welcomeVideo(){
   function onKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()}}
   var xb=h('button',{class:'welx',type:'button','aria-label':T.close,title:T.close,text:'\u00d7',onclick:shut});
   vid.addEventListener('error',function(){shut();toast(T.welVidErr)});
+  ov.addEventListener('click',function(e){if(e.target===ov)shut()});
   ov.appendChild(vid);ov.appendChild(xb);document.body.appendChild(ov);
   document.addEventListener('keydown',onKey,true);
   try{var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
