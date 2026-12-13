@@ -123,6 +123,9 @@ h1{margin:0;font-weight:inherit}
 .jrfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 2px;min-height:34px}
 .jrsv{font:12.5px/1 var(--sans);color:var(--ink-faint);opacity:0;transition:opacity .25s}.jrsv.on{opacity:1}
 .jrfsw{display:flex;align-items:center;gap:6px}
+@media (max-width:340px){.jrfoot>.jrnv:first-child span:first-child,.jrfoot>.jrnv:last-child span:last-child{display:none}}
+@media (max-width:360px){.jrfoot{gap:2px}.jrfsw{gap:4px}.jrfs{width:28px}.jrnv{padding:8px 0;font-size:11.5px;gap:2px;max-width:none;flex:0 1 auto;min-width:0}}
+.jrimgs{flex:none;padding:6px 2px 4px;max-height:104px;overflow-y:auto}.jrimgs .imgs{gap:6px}.jrimb svg{width:17px;height:17px}
 .jrfs{width:34px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--ink-soft)}.jrfs svg{width:16px;height:16px}.jrfs:disabled{opacity:.35}
 .jrnv{display:inline-flex;align-items:center;gap:3px;padding:8px 6px;font:600 12.5px/1 var(--sans);color:var(--blue);max-width:38%;white-space:nowrap}
 .jrnv[disabled]{visibility:hidden}
@@ -1697,11 +1700,12 @@ body.arrows-on .arrow.over{background:var(--blue-soft);box-shadow:0 0 0 2px var(
 .hdemo .nbrow{margin:0;padding:0}
 .hdemo .nav.hbare{grid-template-columns:minmax(0,1fr)}
 .nbmode{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:calc(26px*var(--hs))}
-.nbm{position:relative;padding:0 calc(12px*var(--hs));min-height:40px;font:inherit;line-height:calc(36px*var(--hs));color:var(--ink-soft);background:none;border:0;cursor:pointer;white-space:nowrap}
+.nbm{position:relative;padding:0 calc(12px*var(--hs));height:calc(36px*var(--hs));min-height:0;font:inherit;line-height:calc(36px*var(--hs));color:var(--ink-soft);background:none;border:0;cursor:pointer;white-space:nowrap}
 .nbm+.nbm{border-left:1px solid var(--blue-soft)}
 .nbm svg{display:none}
 .nbm[aria-selected="true"]{color:var(--ink)}
-.nbm[aria-selected="true"]::after{content:'';position:absolute;left:calc(12px*var(--hs));right:calc(12px*var(--hs));bottom:3px;height:2px;border-radius:2px;background:var(--blue)}
+.nbm::before{content:'';position:absolute;left:0;right:0;top:-3px;bottom:-3px}
+.nbm[aria-selected="true"]::after{content:'';position:absolute;left:calc(12px*var(--hs));right:calc(12px*var(--hs));bottom:-1px;height:2px;border-radius:2px;background:var(--blue)}
 .nbmrow{display:flex;justify-content:center;margin:-10px 0 14px;overflow-x:auto;scrollbar-width:none}
 .nbmrow::-webkit-scrollbar{display:none}
 .nbmode.sm .nbm{padding:0 7px}.nbmode.sm .nbm[aria-selected="true"]::after{left:7px;right:7px}.nbmode.noic .nbm svg{display:none}
@@ -2200,7 +2204,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
       ['Hava durumu','Tarihin yanındaki küçük bulut ikonuna dokunun ve bir kez şehrinizi seçin (ya da konumunuzu kullanın). Günün sıcaklığı tarihin yanında görünür; dokununca o günün özeti açılır: saat saat yağmur, kar ya da fırtına aralıkları, en yüksek, en düşük ve hissedilen sıcaklık, yağış, rüzgâr, UV, gün doğumu ve batımı. Başlıktaki şehir adına dokunarak şehri değiştirirsiniz; tarihin yanındaki <b>Git →</b> bağlantısı o günün sayfasını açar, orada plan yaparsınız. Aynı sayfanın altında <b>7 günlük tahmin</b> küçük kutular halinde yan yana durur (gün, ikon, en yüksek ve en düşük sıcaklık, yağış ihtimali); bir güne dokununca o günün özeti açılır. Yenile düğmesi tahmini günceller. Hafta sayfasında günlerin altında da görünür. Ayarlar penceresinin <b>Ayarlar</b> sekmesinde <b>Hava durumu</b> anahtarıyla kapatırsınız. Veri Open-Meteo’dan gelir; yalnızca şehrin koordinatı gönderilir, notlarınız hiçbir yere gitmez.'],
       ['Ayarlar','Ayarlar\u2019dan dili (TR ya da EN), açık ya da koyu temayı, yazı tipini ve boyutunu seçersiniz. <b>Yedek</b> defterinizi dosya olarak kaydeder, kopyalar ya da geri yükler (<b>Yükleyin</b> ile başka bir cihazdan getirdiğiniz yedek dosyasını açarsınız); ayrıca bu cihazdaki veri üzerine yazılmadan önce otomatik saklanan son 3 kopya da burada durur, tek dokunuşla geri yüklersiniz. <b>Arşiv</b> arşivlediğiniz, <b>Çöp</b> sildiğiniz satırları geri koyar (çöptekiler 30 gün durur); <b>Ayarlar</b> sekmesindeki <b>Bitenleri gizleyin</b> anahtarı üstü çizili satırları saklar. <b>Yedek/Senkron</b> sekmesindeki <b>Google Drive ile senkron</b> bölümünden hesabınıza bir kez bağlanırsınız; sonra aynı defteri telefonunuzda ve bilgisayarınızda kullanırsınız. Defter Drive\u2019ınızda yalnızca bu uygulamanın görebildiği gizli bir alanda durur ve değişiklikleriniz kendiliğinden gider. İki cihazda farklı değişiklik yapılsa bile hiçbir şey sormaz, ikisini de birleştirir; hangi satırı sildiğinizi ya da düzenlediğinizi de hesaba katar. Birleşme olduğunda çıkan <b>geri alın</b> ile önceki haline dönebilirsiniz; son 3 kopya ayrıca bu cihazda saklanır. Gönderilmeyi bekleyen bir değişiklik varsa Ayarlar simgesinde küçük bir mavi nokta belirir; <b>Senkronize edin</b> demeniz yeterli.'],
       ['Tekrar ve hatırlatıcı','Üç noktaya dokunup <b>tekrar</b> ikonuyla görevi her hafta, her ay, her yıl, “her … günde bir” ya da haftanın seçtiğiniz günlerinde (örneğin hafta içi) tekrarlatırsınız; satırda küçük bir not görünür: “her hafta”, “3 günde bir”. “Her ayın 10. günü” gibi bir gün de seçebilirsiniz. Serinin bir satırının metnini değiştirince hepsi değişir. Tekrarlı bir görevde <b>hatırlatıcı ikonu</b> saat sorar ve her tekrar gününde o saatte hatırlatır; hatırlatıcısı olan satırda küçük bir çalar saat ve saati görünür.<br><br><b>Hatırlatıcı ikonu</b> göreve tarih ve saat verir. Bugün için bir hatırlatıcı varsa ekranda küçük yuvarlak bir hatırlatıcı belirir; basılı tutup istediğiniz köşeye sürükleyebilirsiniz. Dokununca liste açılır, bir satıra dokunmak sizi göreve götürür; <b>Gizleyin</b> onu kaldırır, Ayarlar\u2019daki <b>Hatırlatıcı</b> anahtarı geri açar. <b>+1 sa</b> bir saat erteler, <b>Tamam</b> kapatır. Uygulama kapalıyken bildirim gelmez, açtığınızda hatırlatıcı sizi bekler.<br><br>Yenilikleri Ayarlar\u2019ın en altındaki <b>Güncellemeler</b> bağlantısında görürsünüz.'],
-      ['Günlük','Gün sayfasında sol üstte, kum saatinin yanındaki <b>defter ikonu</b> o günün günlüğünü açar. Burada madde yok, yalnızca yazı: bir şey yazın, kendiliğinden kaydedilir. <b>Sağa ya da sola kaydırarak</b> (ya da alttaki tarih düğmeleriyle) önceki ve sonraki güne geçersiniz; ortadaki <b>− / +</b> yazıyı küçültür ya da büyütür. Ay sayfasında günlüğü olan günlerin sayısının yanında küçük bir defter ikonu çıkar, ona dokunmak o günün günlüğünü açar; günün kartındaki ikonla da herhangi bir güne yazabilirsiniz. İsterseniz sağ üstteki <b>kilit ikonuyla</b> günlüğe parola koyarsınız: şifreli günlük kilitliyken hiçbir yerde görünmez, aramaya girmez, 5 dakika hareketsizlikte kendiliğinden kilitlenir. Parolayı unutursanız günlük kurtarılamaz.'],
+      ['Günlük','Sol üstte, kum saatinin yanındaki <b>defter ikonu</b> günlüğü açar: gün sayfasında o günün, hafta ve ay sayfasında seçili günün (bu hafta/ay içindeyse bugünün), Zamansız Notlar ve Projeler’de bugünün günlüğü. Burada madde yok, yalnızca yazı: bir şey yazın, kendiliğinden kaydedilir. <b>Sağa ya da sola kaydırarak</b> (ya da alttaki tarih düğmeleriyle) önceki ve sonraki güne geçersiniz; ortadaki <b>− / +</b> yazıyı küçültür ya da büyütür, yanındaki <b>resim düğmesi</b> güne fotoğraf ekler (notlardaki gibi; yapıştırabilir ya da sürükleyip bırakabilirsiniz). Ay sayfasında günlüğü olan günlerin sayısının yanında küçük bir defter ikonu çıkar, ona dokunmak o günün günlüğünü açar; günün kartındaki ikonla da herhangi bir güne yazabilirsiniz. İsterseniz sağ üstteki <b>kilit ikonuyla</b> günlüğe parola koyarsınız: şifreli günlük kilitliyken hiçbir yerde görünmez, aramaya girmez, 5 dakika hareketsizlikte kendiliğinden kilitlenir. Parolayı unutursanız günlük kurtarılamaz.'],
     ],
     credit:['Ertelenebilir, verimli ve organize olmuş günler için ',' tarafından tasarlandı, Claude ile birlikte geliştirildi.'],
     dm:{dayRow:'dişçi',wkRow:'toplantı',yrRow:'pasaport',mvRow:'faturayı öde',open:'Açın',fold:'Daraltın',nt1:'süt',nt2:'ekmek',nt3:'zeytin',nt4:'peynir',nt5:'çay',ntT:'Alışveriş',imAdd:'Görsel ekleyin',p2Ti:'Telefon',p2Tx:'Ayşe 0532 000 00 00',p3Ti:'Fikir',p3Tx:'duvar için yeni kolaj',tr1:'eski liste',tr2:'hatalı not',ar1:'pasaport yenile',ar1m:'Yıl · Ocak',ar2:'sergi başvurusu',ar2m:'Ay · Mart',tab1:'Örnek',tab2:'Fikirler',tabN:'Sekme',clear:'Örnekleri silin',lockOn:'Kilitli: notların başlığı da sayısı da gizli.',lockOff:'Açık: notlar görünür. Dokununca yeniden kilitlenir.',nbTx:'duvar için yeni kolaj fikri',nbImgTx:'sergi için referanslar',nbLong:'Uzun bir not buraya sığmaz, bu yüzden dört satırda kısalır.\nİkinci satır.\nÜçüncü satır.\nDördüncü satır.\nBeşinci satır.\nAltıncı satır.',row:'metin yaz',boxes:'[ ] süt [ ] çay [ ] su',sample:'Örnek değerler',pPh:'Başlık',pTi:'Alışveriş',pTx:'süt\nekmek\nzeytin',moon:'Koyu yapın',sun:'Sarıya döndürün'},
@@ -2353,7 +2357,7 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
       ['Weather','Tap the small cloud icon next to the date and pick your city once (or use your location). The day\u2019s temperature shows beside the date; tapping it opens that day\u2019s summary: hour-by-hour spans of rain, snow or storm, the high, low and feels-like temperature, rain, wind, UV, sunrise and sunset. Tap the city name at the top to change the city; the <b>Go →</b> link beside the date opens that day\u2019s page so you can plan it. The <b>7-day forecast</b> sits further down the same page as small side-by-side boxes (day, icon, high and low, chance of rain); tap a day to see its summary. The refresh button updates the forecast. It also shows under the days on the week page. In the <b>Settings</b> tab of the Settings window, the <b>Weather</b> switch turns it off. The data comes from Open-Meteo; only the city\u2019s coordinates are sent, your notes never leave your device.'],
       ['Settings','In Settings you choose the language (TR or EN), light or dark theme, font and text size. <b>Backup</b> saves your notebook as a file, copies it or restores it (<b>Upload</b> opens a backup file you brought from another device); the last 3 copies kept automatically before this device\u2019s data can be overwritten also live there, and you restore one with a tap. <b>Archive</b> brings back lines you archived, <b>Trash</b> those you deleted (items in the trash stay for 30 days); The <b>Hide done</b> switch in the <b>Settings</b> tab tucks away crossed-out lines. With <b>Sync with Google Drive</b>, in the <b>Backup/Sync</b> tab, you connect your Google account once and then use the same notebook on your phone and computer. It lives in a hidden area of your Drive that only this app can see, and changes are sent automatically. Even if both devices changed things, nothing is asked: Defter merges both, taking into account what you deleted or edited line by line. After a merge, <b>undo</b> takes you back, and the last 3 copies are also kept on this device. If something is still waiting to be sent, a small blue dot appears on the Settings icon; just tap <b>Sync now</b>.'],
       ['Repeat and reminders','Tap the three dots, then the <b>repeat</b> icon to repeat a task every week, month, year, \u201cevery \u2026 days\u201d or on the days of the week you pick (weekdays, for example); a small note shows on the line: \u201cevery week\u201d, \u201cevery 3 days\u201d. You can also pick a day such as \u201cevery month on day 10\u201d. Editing the text of one line in a series changes them all. On a repeating task the <b>reminder icon</b> asks for a time and reminds you at that time on every repeat day; a line with a reminder shows a small clock and its time.<br><br>The <b>reminder icon</b> gives a task a date and time. When a reminder is due today, a small round reminder floats on the screen; press and drag it to any corner. Tap it to open the list, and tap a row to jump to the task; <b>Hide it</b> removes it, and the <b>Reminder</b> switch in Settings brings it back. <b>+1 h</b> postpones by an hour, <b>Done</b> dismisses it. No notification arrives while the app is closed; the reminder waits for you when you open it.<br><br>You can see what is new in the <b>Updates</b> link at the bottom of Settings.'],
-      ['Journal','On the day page, the <b>notebook icon</b> at the top left, next to the hourglass, opens that day’s journal. No bullets here, just writing: type and it saves by itself. <b>Swipe left or right</b> (or use the date buttons at the bottom) to go to the previous or next day; <b>− / +</b> in the middle make the text smaller or larger. In the month view, days with a journal show a small notebook icon next to the date; tap it to open that day’s journal, or use the icon on the day card to write for any day. If you like, the <b>lock icon</b> at the top right sets a password: an encrypted journal shows up nowhere while locked, is left out of search, and locks itself after 5 idle minutes. A forgotten password cannot be recovered.'],
+      ['Journal','The <b>notebook icon</b> at the top left, next to the hourglass, opens the journal: on the day page that day’s, on the week and month pages the selected day (today if it is in view), in Timeless Notes and Projects today’s. No bullets here, just writing: type and it saves by itself. <b>Swipe left or right</b> (or use the date buttons at the bottom) to go to the previous or next day; <b>− / +</b> in the middle make the text smaller or larger, and the picture button beside them adds photos to the day (as in notes; you can also paste or drop them). In the month view, days with a journal show a small notebook icon next to the date; tap it to open that day’s journal, or use the icon on the day card to write for any day. If you like, the <b>lock icon</b> at the top right sets a password: an encrypted journal shows up nowhere while locked, is left out of search, and locks itself after 5 idle minutes. A forgotten password cannot be recovered.'],
     ],
     credit:['Designed for postponable, productive and organized days by ',', built together with Claude.'],
     dm:{dayRow:'dentist',wkRow:'meeting',yrRow:'passport',mvRow:'pay the bill',open:'Open',fold:'Collapse',nt1:'milk',nt2:'bread',nt3:'olives',nt4:'cheese',nt5:'tea',ntT:'Shopping',imAdd:'Add an image',p2Ti:'Phone',p2Tx:'Anna 555 000 00 00',p3Ti:'Idea',p3Tx:'new collage for the wall',tr1:'old list',tr2:'typo note',ar1:'renew passport',ar1m:'Year · January',ar2:'exhibition application',ar2m:'Month · March',tab1:'Sample',tab2:'Ideas',tabN:'Tab',clear:'Clear examples',lockOn:'Locked: the notes, their titles and their count are hidden.',lockOff:'Open: notes are visible. It locks again when you tap.',nbTx:'new collage idea for the wall',nbImgTx:'references for the exhibition',nbLong:'A long note does not fit here, so it folds to four lines.\nSecond line.\nThird line.\nFourth line.\nFifth line.\nSixth line.',row:'write text',boxes:'[ ] tea [ ] jam [ ] egg',sample:'Sample values',pPh:'Title',pTi:'Shopping',pTx:'milk\nbread\nolives',moon:'Make dark',sun:'Make yellow again'},
@@ -2519,7 +2523,7 @@ function realItems(){return S.items.filter(function(x){return !x._tour})}
 var SAFE_KEY=STORE+'.safe',lastSafeAt=0;
 function safeList(){try{var a=JSON.parse(localStorage.getItem(SAFE_KEY)||'[]');return Array.isArray(a)?a.slice(0,3):[]}catch(e){return []}}
 function imLite(a){return a.map(function(x){if(!x.im)return x;var c={};for(var k in x)c[k]=x[k];c.im=x.im.map(function(m){var q={id:m.id,th:m.th};if(m.c)q.c=m.c;return q});return c})}
-function safeSnap(){var nb=realNb();nb.notes=imLite(nb.notes);return {items:imLite(realItems()),pins:S.pins,nb:nb,projects:imLite(S.projects),ds:S.decadeStart}}
+function safeSnap(){var nb=realNb();nb.notes=imLite(nb.notes);if(Array.isArray(nb.jr))nb.jr=imLite(nb.jr);return {items:imLite(realItems()),pins:S.pins,nb:nb,projects:imLite(S.projects),ds:S.decadeStart}}
 function safeHas(d){return !!(d&&((d.items&&d.items.length)||(d.pins&&d.pins.length)||(d.projects&&d.projects.length)||(d.nb&&((d.nb.notes||[]).length||(d.nb.tabs||[]).length))))}
 function safeSave(why,d){
   try{
@@ -2689,12 +2693,19 @@ function jrAll(){return Array.isArray(S.nb.jr)?S.nb.jr:[]}
 function jrEntry(k){var a=jrAll();for(var i=0;i<a.length;i++)if(a[i].id===k)return a[i];return null}
 function jrEnc(){return !!S.nb.jrk}
 function jrLocked(){return !!S.nb.jrk&&!JK}
-function jrHas(k){if(jrLocked())return false;var e=jrEntry(k);return !!(e&&e.text.trim())}
+function jrFull(e){return !!e&&(!!e.text.trim()||!!(e.im&&e.im.length))}
+function jrHas(k){if(jrLocked())return false;return jrFull(jrEntry(k))}
+function jrEnsure(k){
+  if(!Array.isArray(S.nb.jr))S.nb.jr=[];
+  var e=jrEntry(k);
+  if(!e){e={id:k,text:'',t:Date.now()};S.nb.jr.push(e);S.nb.jr.sort(function(x,y){return x.id<y.id?-1:x.id>y.id?1:0})}
+  return e;
+}
 function jrSet(k,text){
   if(jrLocked())return;
   if(!Array.isArray(S.nb.jr))S.nb.jr=[];
   var a=S.nb.jr,e=jrEntry(k);
-  if(!text.trim()){if(e)a.splice(a.indexOf(e),1)}
+  if(!text.trim()&&!(e&&e.im&&e.im.length)){if(e)a.splice(a.indexOf(e),1)}
   else if(e){if(e.text===text)return;e.text=text.slice(0,60000);e.t=Date.now()}
   else{a.push({id:k,text:text.slice(0,60000),t:Date.now()});a.sort(function(x,y){return x.id<y.id?-1:x.id>y.id?1:0})}
   queueSave();
@@ -4470,7 +4481,7 @@ function render(){
     if(pbn.length){var pc=h('div',{class:'pclip'}),pb=h('div',{id:'pbody'});pc.appendChild(pb);proot.insertBefore(pc,pbn[0]);for(var pi=0;pi<pbn.length;pi++)pb.appendChild(pbn[pi])}
   }
   var sl=page.querySelector('.nslot.l'),sr=page.querySelector('.nslot.r');
-  if(sl){sl.appendChild(pinB);if(view==='day')sl.appendChild(jrNavBtn())}if(sr){sr.appendChild(srB);sr.appendChild(gearB)}
+  if(sl){sl.appendChild(pinB);if(view==='day'||view==='week'||view==='month'||view==='nb')sl.appendChild(jrNavBtn())}if(sr){sr.appendChild(srB);sr.appendChild(gearB)}
   rmUpdate();
   var bb=document.getElementById('backBtn');bb.hidden=view==='nb'||isCur();bb.textContent=T.back;
   var tabs=document.querySelectorAll('.tab');
@@ -4703,10 +4714,22 @@ var JRUNL_I='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
 var JRFS_KEY=STORE+'.jrfs',JR_FS=[13,14,15,16,18,20,22,24,27];
 function jrFsGet(){try{var v=+localStorage.getItem(JRFS_KEY);if(JR_FS.indexOf(v)>=0)return v}catch(e){}return 16}
 function jrFsSet(v){try{localStorage.setItem(JRFS_KEY,String(v))}catch(e){}}
-var jrSbEl=null,jrCur=null,jrBtnEl=h('button',{class:'gear jrbtn',id:'jrBtn',type:'button',html:JR_I,onclick:function(){openJournal(dkey(anchor))}});
+/* which day the Günlük button opens: the day page's own day; on week / month the selected day (today when it is in view); in the notebook, today */
+function jrNavKey(){
+  var t0=today(),tk=dkey(t0);
+  if(view==='week'){var mo=monday(anchor);return (tk>=dkey(mo)&&tk<=dkey(addDays(mo,6)))?tk:dkey(mo)}
+  if(view==='month'){
+    var pre=dkey(anchor).slice(0,7);
+    if(monthSel&&monthSel.indexOf(pre)===0)return monthSel;
+    return tk.slice(0,7)===pre?tk:pre+'-01';
+  }
+  if(view==='nb')return tk;
+  return dkey(anchor);
+}
+var jrSbEl=null,jrCur=null,jrBtnEl=h('button',{class:'gear jrbtn',id:'jrBtn',type:'button',html:JR_I,onclick:function(){openJournal(jrNavKey())}});
 function jrNavBtn(){
   jrBtnEl.setAttribute('aria-label',T.jrTi);jrBtnEl.title=T.jrTi;
-  jrBtnEl.classList.toggle('has',jrHas(dkey(anchor)));
+  jrBtnEl.classList.toggle('has',jrHas(jrNavKey()));
   return jrBtnEl;
 }
 function jrCommit(){
@@ -4728,7 +4751,7 @@ function jrAfterResume(){
 function jrDateLabel(d){return (S.lang==='tr'?T.wd[wdIdx(d)]+', '+d.getDate()+' '+T.mo[d.getMonth()]:T.wd[wdIdx(d)]+', '+T.mo[d.getMonth()]+' '+d.getDate())}
 function jrSiblings(key){
   var prev=null,next=null;
-  jrAll().forEach(function(e){if(!e.text.trim())return;if(e.id<key)prev=e.id;else if(e.id>key&&!next)next=e.id});
+  jrAll().forEach(function(e){if(!jrFull(e))return;if(e.id<key)prev=e.id;else if(e.id>key&&!next)next=e.id});
   return {prev:prev,next:next};
 }
 function openJournal(key,dir){
@@ -4771,6 +4794,24 @@ function openJournal(key,dir){
   function fsStep(d){var i=JR_FS.indexOf(fs)+d;if(i<0||i>=JR_FS.length)return;fs=JR_FS[i];ta.style.fontSize=fs+'px';jrFsSet(fs);fsMark()}
   function fsMark(){var i=JR_FS.indexOf(fs);bMinus.disabled=i<=0;bPlus.disabled=i>=JR_FS.length-1}
   fsMark();
+  /* pictures, as in the notebook: shrunk on this device, kept with the day's entry */
+  var imHost=h('div',{class:'jrimgs',hidden:true});
+  function drawIm(){
+    var en=jrEntry(key);imHost.innerHTML='';
+    if(en&&en.im&&en.im.length){imHost.hidden=false;imHost.appendChild(imStrip(en,function(){drawIm();jrCommit();jrSet(key,ta.value)},{}))}else imHost.hidden=true;
+  }
+  function addIm(files){
+    if(!files||!files.length)return;
+    jrCommit();
+    var en=jrEnsure(key);
+    imAdd(en,files,function(){jrSet(key,ta.value);drawIm();flash()});
+  }
+  var imFi=h('input',{type:'file',accept:'image/*',multiple:'multiple',hidden:true,tabindex:'-1','aria-hidden':'true'});
+  imFi.addEventListener('change',function(){var f=imFiles(imFi);imFi.value='';addIm(f)});
+  var bImg=h('button',{type:'button',class:'jrfs jrimb','aria-label':T.imgAdd,title:T.imgAdd,html:IMG_I,onmousedown:function(e){e.preventDefault()},onclick:function(){var en=jrEntry(key);if(en&&en.im&&en.im.length>=IM_MAX){toast(T.imgMax);return}imFi.click()}});
+  ta.addEventListener('paste',function(e){var f=imFiles(e.clipboardData);if(!f.length)return;e.preventDefault();addIm(f)});
+  p.addEventListener('dragover',function(e){var t=e.dataTransfer&&e.dataTransfer.types;if(t&&[].indexOf.call(t,'Files')>=0){e.preventDefault();try{e.dataTransfer.dropEffect='copy'}catch(x){}}});
+  p.addEventListener('drop',function(e){var f=imFiles(e.dataTransfer);if(!f.length)return;e.preventDefault();addIm(f)});
   var sv=h('span',{class:'jrsv',text:'\u00b7 '+T.jrSaved,'aria-live':'polite'}),svT=null;
   function flash(){sv.classList.add('on');clearTimeout(svT);svT=setTimeout(function(){sv.classList.remove('on')},1400)}
   ta.addEventListener('input',function(){
@@ -4786,8 +4827,8 @@ function openJournal(key,dir){
     return b;
   }
   if(jrSbEl)jrSbEl.appendChild(sv);
-  p.appendChild(ta);
-  p.appendChild(h('div',{class:'jrfoot'},[nv(kPrev,true),h('div',{class:'jrfsw'},[bMinus,bPlus]),nv(kNext,false)]));
+  p.appendChild(ta);drawIm();p.appendChild(imHost);
+  p.appendChild(h('div',{class:'jrfoot'},[nv(kPrev,true),h('div',{class:'jrfsw'},[bImg,imFi,bMinus,bPlus]),nv(kNext,false)]));
   var tx0=0,ty0=0,tt0=0,tOn=false;
   p.addEventListener('touchstart',function(e){if(e.touches.length!==1){tOn=false;return}tOn=true;tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;tt0=Date.now()},{passive:true});
   p.addEventListener('touchend',function(e){
@@ -4798,7 +4839,7 @@ function openJournal(key,dir){
     jrCommit();openJournal(dx<0?kNext:kPrev,dx<0?1:-1);
   },{passive:true});
   showSheet(p,true);
-  onSheetClose=function(){jrCommit();var had=jrCur;jrCur=null;if(had&&(view==='day'||view==='month'))render()};
+  onSheetClose=function(){jrCommit();var had=jrCur;jrCur=null;if(had&&(view==='day'||view==='month'))render();else if(had)jrBtnEl.classList.toggle('has',jrHas(jrNavKey()))};
   if(!e&&!('ontouchstart' in window))setTimeout(function(){try{ta.focus()}catch(x){}},60);
 }
 function jrLockPanel(key){
@@ -5520,8 +5561,9 @@ function cleanNb(x){
 function cleanJr(a){
   var out=[],seen={};
   if(Array.isArray(a))a.forEach(function(e){
-    if(!e||out.length>=5000||typeof e.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.id)||seen[e.id]||typeof e.text!=='string'||!e.text.trim())return;
-    seen[e.id]=1;var o={id:e.id,text:e.text.slice(0,60000)};if(typeof e.t==='number'&&e.t>0)o.t=e.t;out.push(o);
+    if(!e||out.length>=5000||typeof e.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.id)||seen[e.id]||typeof e.text!=='string')return;
+    var imj=cleanIm(e.im);if(!e.text.trim()&&!imj)return;
+    seen[e.id]=1;var o={id:e.id,text:e.text.slice(0,60000)};if(typeof e.t==='number'&&e.t>0)o.t=e.t;if(imj)o.im=imj;out.push(o);
   });
   out.sort(function(x,y){return x.id<y.id?-1:x.id>y.id?1:0});
   return out;
@@ -9194,7 +9236,7 @@ var HELP_DEMO={
 var UPD={
 tr:[
 ['Son güncellemeler',[
-['Günlük','Gün sayfasında sol üstte, kum saatinin yanında bir defter ikonu var: o günün günlüğünü açar. Maddeler, kutucuklar yok; yalnızca yazı. Yazdıkça kendiliğinden kaydedilir, sağa sola kaydırarak (ya da alttaki gün düğmeleriyle) önceki ve sonraki güne geçer, − / + ile yazıyı küçültüp büyütürsünüz. Ay görünümünde günlüğü olan günlerin sayısının yanında küçük bir defter ikonu çıkar; alttaki gün kartındaki ikonla da o güne yazabilirsiniz. İsterseniz kilit ikonundan günlüğe ayrı bir parola koyarsınız: şifreli günlük yedekte ve Drive’da da şifreli gider, kilitliyken hiçbir yerde görünmez, 5 dakika hareketsizlikte kendiliğinden kilitlenir. Parolayı unutursanız kurtarılamaz.'],
+['Günlük','Sol üstte, kum saatinin yanında bir defter ikonu var; gün, hafta, ay sayfalarında ve Zamansız Notlar / Projeler’de günlüğü açar (hafta ve ayda seçili günü, notlarda bugünü). Maddeler, kutucuklar yok; yalnızca yazı. Yazdıkça kendiliğinden kaydedilir, sağa sola kaydırarak (ya da alttaki gün düğmeleriyle) önceki ve sonraki güne geçer, − / + ile yazıyı küçültüp büyütür, yanındaki resim düğmesiyle güne fotoğraf eklersiniz. Ay görünümünde günlüğü olan günlerin sayısının yanında küçük bir defter ikonu çıkar; alttaki gün kartındaki ikonla da o güne yazabilirsiniz. İsterseniz kilit ikonundan günlüğe ayrı bir parola koyarsınız: şifreli günlük yedekte ve Drive’da da şifreli gider, kilitliyken hiçbir yerde görünmez, 5 dakika hareketsizlikte kendiliğinden kilitlenir. Parolayı unutursanız kurtarılamaz.'],
 ['Arama','Üstteki büyüteç (bilgisayarda Ctrl+K) günlük sayfalarda, zamansız notlarda, projelerde, hızlı notlarda ve şifresiz günlükte arar; sonuca dokununca doğrudan oraya gidersiniz. Şifreli günlük aramaya girmez.'],
 ['Uygulama kilidi (PIN)','Ayarlar’dan 4–6 haneli bir PIN koyabilirsiniz; defter açılışta PIN sorar ve 1 dakikadan uzun arka planda kalırsa yeniden kilitlenir. PIN, yanınızdan geçen birinin bakmasını engeller; veriyi şifrelemez.'],
 ['Geçen haftadan kalanlar','Bu haftanın sayfasında, geçen haftadan açık iş kaldıysa bir düğme çıkar; açık işleri tek tek gözden geçirip her birine yeni bir yer seçebilir ya da olduğu yerde bırakabilirsiniz.'],
@@ -9242,7 +9284,7 @@ tr:[
 ],
 en:[
 ['Latest updates',[
-['Journal','On the day page there is a notebook icon at the top left, next to the hourglass: it opens that day’s journal. No bullets or checkboxes, just writing. It saves as you type, you swipe left or right (or use the day buttons at the bottom) to move to the previous or next day, and − / + change the text size. In the month view, days with a journal show a small notebook icon next to the date; the icon on the day card below lets you write for any day. If you like, the lock icon sets a separate password for the journal: an encrypted journal also goes encrypted to backups and Drive, shows up nowhere while locked, and locks itself after 5 idle minutes. A forgotten password cannot be recovered.'],
+['Journal','A notebook icon sits at the top left next to the hourglass on the day, week and month pages and in Timeless Notes / Projects: it opens the journal (the day’s own, the selected day on week and month, today in the notebook). No bullets or checkboxes, just writing. It saves as you type, you swipe left or right (or use the day buttons at the bottom) to move to the previous or next day, and − / + change the text size. In the month view, days with a journal show a small notebook icon next to the date; the icon on the day card below lets you write for any day. If you like, the lock icon sets a separate password for the journal: an encrypted journal also goes encrypted to backups and Drive, shows up nowhere while locked, and locks itself after 5 idle minutes. A forgotten password cannot be recovered.'],
 ['Search','The magnifier at the top (Ctrl+K on a computer) searches day pages, timeless notes, projects, quick notes and the unencrypted journal; tap a result to go straight there. An encrypted journal is not searched.'],
 ['App lock (PIN)','In Settings you can set a 4–6 digit PIN; the notebook asks for it on opening and locks again after more than a minute in the background. The PIN keeps passers-by out; it does not encrypt your data.'],
 ['Left over from last week','On this week’s page, if tasks were left open last week, a button appears: go through them one by one and pick a new place for each, or leave them where they are.'],
