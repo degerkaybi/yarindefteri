@@ -632,7 +632,7 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .pjhead input.pjh::placeholder{color:var(--ink-faint)}
 .pjback{flex:none;width:32px;height:36px;display:grid;place-items:center;color:var(--ink-soft)}
 .pjnew{flex:none;padding:9px 13px;border-radius:12px;background:var(--blue-wash);color:var(--blue);font:600 13px/1 var(--sans)}
-.pjlist{display:flex;flex-direction:column;gap:8px;padding:4px 0 8px}
+.pjlist{display:flex;flex-direction:column;gap:0;padding:2px 0 8px}
 .pjcard{display:block;width:100%;text-align:left;padding:14px 14px 12px;border-radius:16px;background:var(--chip)}
 .pjcard .pt{display:block;font:400 calc(23px*var(--hs))/1.2 var(--hand);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pjcard .pm{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 12px/1 var(--sans);color:var(--ink-soft)}
@@ -905,15 +905,15 @@ body.tfopen{overflow:hidden}
 .npb.p.on{background:var(--pj);border-color:var(--pj);color:var(--sheet)}
 .nadd{padding:8px 4px;font:600 14px/1 var(--sans);color:var(--blue)}
 .nbar.under .nclr{color:var(--ink-faint);font-weight:500}
-.pjrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"cb t t" "cb m d";column-gap:10px;row-gap:4px;align-items:center;padding:10px 12px 8px 10px;border:1px solid var(--rule);border-radius:14px}
+.pjrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;grid-template-areas:"cb t t" "cb m d";column-gap:8px;row-gap:0;align-items:center;padding:6px 2px 6px 0;border:0;border-bottom:1px solid var(--rule);border-radius:0}
 .pjrow .cb{grid-area:cb;align-self:center}
 .pjrow .pt{grid-area:t;text-align:left}
 .pjrow .pm{grid-area:m;min-width:0}
-.pjrow .pdt{grid-area:d}
-.pjrow .cb{flex:none;width:30px;height:32px}
-.pjrow .pt{display:block;font:400 calc(22px*var(--hs))/1.2 var(--hand);color:var(--today);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pjrow .pm{display:flex;align-items:center;gap:8px;padding:8px 0;font:500 12px/1 var(--sans);color:var(--ink-soft)}
-.pjrow .bar{flex:1;height:4px;border-radius:4px;background:var(--rule);overflow:hidden}
+.pjrow .pdt{grid-area:d;height:24px;padding:0}.pjrow .pdt .pdl{padding:3px 8px;font-size:11.5px}.pjrow .pjlx{height:22px;width:22px}.pjrow .pjlay{font-size:11.5px}
+.pjrow .cb{flex:none;width:26px;height:30px}.pjrow .cb svg{width:20px;height:20px}
+.pjrow .pt{display:block;font:400 calc(20px*var(--hs))/1.25 var(--hand);color:var(--today);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pjrow .pm{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:7px;padding:3px 0 2px;font:500 11.5px/1 var(--sans);color:var(--ink-soft)}.pjrow .pm>*{margin:0}.pjrow .pm span:last-child{flex:none;min-width:24px;font-variant-numeric:tabular-nums}
+.pjrow .bar{flex:none;width:min(96px,34vw);height:3px;border-radius:3px;background:var(--rule);overflow:hidden}
 .pjrow .bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
 .pjrow.done .pt{text-decoration:line-through;color:var(--ink-faint)}
 .pjrow{transition:transform .14s ease;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -1114,9 +1114,9 @@ body.tfopen{overflow:hidden}
 .msec{position:relative}
 @keyframes slR{from{opacity:.2;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slL{from{opacity:.2;transform:translateX(-38px)}to{opacity:1;transform:translateX(0)}}
-#pbody.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}
-#pbody.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
-@media (prefers-reduced-motion:reduce){#pbody.slR,#pbody.slL{animation:none}}
+#pbody.slR,.nbbody.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}
+#pbody.slL,.nbbody.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){#pbody.slR,#pbody.slL,.nbbody.slR,.nbbody.slL{animation:none}}
 html{overscroll-behavior-x:none}
 .pclip{margin:0 -16px;padding:0 16px;overflow-x:clip}
 #page{touch-action:pan-y pinch-zoom}
@@ -1400,6 +1400,8 @@ select option:disabled{color:var(--ink-faint)}
 .stab:not([aria-selected="true"]):hover{color:var(--ink)}
 .stab.pend::after{content:'';display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--blue);vertical-align:middle}
 .stabp[hidden]{display:none}
+.stabp.slR{animation:slR .26s cubic-bezier(.2,.7,.2,1)}.stabp.slL{animation:slL .26s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.stabp.slR,.stabp.slL{animation:none}}
 .bsec{border-top:1px solid var(--rule)}.bsec:first-child{border-top:0}
 .bhead{font:600 12px/1 var(--sans);letter-spacing:.02em;color:var(--blue);padding:16px 0 12px}
 .sbtn.pend::after{content:'';display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:var(--blue);vertical-align:5px}
@@ -2133,7 +2135,7 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     helpNb:[
       ['Zamansız Notlar nedir','Alttaki çubukta sağdaki defter ikonu Zamansız Notlar’ı açar. Burası bir görev alanı değil, bir hatırlama alanıdır: günlük gibi, fikir ve not defteri gibi. Hiçbir güne bağlı değildir, sayılmaz, bitmesi gerekmez.'],
       ['Not yazmak','Üstteki kutuya yazın, <b>Enter</b> ile kaydedersiniz (yeni satır için Shift+Enter). Yazıp kaydetmediyseniz başka bir yere dokunsanız bile yazınız kutuda durur; siz kaydedene ya da silene kadar kaybolmaz.'],
-      ['Sekmeler','<b>Katmanlı ikon</b> tüm sekmelerdeki notları bir arada gösterir; <b>Diğer</b> henüz bir sekmeye koymadığınız notları. Saat ikonlu <b>Arşiv</b> kenara koyduğunuzuz görevlerin yeridir. <b>+</b> ile kendi sekmelerinizi açarsınız (en fazla 12); bir sekme seçiliyken notların altında küçük ikonlar görünür: <b>kalem</b> adı değiştirir, <b>çöp</b> sekmeyi siler; sekmeye uzun basıp sürükleyerek sırasını değiştirirsiniz. Sekme silinince notlar Diğer’e döner.'],
+      ['Sekmeler','<b>Katmanlı ikon</b> tüm sekmelerdeki notları bir arada gösterir; <b>Diğer</b> henüz bir sekmeye koymadığınız notları. Saat ikonlu <b>Arşiv</b> kenara koyduğunuzuz görevlerin yeridir. <b>+</b> ile kendi sekmelerinizi açarsınız (en fazla 12); bir sekme seçiliyken notların altında küçük ikonlar görünür: <b>kalem</b> adı değiştirir, <b>çöp</b> sekmeyi siler; sekmeye uzun basıp sürükleyerek sırasını değiştirirsiniz. Sekme silinince notlar Diğer’e döner. Sekmeler arasında <b>sağa sola kaydırarak</b> da geçebilirsiniz (en baştaki ve en sondaki sekmede sayfa yerine geri döner).'],
       ['Şifreli sekme','Bir sekmeyi seçince notların altında <b>kilit ikonu</b> görünür; ona dokunup şifre koyarsınız. Şifrelediğiniz sekmeyi günlük gibi kullanabilirsiniz: kilitliyken yalnızca kilit görünür, notların başlığı da sayısı da gizlidir, <b>Tüm notlar</b>’da çıkmaz. Açıkken 5 dakika dokunmazsanız kendiliğinden kilitlenir; kilit ikonuyla siz de kilitleyebilirsiniz, anahtar ikonu şifreyi değiştirir, açık kilit şifreyi kaldırır. Notlar senkronda ve yedekte de şifreli taşınır. Şifre kısaysa tahmin edilebilir, uzun bir şifre daha güvenlidir. Unutursanız notlar geri getirilemez; kurtarma kodu yoktur.'],
       ['Görsel eklemek','Bir notu düzenlerken yanında beliren <b>görsel ikonuyla</b> ya da masaüstünden sürükleyip bırakarak (Ctrl+V ile yapıştırarak da) en çok 10 görsel eklersiniz. Önizlemeye dokununca görsel büyür, tekrar dokununca tam boyuta gelir. Önizlemeyi <b>basılı tutup</b> (bilgisayarda sürükleyerek) başka bir önizlemenin yanına bırakırsanız sırası değişir; başka bir notun üstüne bırakırsanız görsel o nota taşınır.'],
       ['Üçgen: notu açın, kapatın','Her notun sağında bir üçgen vardır. Kısa notlarda (4 satırı geçmeyen, görselsiz) üçgen <b>içi boştur</b>: açacak bir şey yoktur. <b>Uzun notlarda</b> ve <b>görselli notlarda</b> üçgen <b>içi doludur</b>. Kapalıyken yalnız ilk 4 satır ve varsa küçük bir görsel sayacı görünür; üçgene dokununca not açılır: yazının tamamı, görseller ve notun sekmesiyle yazıldığı tarih görünür. Tekrar dokununca kapanır. Notlar kapalı gelir.'],
@@ -2286,7 +2288,7 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
     helpNb:[
       ['What Timeless Notes is','The notebook icon at the right of the bottom bar opens Timeless Notes. It is not a task area but a place to remember: like a journal or an idea book. It is tied to no day, nothing is counted, nothing has to get done.'],
       ['Writing a note','Type in the box at the top and press <b>Enter</b> to save (Shift+Enter for a new line). If you wrote something and did not save it, it stays in the box even when you tap elsewhere, until you save or delete it.'],
-      ['Tabs','The <b>stacked-layers icon</b> shows every note together; <b>Other</b> shows notes that are not in a tab yet. <b>Archive</b>, with the clock icon, is where tasks you set aside wait. <b>+</b> makes your own tabs (up to 12); with a tab selected, small icons appear below the notes: the <b>pencil</b> renames, the <b>trash</b> deletes the tab; long-press a tab and drag it to reorder. When a tab is deleted its notes return to Other.'],
+      ['Tabs','The <b>stacked-layers icon</b> shows every note together; <b>Other</b> shows notes that are not in a tab yet. <b>Archive</b>, with the clock icon, is where tasks you set aside wait. <b>+</b> makes your own tabs (up to 12); with a tab selected, small icons appear below the notes: the <b>pencil</b> renames, the <b>trash</b> deletes the tab; long-press a tab and drag it to reorder. When a tab is deleted its notes return to Other. You can also <b>swipe left and right</b> to move between tabs (on the first and last tab the page just springs back).'],
       ['Locked tab','With a tab selected, a <b>lock icon</b> appears below the notes; tap it to set a password. A tab you encrypt can be used like a diary: while locked only a lock shows, the note titles and the count are hidden, and its notes do not appear in <b>All notes</b>. It locks itself after 5 minutes without a touch, and the lock icon locks it yourself; the key icon changes the password, the open lock removes it. Notes also travel encrypted in sync and backups. A short password can be guessed, a long one is safer. If you forget it the notes cannot be recovered; there is no recovery code.'],
       ['Adding images','While editing a note, add up to 10 images with the <b>image icon</b> beside it, or by dragging them in from the desktop (pasting with Ctrl+V works too). Tap a preview to enlarge it, tap again for full size. <b>Press and hold</b> a preview (drag it on a computer) and drop it beside another preview to reorder, or onto another note to move the image there.'],
       ['Triangle: open or fold a note','Every note has a triangle at its right. On short notes (up to 4 lines, no images) it is <b>hollow</b>: there is nothing to open. On <b>long notes</b> and <b>notes with images</b> it is <b>filled</b>. Folded, only the first 4 lines and, if there are any, a small image counter show; tap the triangle to open the note: the whole text, the images, and the note’s tab and the date it was written appear. Tap again to fold. Notes start folded.'],
@@ -5574,7 +5576,7 @@ function cleanJr(a){
   out.sort(function(x,y){return x.id<y.id?-1:x.id>y.id?1:0});
   return out;
 }
-var nbTab='all',nbFreshId='';
+var nbTab='all',nbFreshId='',nbSlide=0;
 
 var LKC_I='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var LKO_I='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.6"/></svg>';
@@ -6427,6 +6429,7 @@ function pageNb(){
   p.appendChild(trow);
   var body=h('div',{class:'nbbody'});
   p.appendChild(body);
+  if(nbSlide){body.classList.add(nbSlide>0?'slR':'slL');nbSlide=0}
   var focusAdd=null;
   if(nbTab==='def'){
     var A=stashed('pin');
@@ -9820,9 +9823,10 @@ function openSettings(){
   var TABS=[['set',T.settings,tabSet],['backup',T.backup,tabBk],['about',T.about,tabAbout]];
   if(!TABS.some(function(t){return t[0]===settab}))settab='set';
   var tbar=h('div',{class:'stabs',role:'tablist'}),tbtn={};
-  function showTab(k){
+  function showTab(k,dir){
     settab=k;
-    TABS.forEach(function(t){var on=t[0]===k;t[2].hidden=!on;tbtn[t[0]].setAttribute('aria-selected',String(on));tbtn[t[0]].tabIndex=on?0:-1});
+    TABS.forEach(function(t){var on=t[0]===k;t[2].hidden=!on;t[2].classList.remove('slL','slR');tbtn[t[0]].setAttribute('aria-selected',String(on));tbtn[t[0]].tabIndex=on?0:-1;
+      if(on&&dir){void t[2].offsetWidth;t[2].classList.add(dir>0?'slR':'slL')}});
   }
   TABS.forEach(function(t){
     tbtn[t[0]]=h('button',{class:'stab'+(t[0]==='backup'&&S.syncOn&&S.dirty&&!syncBusy?' pend':''),'data-k':t[0],type:'button',role:'tab',onclick:function(){showTab(t[0])}},[h('i',{html:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TICO[t[0]]+'</svg>'}),h('span',{text:t[1]})]);
@@ -9831,6 +9835,47 @@ function openSettings(){
   p.appendChild(tbar);
   TABS.forEach(function(t){p.appendChild(t[2])});
   showTab(settab);
+  /* swipe the panel sideways to step through Settings / Backup / About */
+  (function(){
+    var x0=0,y0=0,t0=0,on=false,ax=null,vx=0,lx=0,lt=0,cur=null;
+    function panel(){for(var i=0;i<TABS.length;i++)if(TABS[i][0]===settab)return TABS[i][2]}
+    function reset(anim){
+      if(!cur)return;var q=cur;cur=null;
+      q.style.transition=anim?'transform .18s ease-out,opacity .18s':'none';q.style.transform='';q.style.opacity='';
+      if(anim)setTimeout(function(){q.style.transition=''},220);else q.style.transition='';
+    }
+    p.addEventListener('touchstart',function(e){
+      on=false;ax=null;
+      if(e.touches.length!==1)return;
+      var tg=e.target;
+      if(tg.closest&&tg.closest('input,textarea,select,[contenteditable],.stabs,.pop,.dpick,pre,code'))return;
+      var t=e.touches[0];if(t.clientX<22||t.clientX>innerWidth-22)return;
+      x0=lx=t.clientX;y0=t.clientY;t0=lt=Date.now();vx=0;on=true;
+    },{passive:true});
+    p.addEventListener('touchmove',function(e){
+      if(!on||e.touches.length!==1)return;
+      var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+      if(!ax){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;ax=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y'}
+      if(ax!=='x')return;
+      cur=cur||panel();if(!cur)return;
+      if(e.cancelable)e.preventDefault();
+      var now=Date.now();if(now>lt){vx=vx*.4+((t.clientX-lx)/(now-lt))*.6;lx=t.clientX;lt=now}
+      var off=Math.max(-56,Math.min(56,Math.round(dx*.6)));
+      cur.style.transition='none';cur.style.transform='translateX('+off+'px)';cur.style.opacity=String(1-Math.min(.35,Math.abs(off)/150));
+    },{passive:false});
+    p.addEventListener('touchcancel',function(){on=false;ax=null;reset(true)},{passive:true});
+    p.addEventListener('touchend',function(e){
+      var a=ax;ax=null;
+      if(!on){reset(true);return}on=false;
+      var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0,adx=Math.abs(dx),fast=Math.abs(vx)>.45&&vx*dx>0;
+      var sel=window.getSelection&&String(window.getSelection());
+      if(a!=='x'||sel||!(adx>Math.abs(dy)*1.1&&(adx>=62||(fast&&adx>=26)))){reset(true);return}
+      var i=-1,dir=dx<0?1:-1;for(var k=0;k<TABS.length;k++)if(TABS[k][0]===settab)i=k;
+      var j=i+dir;if(i<0||j<0||j>=TABS.length){reset(true);return}
+      reset(false);showTab(TABS[j][0],dir);
+      try{tbtn[settab].scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}
+    },{passive:true});
+  })();
   p.appendChild(h('p',{class:'snote acredit'},[T.credit[0],h('a',{href:'https://www.instagram.com/kaybid/',target:'_blank',rel:'noopener noreferrer',text:'@kaybid'}),T.credit[1]]));
   p.appendChild(h('p',{class:'snote abeta',text:T.betaNote}));
   showSheet(p,true);
@@ -10896,6 +10941,51 @@ document.addEventListener('click',function(e){
 },true);
 
 /* ---------- gestures ---------- */
+/* Timeless notes: swipe the page sideways to step through the categories, in the order of the chip row */
+(function(){
+  var x0=0,y0=0,t0=0,on=false,ax=null,vx=0,lx=0,lt=0,el=null;
+  function order(){return ['every','all','def'].concat(S.nb.tabs.map(function(t){return t.id}))}
+  function ready(e){
+    if(view!=='nb'||nbMode!=='notes'||!sheet.hidden||document.body.classList.contains('nbdragging'))return false;
+    if(nbTab==='trash')return false;
+    var tg=e.target;
+    if(!tg.closest||tg.closest('.nbrow,.nbtabs,.nav,#tabs,#toast,input,textarea,select,[contenteditable],.imgs,.tbwrap,.ntbl,.nmenu,.pop,.lkp'))return false;
+    return true;
+  }
+  function reset(anim){
+    if(!el)return;var q=el;el=null;
+    q.style.transition=anim?'transform .18s ease-out,opacity .18s':'none';q.style.transform='';q.style.opacity='';
+    if(anim)setTimeout(function(){q.style.transition=''},220);else q.style.transition='';
+  }
+  document.addEventListener('touchstart',function(e){
+    on=false;ax=null;
+    if(e.touches.length!==1||!ready(e))return;
+    var t=e.touches[0];if(t.clientX<22||t.clientX>innerWidth-22)return;
+    x0=lx=t.clientX;y0=t.clientY;t0=lt=Date.now();vx=0;on=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!on||e.touches.length!==1)return;
+    var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(!ax){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;ax=Math.abs(dx)>Math.abs(dy)*1.15?'x':'y'}
+    if(ax!=='x')return;
+    el=el||document.querySelector('.nbbody');if(!el)return;
+    if(e.cancelable)e.preventDefault();
+    var now=Date.now();if(now>lt){vx=vx*.4+((t.clientX-lx)/(now-lt))*.6;lx=t.clientX;lt=now}
+    var off=Math.max(-56,Math.min(56,Math.round(dx*.6)));
+    el.style.transition='none';el.style.transform='translateX('+off+'px)';el.style.opacity=String(1-Math.min(.35,Math.abs(off)/150));
+  },{passive:false});
+  document.addEventListener('touchcancel',function(){on=false;ax=null;reset(true)},{passive:true});
+  document.addEventListener('touchend',function(e){
+    var a=ax;ax=null;
+    if(!on){reset(true);return}on=false;
+    var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0,adx=Math.abs(dx),fast=Math.abs(vx)>.45&&vx*dx>0;
+    var sel=window.getSelection&&String(window.getSelection());
+    if(a!=='x'||sel||!(adx>Math.abs(dy)*1.1&&(adx>=62||(fast&&adx>=26)))){reset(true);return}
+    var o=order(),i=o.indexOf(nbTab),dir=dx<0?1:-1,j=i+dir;
+    if(i<0||j<0||j>=o.length){reset(true);return}/* first / last category: the page just springs back */
+    reset(false);nbSlide=dir;nbRedraw(o[j]);
+  },{passive:true});
+})();
 var pageEl=document.getElementById('page'),sx=null,sy=0,st=0,swAx=null,swVx=0,swLx=0,swLt=0;
 pageEl.addEventListener('touchstart',function(e){
   if(e.touches.length!==1){sx=null;return}
