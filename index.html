@@ -1041,6 +1041,17 @@ body.tfopen{overflow:hidden}
 .pjrow .bar{flex:none;width:min(96px,34vw);height:3px;border-radius:3px;background:var(--rule);overflow:hidden}
 .pjrow .bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
 .pjrow.done .pt{text-decoration:line-through;color:var(--ink-faint)}
+.pjtool{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 2px}
+.pjlist.pjcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 0 10px}
+@media(min-width:760px){.pjlist.pjcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.pjlist.pjcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pjcards .pjrow{grid-template-columns:26px minmax(0,1fr);grid-template-areas:"cb t" "pv pv" "m m" "d d";align-content:start;row-gap:6px;min-height:118px;box-sizing:border-box;padding:12px 12px 10px;border:1px solid var(--rule);border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+.pjcards .pjrow .pt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.pjcards .pjrow .pjpv{grid-area:pv;min-width:0}
+.pjcards .pjrow .pjpl{font:400 12.5px/1.45 var(--sans);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pjcards .pjrow .pm{align-self:end}
+.pjcards .pjrow .bar{flex:1;width:auto}
+.pjcards .pjrow>:nth-child(4){grid-area:d;justify-self:start}
 .pjrow{transition:transform .14s ease;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .pjrow.dragging{transition:none;position:relative;z-index:3;background:var(--blue-wash);box-shadow:0 4px 14px rgba(40,36,28,.14)}
 .pbtn{flex:none;width:28px;height:28px;font:600 13px/1 var(--sans);border:1.5px solid var(--ink-soft);color:var(--ink-soft);background:none}
@@ -1626,6 +1637,7 @@ select option:disabled{color:var(--ink-faint)}
 .imgs .imadd:hover{color:var(--ink)}
 .imbar{margin:12px 0 2px}
 .imdrop{outline:2px dashed var(--blue);outline-offset:3px;border-radius:12px}
+button.imdrop{outline-style:solid;background:var(--blue-wash);color:var(--blue);border-color:var(--blue);transform:scale(1.1)}
 .nimgb svg{width:18px;height:18px;display:block}
 .imgs[hidden],.nimc[hidden]{display:none}
 .nimc{display:flex;align-items:center;gap:4px;margin:3px 0 0;color:var(--ink-faint);font:500 12px/1 var(--sans)}
@@ -6085,11 +6097,11 @@ function nbDrag(more,row,n,trashMode,closeMenu){
 var PLANS_ON=false; /* Planlar bölümü şimdilik ertelendi: kodu ve verisi duruyor, arayüzde görünmüyor */
 var nbMode='notes',planId=null,planView='path',PL_LAY=['day','week','month','year','decade'];
 var NBUI_KEY=STORE+'.nbui';
-var nbLast='',nbFV={},nbView='',nbHome='tabs',nbModal=false,nbMAnim=false,nbMSlide=0;
+var pjView='list',nbLast='',nbFV={},nbView='',nbHome='tabs',nbModal=false,nbMAnim=false,nbMSlide=0;
 function nbCards(){return (nbView||(window.innerWidth>=760?'card':'list'))==='card'}
 function nbFolderCards(id){return nbFV[id]==='card'}
-(function(){try{var o=JSON.parse(localStorage.getItem(NBUI_KEY)||'null');if(o){if(o.m==='projects')nbMode='projects';if(typeof o.t==='string'&&o.t&&o.t!=='trash'&&o.t!=='def')nbTab=o.t;if(o.v==='card'||o.v==='list')nbView=o.v;if(typeof o.l==='string')nbLast=o.l.slice(0,40);if(o.f&&typeof o.f==='object'){Object.keys(o.f).slice(0,40).forEach(function(k){if(o.f[k]==='card'||o.f[k]==='list')nbFV[k]=o.f[k]})}}}catch(e){}})();
-function nbuiSave(){try{localStorage.setItem(NBUI_KEY,JSON.stringify({m:nbMode,t:nbTab,v:nbView,h:nbHome,l:nbLast,f:nbFV}))}catch(e){}}
+(function(){try{var o=JSON.parse(localStorage.getItem(NBUI_KEY)||'null');if(o){if(o.m==='projects')nbMode='projects';if(typeof o.t==='string'&&o.t&&o.t!=='trash'&&o.t!=='def')nbTab=o.t;if(o.v==='card'||o.v==='list')nbView=o.v;if(o.p==='card')pjView='card';if(typeof o.l==='string')nbLast=o.l.slice(0,40);if(o.f&&typeof o.f==='object'){Object.keys(o.f).slice(0,40).forEach(function(k){if(o.f[k]==='card'||o.f[k]==='list')nbFV[k]=o.f[k]})}}}catch(e){}})();
+function nbuiSave(){try{localStorage.setItem(NBUI_KEY,JSON.stringify({m:nbMode,t:nbTab,v:nbView,h:nbHome,l:nbLast,f:nbFV,p:pjView}))}catch(e){}}
 function plAll(){return (S.nb&&Array.isArray(S.nb.plans))?S.nb.plans:[]}
 function plList(){if(!Array.isArray(S.nb.plans))S.nb.plans=[];return S.nb.plans}
 function findPlan(id){if(!id)return null;var a=plAll();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
@@ -7382,7 +7394,7 @@ function ensureRec(it){
   });
   if(rest.length)pj.notes=rest.join('\n');
   delete it.note;
-  S.projects.push(pj);it.pj=pj.id;queueSave();return pj;
+  S.projects.unshift(pj);it.pj=pj.id;queueSave();return pj;
 }
 function deleteProject(pj){
   var i=S.projects.indexOf(pj);if(i<0)return null;
@@ -8142,7 +8154,7 @@ function sheetTabs(active,ctx,meta){
   ]);
 }
 function newProject(){
-  var pj={id:uid(),title:'',todos:[]};S.projects.push(pj);queueSave();openProject(pj.id,true);
+  var pj={id:uid(),title:'',todos:[]};S.projects.unshift(pj);queueSave();openProject(pj.id,true);
 }
 /* projects: hold (touch) or drag (mouse) a band to reorder; the new order is written back into S.projects */
 var pjDragLast=0;
@@ -8252,7 +8264,7 @@ function pjArcDrag(row,pj,list,redraw){
   function slotAt(y){var rs=actRows(),n=0;rs.forEach(function(r){var q=r.getBoundingClientRect();if(q.top+q.height/2<y)n++});return {n:n,rows:rs}}
   function mark(){
     if(!st)return;
-    var q=list.getBoundingClientRect(),lb=document.querySelector('.pjwrap .pjnew'),nb=lb?lb.getBoundingClientRect().bottom:q.bottom;
+    var q=list.getBoundingClientRect(),nb=q.bottom+56;
     st.over=st.y<nb+4;
     list.classList.toggle('pjhot',st.over);
     actRows().concat(arcRows()).forEach(function(r){r.classList.remove('pjins')});
@@ -8337,7 +8349,10 @@ var pjArcOpen=false;
 function pjListEl(redraw){
   syncProjects();
   var wrap=h('div',{class:'pjwrap'});
-  var list=h('div',{class:'pjlist'});
+  var pjCd=pjView==='card';
+  var list=h('div',{class:'pjlist'+(pjCd?' pjcards':'')});
+  var pjAny=S.projects.some(function(x){return !x.n&&!x.ar});
+  wrap.appendChild(h('div',{class:'pjtool'},[h('button',{class:'pjnew',type:'button',text:T.pjNew,onclick:function(){leaveSheet();newProject()}})].concat(pjAny?[h('button',{type:'button',class:'ntrash ntblb','aria-pressed':String(pjCd),'aria-label':pjCd?T.nbViewList:T.nbViewCard,title:pjCd?T.nbViewList:T.nbViewCard,html:pjCd?VLIST_I:VGRID_I,onclick:function(){pjView=pjCd?'list':'card';nbuiSave();redraw()}})]:[])));
   if(!S.projects.some(function(x){return !x.n&&!x.ar}))list.appendChild(h('p',{class:'pjempty',text:S.projects.some(function(x){return !x.n&&x.ar})?T.pjAllArc:T.pjEmpty}));
   var pl=S.projects.filter(function(x){return !x.n&&!x.ar});
   var dn=pl.filter(function(x){return !pjIsDone(x)}).concat(pl.filter(pjIsDone));
@@ -8357,11 +8372,14 @@ function pjListEl(redraw){
       pjSchedule(pj,v);redraw();
     },function(){pjUnschedule(pj);redraw()},'',T.calendar);
     row.appendChild(cb);row.appendChild(title);row.appendChild(meta);row.appendChild(dt);
-    row._pj=pj;pjRowDrag(row,list,redraw);
+    if(pjCd){
+      var pvs=pj.todos.filter(function(t){return !t.g&&!t.tb&&!t.done&&(t.text||'').trim()}).slice(0,3);
+      if(pvs.length)row.appendChild(h('div',{class:'pjpv'},pvs.map(function(t){return h('div',{class:'pjpl',text:t.text.trim()})})));
+    }
+    row._pj=pj;if(!pjCd)pjRowDrag(row,list,redraw);
     list.appendChild(row);
   });
   wrap.appendChild(list);
-  wrap.appendChild(h('button',{class:'pjnew wide',type:'button',text:T.pjNew,onclick:function(){leaveSheet();newProject()}}));
   var arc=S.projects.filter(function(x){return !x.n&&x.ar});
   if(arc.length){
     var box=h('div',{class:'pjarcbox'});
@@ -8624,6 +8642,7 @@ function imPicker(owner,redo,cls){
   var fi=h('input',{type:'file',accept:'image/*',multiple:'multiple',hidden:true,tabindex:'-1','aria-hidden':'true'});
   fi.addEventListener('change',function(){var f=imFiles(fi);fi.value='';imAdd(owner,f,redo)});
   var b=h('button',{type:'button',class:cls,'aria-label':T.imgAdd,title:T.imgAdd,html:IMG_I,onmousedown:function(e){e.preventDefault()},onclick:function(e){e.stopPropagation();if((owner.im||[]).length>=IM_MAX){toast(T.imgMax);return}fi.click()}});
+  imDropOn(b,owner,redo);
   return [b,fi];
 }
 /* files dropped from the desktop or pasted from the clipboard */
