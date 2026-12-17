@@ -2569,6 +2569,9 @@ syncNote:'Connect once and Defter does the rest: your notes are saved in a hidde
 var LAYERS=['day','week','month','year','decade'];
 function visLayers(){return S.noDec?LAYERS.filter(function(l){return l!=='decade'}):LAYERS}
 var STORE='defter.v1';
+/* remember which screen the person is on, so a reload (or the phone killing the tab) lands back there */
+var NAV_KEY=STORE+'.nav',NAV_FRESH=12*3600*1000;
+function navSave(){try{localStorage.setItem(NAV_KEY,JSON.stringify({v:view,a:dkey(anchor),t:dkey(today()),m:(view==='nb'&&nbModal)?1:0,at:Date.now()}))}catch(e){}}
 var GCLIENT='73590225069-fv94bc3b7968iqu1o763c0h1ljcvd817.apps.googleusercontent.com';
 var STANDALONE=!(window.claude&&window.claude.use);
 var SYNC_OK=STANDALONE&&!!GCLIENT;
@@ -4846,7 +4849,7 @@ function render(){
   }
   pinB.hidden=false;srB.hidden=false;if(msOn)msMark();fitAll();fitTitle();if(view==='nb')nbFitModes();tourSoon();
   if(S.lite){ltShow();var ae0=document.activeElement,lb0=document.getElementById('lite');if(!(ae0&&ae0.tagName==='TEXTAREA'&&lb0.contains(ae0)&&!ltD))ltRender()}
-  histSync();
+  histSync();navSave();
 }
 
 /* ---------- sheets ---------- */
@@ -6258,6 +6261,14 @@ var PLANS_ON=false; /* Planlar bölümü şimdilik ertelendi: kodu ve verisi dur
 var nbMode='notes',planId=null,planView='path',PL_LAY=['day','week','month','year','decade'];
 var NBUI_KEY=STORE+'.nbui';
 var pjView='',nbLast='',nbFV={},nbView='',nbHome='tabs',nbModal=false,nbMAnim=false,nbMSlide=0;
+(function(){try{
+  var o=JSON.parse(localStorage.getItem(NAV_KEY)||'null');
+  if(!o||typeof o.at!=='number'||Date.now()-o.at>NAV_FRESH||Date.now()<o.at)return;
+  if(o.v!=='nb'&&visLayers().indexOf(o.v)<0)return;
+  view=o.v;
+  if(typeof o.a==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.a)){anchor=pd(o.a);if(o.t!==dkey(today())&&o.a===o.t)anchor=today()}
+  if(view==='nb'&&o.m&&nbMode==='notes'&&nbHome==='tabs')nbModal=true;
+}catch(e){}})();
 function pjLayout(){var v=pjView||(window.innerWidth>=760?'list2':'list');if(v==='list2'&&window.innerWidth<520)v='list';return v}
 function nbL2ok(v){return v==='list2'&&window.innerWidth<520?'list':v}
 function nbHomeLay(){return nbL2ok(nbView||(window.innerWidth>=760?'card':'list'))}
