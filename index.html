@@ -3661,7 +3661,7 @@ function makeRtStrip(key,empty){
       cell.classList.toggle('done',x.done);cb.setAttribute('aria-pressed',String(x.done));
       wrap.classList.toggle('rtall',allDone());queueSave();
     }});
-    var tx=h('button',{class:'rtct',type:'button',title:x.text,text:x.text,onclick:function(){if(isProjOrigin(x))openSheet(findItem(x.id)||x);else openRtCard(key)}});
+    var tx=h('button',{class:'rtct',type:'button',title:dispText(x.text),text:dispText(x.text),onclick:function(){if(isProjOrigin(x))openSheet(findItem(x.id)||x);else openRtCard(key)}});
     attachDrag(cb,cell);attachDrag(tx,cell);
     cell.appendChild(cb);cell.appendChild(tx);
     sc.appendChild(cell);
@@ -3768,15 +3768,19 @@ function openRtCard(key){
         x.done=!x.done;if(x.done)justDone[x.id]=1;else delete justDone[x.id];
         row.classList.toggle('done',x.done);cb.setAttribute('aria-pressed',String(x.done));queueSave();upd();
       }});
-      var ttl=h('input',{class:'rtt rtedit',type:'text',value:x.text,maxlength:'200','aria-label':T.rename,enterkeyhint:'done',autocomplete:'off',spellcheck:'false'});
+      var ttl=h('input',{class:'rtt rtedit',type:'text',value:dispText(x.text),maxlength:'200','aria-label':T.rename,enterkeyhint:'done',autocomplete:'off',spellcheck:'false'}),ttEd=false;
+      /* bağlantı/biçim kodları ([ad](adres), **kalın** …) yalnızca yazarken görünür; dışarıda sadece adı görünür */
+      function ttShow(){ttl.value=dispText(x.text)}
+      ttl.addEventListener('focus',function(){if(ttl.readOnly)return;ttEd=true;ttl.value=x.text});
       ttl.addEventListener('keydown',function(e){
         if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ttl.blur()}
         else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ttl.value=x.text;ttl.blur()}
       });
       ttl.addEventListener('blur',function(){
+        if(!ttEd)return;ttEd=false;
         var v=ttl.value.replace(/[\r\n]+/g,' ').trim();
-        if(!v){ttl.value=x.text;return}
-        if(v!==x.text){rtRename(x,v);ttl.value=v}
+        if(v&&v!==x.text)rtRename(x,v);
+        ttShow();
       });
       if(isProjOrigin(x)){ttl.readOnly=true;ttl.classList.add('rtpjt');ttl.addEventListener('click',function(){openIt()})}
       var t=rtTimeOf(x);
