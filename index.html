@@ -122,11 +122,11 @@ h1{margin:0;font-weight:inherit}
 .jrta:focus-visible{outline:0}.jrta::placeholder{color:var(--ink-faint)}
 .jrfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 2px;min-height:34px}
 .jrsv{font:12.5px/1 var(--sans);color:var(--ink-faint);opacity:0;transition:opacity .25s}.jrsv.on{opacity:1}
-.jrfsw{display:flex;align-items:center;gap:6px}
+.jrfsw{display:flex;align-items:center;gap:4px}
 @media (max-width:340px){.jrfoot>.jrnv:first-child span:first-child,.jrfoot>.jrnv:last-child span:last-child{display:none}}
 @media (max-width:360px){.jrfoot{gap:2px}.jrfsw{gap:4px}.jrfs{width:28px}.jrnv{padding:8px 0;font-size:11.5px;gap:2px;max-width:none;flex:0 1 auto;min-width:0}}
 .jrimgs{flex:none;padding:6px 2px 4px;max-height:104px;overflow-y:auto}.jrimgs .imgs{gap:6px}.jrimb svg{width:17px;height:17px}
-.jrfs{width:34px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--ink-soft)}.jrfs svg{width:16px;height:16px}.jrfs:disabled{opacity:.35}
+.jrfs{width:31px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--chip);color:var(--ink-soft)}.jrfs svg{width:16px;height:16px}.jrfs:disabled{opacity:.35}
 .jrnv{display:inline-flex;align-items:center;gap:3px;padding:8px 6px;font:600 12.5px/1 var(--sans);color:var(--blue);max-width:38%;white-space:nowrap}
 .jrnv[disabled]{visibility:hidden}
 .jrmenu{display:flex;flex-direction:column;gap:8px;padding:6px 0 10px;border-bottom:1px solid var(--rule);margin-bottom:6px}
@@ -699,6 +699,17 @@ body:has(.nbmov){overflow:hidden}
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--row) - 1px),var(--rule) calc(var(--row) - 1px),var(--rule) var(--row));
 }
 .lines.margin{background-clip:padding-box;background-color:var(--sheet);border:1px solid var(--rule);border-radius:20px;padding:0 10px 0 4px;overflow:hidden}
+.lines.hashead.margin::before{top:var(--row)}
+.rtstrip{display:flex;align-items:stretch;height:var(--row);margin:0 0 0 -4px;width:0;min-width:calc(100% + 14px);box-sizing:border-box;padding-left:4px;background:var(--sheet);box-shadow:inset 0 -1px 0 var(--rule-strong)}
+.rtsi{flex:0 0 33px;display:grid;place-items:center;color:var(--blue);cursor:pointer}.rtsi svg{width:18px;height:18px}
+.rtstrip.rtall .rtsi{color:var(--ink-faint)}
+.rtsc{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.rtsc::-webkit-scrollbar{display:none}.rtsc.grabbing{cursor:grabbing;user-select:none}
+.rtstrip.rtmore .rtsc{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+.rtcell{flex:0 0 auto;max-width:78%;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 11px 0 9px;box-shadow:inset 1px 0 0 var(--rule-strong)}
+.rtcell .rtck{flex:none;width:24px;height:var(--row);cursor:pointer}
+.rtcell .rtct{min-width:0;flex:0 1 auto;max-width:8.5em;text-align:left;font-family:var(--hand);font-size:calc(var(--row)*.5*var(--hs));line-height:var(--row);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.rtcell.done .rtct{color:var(--ink-faint)}
 .lines.margin::before{content:"";position:absolute;left:37px;top:0;bottom:0;width:1px;background:var(--blue-soft);pointer-events:none}
 .row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto auto auto;align-items:start;min-height:var(--row)}
 .cb{height:var(--row);display:grid;place-items:center;color:var(--ink-faint);cursor:grab}
@@ -750,6 +761,50 @@ body.bxdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .row.isproj .more,.qrow.isproj .more{display:none!important}
 .pjmk{display:flex;align-items:center;gap:8px;margin:6px 4px 2px;padding:10px 8px;font:600 14px/1.1 var(--sans);color:var(--pj)}
 .pjmk svg{width:18px;height:18px;flex:none}
+.mkrow{display:flex;flex-wrap:wrap;gap:0 18px}
+.pjmk.rtmk{color:var(--blue)}
+.mkrow{gap:0 2px;align-items:center}
+.cvb{display:inline-flex;align-items:center;gap:7px;margin:8px 0 2px}
+.cvb svg{width:18px;height:18px;flex:none}
+.cvb.cvp{color:var(--pj)}.cvb.cvr{color:var(--blue)}
+.rpt{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 10px;border-radius:12px;background:var(--chip);font:500 13.5px/1.2 var(--sans);color:var(--ink);text-align:left;min-width:0}
+.rpt .rpi{flex:none;display:grid;place-items:center;width:20px;height:20px;color:var(--ink-soft)}.rpt .rpi svg{width:19px;height:19px}
+.rpt .rpx{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.rpt.on{background:var(--blue-wash);color:var(--blue);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--blue)}.rpt.on .rpi{color:var(--blue)}
+.rpm2f{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.rpm2l{font:500 13px/1 var(--sans);color:var(--ink-soft)}
+.rpt.rpt-rt{flex:0 0 auto;min-height:38px;border-radius:8px;color:var(--blue);background:var(--blue-wash)}.rpt.rpt-rt .rpi{color:var(--blue)}.rpt.rpt-rt svg{width:17px;height:17px}
+.rtadd{display:flex;gap:8px;align-items:center;padding:6px 0 4px;border-top:1px solid var(--rule)}
+.rtaddb{display:inline-flex;align-items:center;gap:8px;padding:10px 4px;font:600 14px/1 var(--sans);color:var(--blue)}.rtplus{font:500 20px/1 var(--sans)}
+.rtin{flex:1;min-width:0;box-sizing:border-box;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);outline:0;font:15px/1.2 var(--sans);color:var(--ink)}.rtin:focus{border-color:var(--blue)}
+.rtgob{height:40px;padding:0 16px;border-radius:10px;background:var(--blue);color:var(--paper);font:600 14px/1 var(--sans)}
+.rtlist{max-height:52vh;overflow-y:auto}
+.rpsep{height:1px;background:var(--rule);margin:5px 8px}
+.rtpl{display:inline-flex;align-items:center;gap:8px;color:var(--blue)}.rtpl svg{width:18px;height:18px;flex:none}
+.pmenu.rtpop{width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow-y:auto;box-sizing:border-box}
+.rtt0{display:flex;align-items:center;gap:8px;color:var(--blue)}.rtt0 svg{width:18px;height:18px}
+.rtl2{font:600 12px/1 var(--sans);color:var(--ink-soft);margin:2px 2px 8px}
+.rtchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rtchips .rpc{flex:0 0 auto;padding:9px 12px}
+.rtrow2{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rtrow2 .rpc{flex:0 0 auto;padding:9px 12px}
+.rtrem2 .rpc[hidden]{display:none}
+.rtacts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.rtacts .rcno{padding:8px 4px;background:none}
+.rtlnk{padding:8px 4px;color:var(--ink-soft);font:500 13.5px/1 var(--sans)}
+.rtlist{padding:4px 0 8px}
+.rtgrip{flex:none;width:22px;height:40px;margin-left:-6px;margin-right:-4px;display:grid;place-items:center;color:var(--ink-faint);cursor:grab;touch-action:none}.rtgrip svg{width:14px;height:14px}
+.rtr{position:relative}.rtsorting .rtr{transition:transform .14s ease}.rtr.rtdrag{transition:none!important;z-index:3;background:var(--sheet);box-shadow:0 6px 18px rgba(0,0,0,.25);border-radius:10px;cursor:grabbing}
+.rtedit,.rtedit:focus,.rtedit:focus-visible{background:none;border:0;outline:0!important;box-shadow:none!important;border-radius:0;width:100%;min-width:0;caret-color:var(--ink)}
+.rtr.done .rtedit{color:var(--ink-faint)}
+.rtr{border-top:1px solid var(--rule)}.rtr:first-child{border-top:0}
+.rtrm{display:flex;align-items:center;gap:6px;min-height:46px;--row:44px}
+.rtt{flex:1;min-width:0;padding:6px 2px;font:400 calc(21px*var(--hs))/1.2 var(--hand);color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.rtdi{color:var(--ink-faint);font:500 12px var(--sans)}
+.rtg{flex:none;display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:7px;background:var(--chip);font:600 11px/1.2 var(--sans);color:var(--ink-soft);white-space:nowrap}.rtg svg{width:10px;height:10px}
+.rtr .more{flex:none}
+.rtd{padding:0 6px 10px 36px;font:13.5px/1.4 var(--sans);color:var(--ink-soft);white-space:pre-wrap}
+.rtprog{font:600 12px/1 var(--sans);color:var(--ink-soft)}
 .done .view{color:var(--ink-faint);text-decoration:line-through;text-decoration-thickness:1.5px}
 .done.open textarea{color:var(--ink-soft);-webkit-text-fill-color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1.5px}
 .pjbtn{height:var(--row,30px);width:26px;display:grid;place-items:center;color:var(--blue)}
@@ -937,6 +992,7 @@ body.tfopen{overflow:hidden}
 .argr,.arpgs{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 0}
 .argr::-webkit-scrollbar,.arpgs::-webkit-scrollbar{display:none}
 .argr>*,.arpgs>*{flex:none}
+.argr,.arpgs{cursor:grab}.argr .arcp,.arpgs .arcp{cursor:pointer}.argr.grabbing,.arpgs.grabbing{cursor:grabbing;user-select:none}.argr.grabbing .arcp,.arpgs.grabbing .arcp{cursor:grabbing}
 .arcp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px;background:var(--chip);color:var(--ink);font:500 13.5px/1 var(--sans);touch-action:manipulation}
 .arcp span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arcp.on{background:var(--ink);color:var(--paper)}
@@ -961,11 +1017,27 @@ body.tfopen{overflow:hidden}
 .artt{font:600 15px/1.3 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arm{font:12.5px/1.3 var(--sans);color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .arnt{font:13px/1.35 var(--sans);color:var(--ink-soft);margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.arlr.seen .artile,.arlr.seen .arbody{opacity:.5}
-.arlr.seen .artt{text-decoration:line-through}
-.archk,.armore{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--ink-faint);touch-action:manipulation}
+.archk,.armore{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--ink-faint);touch-action:manipulation}
+.archk svg{width:22px;height:22px}
 .archk[aria-pressed="true"]{color:var(--blue)}
-.archk svg{width:17px;height:17px}
+.archk:not([aria-pressed="true"]) path,.arck:not([aria-pressed="true"]) path{display:none}
+.archk[aria-pressed="true"] rect{fill:currentColor}
+.archk[aria-pressed="true"] path{stroke:#fff;stroke-width:2.2}
+.arst{flex:none;font:600 12px/1 var(--sans);letter-spacing:1px;color:#d8a31a;white-space:nowrap}
+.arlist.g2 .arst{display:none}
+.arlist.card .arst{display:block;margin-top:3px;font-size:11px}
+.arlist.g2 .arlr.seen .artile{position:relative}
+.arlist.g2 .arlr.seen .artile::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:4px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.3l2 2 4-4.3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.arck{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 4px 0 0;font:500 14.5px/1 var(--sans);color:var(--ink);touch-action:manipulation}
+.arck svg{width:22px;height:22px;color:var(--ink-faint)}
+.arck[aria-pressed="true"] svg{color:var(--blue)}
+.arck[aria-pressed="true"] rect{fill:currentColor}
+.arck[aria-pressed="true"] path{stroke:#fff;stroke-width:2.2}
+.arrate{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.arstars{display:inline-flex;align-items:center;gap:2px}
+.arstars button{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--ink-faint);touch-action:manipulation}
+.arstars button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.arstars button.on{color:#d8a31a}.arstars button.on svg{fill:currentColor}
 .arlist:not(.g2):not(.card) .armain{padding:6px 0;gap:10px}
 .arlist:not(.g2):not(.card) .artile{width:32px;height:32px;border-radius:9px}
 .arlist:not(.g2):not(.card) .artile svg{width:17px;height:17px}
@@ -974,11 +1046,16 @@ body.tfopen{overflow:hidden}
 .argt{flex:none;max-width:36%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1 var(--sans);color:var(--ink-faint)}
 .arlist.g2 .argt,.arlist.card .argt{display:none}
 .armore svg{width:17px;height:17px}.armore[aria-pressed="true"]{background:var(--blue-wash);color:var(--blue)}
-.arpanel{padding:2px 0 14px 56px;display:flex;flex-direction:column;gap:8px}
+.arpanel{padding:0 0 10px 42px;display:flex;flex-direction:column;gap:6px}
 .arin{width:100%;box-sizing:border-box;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--paper);outline:0;font:15px/1.2 var(--sans);color:var(--ink)}
 .arin:focus{border-color:var(--blue)}
 .arlbl{font:600 12px/1 var(--sans);color:var(--ink-faint);margin-top:2px}
 .arpact{display:flex;justify-content:flex-end}
+.arpanel .arin{height:32px;padding:0 10px;border-radius:8px;font-size:14px}
+.arpanel .arrate{flex-wrap:nowrap;gap:6px}
+.arpanel .arck{min-height:32px;font-size:14px;gap:7px}.arpanel .arck svg{width:20px;height:20px}
+.arpanel .arstars{margin-left:auto}.arpanel .arstars button{width:28px;height:30px}.arpanel .arstars button svg{width:20px;height:20px}
+.arpanel .arbtn{height:30px;padding:0 12px;font-size:12.5px;border-radius:8px}
 .arlist.g2,.arlist.card{display:grid;margin-top:6px}
 .arlist.g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .arlist.card{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -997,7 +1074,7 @@ body.tfopen{overflow:hidden}
 .arlist.card .arm{font-size:11px}
 .arlist.card .archk,.arlist.card .armore{position:absolute;top:2px;width:28px;height:28px}.arlist.card .archk{left:2px}.arlist.card .armore{right:2px}
 .arlist.card .armore svg{width:15px;height:15px}
-.arlist.g2 .arpanel,.arlist.card .arpanel{padding:0 12px 14px}
+.arlist.g2 .arpanel,.arlist.card .arpanel{padding:0 10px 10px}
 .artile{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .arlr.ndrag{opacity:.35}
 .arlist .arlr.nins-b{box-shadow:0 -2px 0 0 var(--blue)}.arlist .arlr.nins-a{box-shadow:0 2px 0 0 var(--blue)}
@@ -1008,7 +1085,7 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .nbmh.arh{gap:6px}.nbmh.arh .arlb{width:30px;height:30px;border-radius:10px}.nbmh.arh .arlb svg{width:18px;height:18px}.nbmh.arh .pjseg{gap:0}
 .arsep{flex:none;width:1px;height:22px;background:var(--rule-strong)}
 .arpact{gap:8px}
-.arpgs .arcp{border-radius:10px;height:36px}
+.arpgs .arcp{border-radius:8px;height:28px;padding:0 10px;font-size:13px}
 .arbtn{height:38px;padding:0 16px;border-radius:10px;background:var(--chip);font:600 13px/1 var(--sans);color:var(--ink)}.arbtn.dng{color:var(--danger)}
 .nhlink{border-style:dashed}
 @keyframes popin{from{opacity:0;transform:translateY(4px) scale(.97)}to{opacity:1;transform:none}}
@@ -1033,11 +1110,14 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .pmi:hover{background:var(--chip)}
 .pmi.on{color:var(--blue);background:var(--blue-wash);font-weight:600}
 .pmenu.rcust{min-width:236px;padding:12px}
-.pmenu.rpm{min-width:250px}
+.pmenu.rpm{min-width:300px}
 .rpr{display:flex;align-items:center;gap:6px;padding:4px 8px 6px 12px}
 .rpl{font:500 14.5px/1 var(--sans);color:var(--ink);margin-right:4px}
-.rpc{flex:1 1 0;min-width:0;padding:9px 4px;border-radius:999px;background:var(--chip);font:500 14px/1 var(--sans);color:var(--ink);text-align:center}
+.rpc{flex:1 1 0;min-width:0;padding:9px 4px;border-radius:8px;background:var(--chip);font:500 14px/1 var(--sans);color:var(--ink);text-align:center}
 .rpc:hover{background:var(--blue-wash)}
+.rpr3{padding:6px 8px 4px;gap:6px;align-items:stretch}
+.rpq{display:grid;place-items:center;min-height:54px;padding:6px 4px;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.rpq span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rpc.on{background:var(--blue-wash);color:var(--blue);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--blue)}
 .rct{font:600 13.5px/1.2 var(--sans);color:var(--ink);margin:0 2px 10px}
 .rcs{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -1138,6 +1218,9 @@ body.nbdragging .argr .arcp.over{box-shadow:inset 0 0 0 2px var(--blue)}
 .ttl{display:flex;align-items:center;gap:10px;min-width:0}
 .phead .ttl .sheet-text{flex:0 1 auto}
 .ptask>.npb{flex:none}
+.ptask>.dupt{flex:none;width:34px;height:34px;margin-top:-2px;display:grid;place-items:center;border-radius:50%;color:var(--ink-soft);cursor:pointer}
+.ptask>.dupt:hover{background:var(--chip)}
+.ptask>.dupt svg{width:19px;height:19px;display:block}
 .ptask.rec{align-items:center}
 .ptask.rec .sheet-text{padding:0}
 .stick .phead:has(.rec){align-items:center}
@@ -2363,9 +2446,9 @@ var TX={
     carryweek:'geçen haftadan',subOf:'Alt başlık',subs:'Alt başlıklar',carryyear:'geçen yıldan',pastY:'Geçmiş yıllar',tpYear:'Yıl %{P} geçti',tpYearR:'{N} gün kaldı',tpDec:'10 yıl %{P} geçti',tpDecR:'Yıl {K} / 10',carrymonth:'geçen aydan',bring:'buraya alın',
     pull:'bitmeyenleri bugüne alın',wkShort:'H',openDay:'Güne gidin',mprevPh:'bu gün…',mprojects:'Aktif projeler',mexp:'Genişletin',mcol:'Daraltın',moreN:'+{N} daha',days:'Bu ay',noDays:'Bu ay henüz bir güne yazılmadı.',
     srcGo:'Bağlı olduğu satıra gidin',lkPendMsg:'Taşıdığınız not, şifreyi yazınca bu kategoriye eklenecek.',
-    jrTi:'Günlük',jrPh:'Aklınızdan geçenleri yazın…',jrSaved:'Kaydedildi',jrSmaller:'Yazıyı küçültün',jrBigger:'Yazıyı büyütün',jrPrev:'Önceki gün',jrNext:'Sonraki gün',jrMenu:'Şifre seçenekleri',jrEncOn:'Günlüğü şifreleyin',jrEncNote:'İsteğe bağlı. Günlüğünüzün tamamı bu parolayla şifrelenir; yedekte ve Drive’da da şifreli gider. Parolayı unutursanız günlüğe bir daha ulaşılamaz.',jrLockNow:'Şimdi kilitleyin',jrChg:'Parolayı değiştirin',jrRm:'Şifrelemeyi kaldırın',jrEncd:'Şifreli',jrSetT:'Günlüğü şifreleyin',jrSetB:'Bu parola yalnızca günlüğünüz içindir; Drive şifrenizden ve not kategorisi şifrelerinden ayrıdır.\n<b>Parolayı unutursanız günlük kurtarılamaz.</b>',jrSetGo:'Şifreleyin',jrChgT:'Parolayı değiştirin',jrChgB:'Önce mevcut günlük parolanızı girin.',jrChgGo:'Devam',jrNewT:'Yeni parola',jrNewB:'Yeni günlük parolanızı belirleyin.',jrRmT:'Şifrelemeyi kaldırın',jrRmB:'Günlük yeniden şifresiz saklanacak (Drive senkronu açıksa şifresiz gider). Onaylamak için günlük parolanızı girin.',jrRmGo:'Kaldırın',jrLockedTi:'Günlük kilitli',jrLockedNote:'Parolanızı yazın; doğruysa kendiliğinden açılır.',jrOpen:'Açın',jrOpening:'Açılıyor…',jrBad:'Parola yanlış.',jrAuto:'Günlük kilitlendi',jrNoCry:'Bu tarayıcı şifrelemeyi desteklemiyor.',srchJr:'Günlük',
+    jrTi:'Günlük',jrPh:'Aklınızdan geçenleri yazın…',jrSaved:'Kaydedildi',jrSmaller:'Yazıyı küçültün',jrBigger:'Yazıyı büyütün',jrTime:'Şimdiki saati ekleyin',jrLine:'Ayırıcı çizgi ekleyin',jrPrev:'Önceki gün',jrNext:'Sonraki gün',jrMenu:'Şifre seçenekleri',jrEncOn:'Günlüğü şifreleyin',jrEncNote:'İsteğe bağlı. Günlüğünüzün tamamı bu parolayla şifrelenir; yedekte ve Drive’da da şifreli gider. Parolayı unutursanız günlüğe bir daha ulaşılamaz.',jrLockNow:'Şimdi kilitleyin',jrChg:'Parolayı değiştirin',jrRm:'Şifrelemeyi kaldırın',jrEncd:'Şifreli',jrSetT:'Günlüğü şifreleyin',jrSetB:'Bu parola yalnızca günlüğünüz içindir; Drive şifrenizden ve not kategorisi şifrelerinden ayrıdır.\n<b>Parolayı unutursanız günlük kurtarılamaz.</b>',jrSetGo:'Şifreleyin',jrChgT:'Parolayı değiştirin',jrChgB:'Önce mevcut günlük parolanızı girin.',jrChgGo:'Devam',jrNewT:'Yeni parola',jrNewB:'Yeni günlük parolanızı belirleyin.',jrRmT:'Şifrelemeyi kaldırın',jrRmB:'Günlük yeniden şifresiz saklanacak (Drive senkronu açıksa şifresiz gider). Onaylamak için günlük parolanızı girin.',jrRmGo:'Kaldırın',jrLockedTi:'Günlük kilitli',jrLockedNote:'Parolanızı yazın; doğruysa kendiliğinden açılır.',jrOpen:'Açın',jrOpening:'Açılıyor…',jrBad:'Parola yanlış.',jrAuto:'Günlük kilitlendi',jrNoCry:'Bu tarayıcı şifrelemeyi desteklemiyor.',srchJr:'Günlük',
     lkBtn:'Şifre koyun',lkLockNow:'Kilitleyin',lkChange:'Şifreyi değiştirin',lkRemove:'Şifreyi kaldırın',lkSetTi:'Bu kategoriyi şifreleyin',lkSetNote:'Şifrenizi unutursanız bu kategorideki notlar geri getirilemez; kurtarma kodu yoktur. Notlar bu cihazda ve Drive yedeğinde şifreli saklanır. Açıkken 5 dakika dokunmazsanız kategori kendiliğinden kilitlenir.',lkPw:'Şifre',lkPw2:'Şifre (tekrar)',lkCur:'Şu anki şifre',lkNew:'Yeni şifre',lkGo:'Şifreleyin',lkGoWeak:'Yine de şifreleyin',lkWeak:'Kısa şifre kolay tahmin edilir; en az 6 karakter önerilir.',lkMis:'Şifreler aynı değil',lkEmpty:'Şifreyi yazın',lkBad:'Şifre yanlış',lkFail:'Şifrelenemedi',lkSaved:'Kategori şifrelendi',lkChanged:'Şifre değişti',lkRemoved:'Şifre kaldırıldı',lkLocked:'Kategori kilitlendi',lkAuto:'Şifreli kategoriler kilitlendi',lkPanelTi:'Bu kategori şifreli',lkPanelNote:'Şifrenizi unutursanız notlar geri getirilemez.',lkOpen:'Açın',lkOpening:'Açılıyor…',lkDelTab:'Kategoriyi ve notlarını silin',lkDelSure:'Notlar da silinecek. Emin misiniz?',lkNo:'Bu tarayıcı şifrelemeyi desteklemiyor.',
-    openLink:'Linki açın',arTile:'Link arşivi',arPaste:'Link yapıştırın',arBad:'Geçerli bir link yapıştırın',arDup:'Bu link zaten var',arAllG:'Hepsi',arNoG:'Grupsuz',arAddG:'Grup ekleyin',arGPh:'Grup adı',arEditG:'Grupları düzenleyin',arGDone:'Bitti',arGMax:'En fazla 12 grup olabilir',arCnt:'{n} link',arTodo:'{n} izlenecek',arOnlyNew:'Sadece izlenmeyenler',arPlAll:'Tümü',arPlWeb:'Web',arPlMu:'Müzik',arPlSh:'Kısa',arSeenSet:'İzlendi olarak işaretleyin',arSeenUnset:'İzlenmedi olarak geri alın',arTi:'Başlık',arNt:'Kısa not',arGrp:'Grup',arDel:'Silin',arEmpty:'Henüz link yok. Bir link yapıştırarak başlayın.',arEmptyF:'Bu filtrede link yok.',arHint:'Linkleri gruplamak için önce grup ekleyin.',arEdit:'Düzenleyin',arSeenB:'İzledim',arUnseenB:'İzlenmedi',arDragHint:'Satırı basılı tutup bir gruba sürükleyin',arNoGDrag:'Sürüklemek için önce bir grup ekleyin (+)',nbPrev:'Önceki not',nbNext:'Sonraki not',nbSortHint:'Notlar zamana göre sıralı. Elle sıralamak için ⇅ düğmesine dokunun.',nbHomeOn:'Kategorileri ana ekranda gösterin',nbHomeOff:'Tüm notları tek listede gösterin',nbTabsHint:'Bir kategoriye dokunun',nbTabsLbl:'Kategoriler',nbFolderPick:'Kategori seçin',nbFull:'Tam ekran düzenleyin',nbFullDone:'Bitti',nbViewCard:'Kart görünümü',nbViewList:'Liste görünümü',nbHd:'Başlık',projects:'Projeler',pjConv:'Projeye dönüştürün',pjConvd:'Proje yapıldı',pjBackList:'Projeler listesine dönün',pjClrDone:'Tarih kaldırıldı',pjArcBtn:'Projeyi arşivleyin',pjArcShort:'Arşivle',pjCollapse:'Maddeleri gizleyin',welT:'Yarın Defteri’ne hoş geldiniz',welB:'Aynı işe gün, hafta, ay, yıl ve 10 yıl görünümlerinden bakarsınız. İstediğiniz kadar erteleyin, gözünüzden kaçmaz. Özgürce erteleyin: bir gün elbet yapacaksınız ya da vazgeçip sileceksiniz.',welGo:'Başlayın',welVid:'Tanıtım videosu',welVidS:'2 dakika · sesli',welVidErr:'Video açılamadı',decOffT:'10 Yıl sekmesi',pinT:'Uygulama kilidi (PIN)',pinOffSub:'Açılışta PIN sorar',pinOnSub:'Açık · 1 dakikadan uzun arka planda kalırsa kilitlenir',pinLockNow:'Şimdi kilitleyin',pinChange:'PIN’i değiştirin',pinNote:'Bu şifre, telefonunuzu kullanan başka birinin defterinizi açıp verilerinizi görmesini engellemek içindir. Veriyi şifrelemez; gizli notlar için Zamansız Notlar’da kategori şifresini kullanın.',pinEnter:'PIN’inizi girin',pinNew:'Yeni PIN belirleyin',pinNewSub:'4 ile 6 rakam · unutursanız geri getirilemez',pinAgain:'PIN’i tekrar girin',pinMis:'PIN’ler aynı değil',pinWrong:'PIN yanlış',pinWait:'{n} sn sonra tekrar deneyin',pinSet:'PIN belirlendi',pinOffDone:'Kilit kaldırıldı',pinCurT:'Şu anki PIN’iniz',pinNext:'Devam',pinCancel:'Vazgeçin',pinNo:'Bu tarayıcı PIN kilidini desteklemiyor.',pinFail:'PIN kaydedilemedi',pinForgot:'PIN’i unuttum',pinForgotTx:'PIN geri getirilemez. Kilit yalnızca tarayıcının bu site verisi silinerek kalkar; yedeğiniz varsa sonra geri yükleyebilirsiniz.',pinBack:'Sil',pinChanged:'PIN değişti',shTxt:'Metin olarak paylaşın',shTxtC:'Metin olarak kopyalayın',revBtn:'Geçen haftadan kalanlara bakın',revTi:'Geçen haftadan kalanlar',revSub:'Her biri için bir yer seçin ya da olduğu yerde bırakın.',revEmpty:'Geçen haftadan açık iş kalmadı.',revAllWk:'Hepsini bu haftaya alın',revToday:'Bugüne',revWeek:'Bu haftaya',revOk:'Tamam',dupBtn:'Çoğaltın',dupDone:'Çoğaltıldı',msBtn:'Birden çok madde seçin',msN:'{n} seçili',msAll:'Tümü',msNoneS:'Seçim yapın',msClose:'Seçimi bitirin',msDoneB:'Tamamlayın',msDelAsk:'Seçili {n} madde silinsin mi?',msDelBody:'Silinenler 30 gün çöpte bekler; geri alabilirsiniz.',msDoneT:'Tamamlandı',srchTi:'Arayın',srchPh:'Notlarda, projelerde arayın',srchHint:'Günlük sayfalarda, zamansız notlarda, projelerde ve hızlı notlarda arar.',srchNone:'Sonuç bulunamadı.',srchN:'{n} sonuç',srchMore:'{n}+ sonuç, aramayı daraltın',srchNote:'Zamansız not',srchPin:'Hızlı not',srchPj:'Proje',pjAddL:'Ekle:',pjGroupS:'Adım',pjTblS:'Tablo',pjGDel:'Adımı silin',pjGGone:'Adım silindi',pjIGone:'Madde silindi',pjNeedTi:'Önce projeye bir ad verin',pjNeedDate:'Hatırlatıcı için önce projeyi bir güne, haftaya ya da aya atayın',tblFull:'Tam ekran açın',tblFullX:'Tam ekrandan çıkın',pjTbl:'Tablo ekleyin',pjExpand:'Maddeleri gösterin',pjUnarc:'Arşivden çıkarın',pjArcHead:'Arşiv',pjArcDone:'Proje arşive taşındı',pjUnarcDone:'Proje arşivden çıkarıldı',pjAllArc:'Tüm projeleriniz arşivde.',pjIn:'Alt madde yapın',pjOut:'Üst düzeye alın',pjNoSub:'Önce üstüne bir madde ekleyin',pjGroup:'Adım ekleyin',pjGroupPh:'Adım',pjGroupDrag:'Adımı taşıyın',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu gün',tmrwS:'Yarın',nextS:'Ertesi gün',toWeekS:'Hafta',toMonthS:'Ay',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjV1:'Tek sütun liste',pjV2:'İki sütun liste',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',repD:'Her … günde bir',repWd:'Haftanın günleri',repEvN:'günde bir',rmBtn:'Hatırlatıcı',rmTitle:'Hatırlatıcılar',rmSet:'Hatırlatıcı kurun',rmDate:'Tarih',rmTime:'Saat',rmClear:'Kaldırın',rmEmpty:'Bekleyen hatırlatıcı yok.',rmSnooze:'+1 sa',rmOk:'Tamam',rmNote:'Uygulama açıkken hatırlatıcı ekranda belirir; kapalıyken açtığınızda sizi bekler.',rmOn:'Hatırlatıcı kuruldu',rmOff:'Hatırlatıcı kaldırıldı',rmPend:'hatırlatıcı bekliyor',rmSee:'Görün',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',plPlaceOn:'Çizgiye taş koyma modunu açın',plPlaceOff:'Taş koyma modunu kapatın',plPlaceHint:'Taş koymak istediğiniz aralığa dokunun. Bitince + ya yeniden basın.',plNoteNew:'Yeni not',plNotePh:'Not…',plMaxNote:'En fazla 100 not',plMaxStone:'En fazla 30 taş',plStepMax:'En fazla 15 adım',plStepsN:'adım',plNotesToggle:'Notları açın ya da kapatın',plNoNotes:'Henüz not yok.',plPickDay:'Takvimden seçin',plAddDate:'Tarih ekleyin',plStepDate:'Tarih seçin',plStepClr:'Tarihi kaldırın',fbBtn:'Geri bildirim gönderin',fbTitle:'Geri bildirim',fbIntro:'Bir öneriniz, gördüğünüz bir hata ya da sevdiğiniz bir şey mi var? Birkaç satırla yazın.',fbPh:'Yazın…',fbDev:'Sürüm ve cihaz bilgisini ekleyin (hatayı bulmama yarar)',fbSend:'Gönderin',fbSending:'Gönderiliyor…',fbDone:'Teşekkürler, mesajınız iletildi',fbFail:'Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin',fbNote2:'Gönderin’e basınca mesajınız doğrudan bana iletilir; kimlik ya da e-posta bilgisi toplanmaz. Defter kendiliğinden hiçbir şey göndermez.',fbCopy:'Yalnızca kopyalayın',fbEmpty:'Önce birkaç söz yazın',fbOpened:'Mesajınız kopyalandı. Formda “Mesajınız” alanına yapıştırıp gönderin',fbNote:'Gönderin’e basınca mesajınız kopyalanır ve geri bildirim formu açılır; “Mesajınız” alanına yapıştırıp göndermeniz yeterli. Defter kendiliğinden hiçbir şey göndermez.',plTabN:'Zamansız Notlar',plTabP:'Planlar',plIntro:'Gelecek için bir yer. Önce hayal kurun, yol kendiliğinden çıkar.',plNew:'Yeni bir hayal',plPrompt:'{y}’nin sonunda bir sabah uyanıyorsunuz. Ne görüyorsunuz?',plHints:['Neredeyim?','Kiminleyim?','Nasıl hissediyorum?','Ne yapıyorum?'],plHintLead:'Takılırsanız bir ipucu seçin, ister yok sayın:',plRest:'Hazır olunca. Acele yok.',plToPath:'Yola dökün',plKeep:'Şimdilik böyle kalsın',plBack:'Planlar',plTitlePh:'Hayalin adı',plUntitled:'Adsız hayal',plWritePh:'Hayalinizi yazın…',plEditDream:'Hayali düzenleyin',plCaption:'Hayalden bugüne doğru, geriye çalışın. Taşlar kendiliğinden yıl, ay ve hafta sayfalarına düşer.',plAddStone:'Taş ekleyin',plFirst:'Yola ilk taşı koyun. Örneğin: “Mart’ta kira netleşmiş olsun.”',plToday:'Bugün',plAskT:'Merak ettiklerim ve notlar',plAskAdd:'Soru ekleyin',plAskPh:'Merak ettiğiniz…',plStone:'Taş',plStonePh0:'Bu taşta ne olmuş olacak?',plStoneNote:'Nasıl hissettirecek? (isteğe bağlı)',plWhen:'Ne zaman?',plNoDate:'Tarih vermeyin',plWithDate:'Tarih verin',plNoDateH:'Taş yolda durur; vakti gelince tarihe koyarsınız.',plNoDateL:'Zamanı sonra',plSchHint:'Seçtiğiniz katmanın sayfasına düşer; günü şimdi seçmeniz gerekmez.',plSteps:'Küçük adımlar',plOpt:'isteğe bağlı',plAddStep:'Adım ekleyin',plStepPh:'Adım…',plTmrw:'Yarın',plThisWeek:'Bu hafta',plPickDate:'Tarih',plGo:'Yola koyun',plSave:'Kaydedin',plRmStone:'Taşı kaldırın',plStoneGone:'Taş kaldırıldı; takvimdeki satırlar kaldı',plNext:'Sıradaki taş',plNoStones:'Henüz taş yok',plBlank:'Boş sayfa',plSetDate:'Tarihe koyun',plDel:'Hayali silin',plGone:'Hayal silindi; takvimdeki satırlar kaldı',plMax:'En fazla 100 hayal',plEmpty:'Henüz hayal yok. Boş bir sayfayla başlayın.',plPlan:'Hayale gidin',plPlaced:'Yola koyuldu',nb:'Zamansız Notlar',nbAll:'Etiketsiz notlar',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Kategori adı',nbNewTab:'Yeni kategori',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Kategorisiz',nbRename:'Adı değiştirin',nbDelTab:'Kategoriyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 kategori',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
+    openLink:'Linki açın',rutin:'Rutin',rutinler:'Rutinler',rtShow:'Rutinleri göster',rtSort:'Sıralamak için sürükleyin',rtHidHint:'Rutinler gizli.',rtHidOn:'gösterin',rtMk:'Rutine dönüştürün',rtEd:'Düzenleyin',rtEdA:'Rutini düzenleyin',cvt:'Dönüştür',rtAdd:'Rutin ekle',rtNew:'Rutinin adı',rtGo:'Devam',repT:'Tekrar',repDy:'gün',rtFreq:'Sıklık',rtD1:'Her gün',rtWk:'Hafta içi',rtWdS:'Seçili günler',rtEvN:'N günde bir',rtMd:'Ayın günü',rtTime:'Saat',rtNoT:'Saat yok',rtRem:'Saatinde hatırlat',rtStop:'Rutini durdur',rtPlain:'Düz tekrara çevir',rtOk:'Kaydet',rtNoMove:'Rutinler satırı başka güne taşınmaz',rtMade:'Rutin yapıldı',rtOff:'Rutin durduruldu',rtPlainD:'Düz tekrara çevrildi',rtNoTs:'saat yok',rtOpenD:'Açıklama',arSeenL:'İzledim',arRate:'Puan',arRateN:'{n} yıldız',arTile:'Link arşivi',arPaste:'Link yapıştırın',arBad:'Geçerli bir link yapıştırın',arDup:'Bu link zaten var',arAllG:'Hepsi',arNoG:'Grupsuz',arAddG:'Grup ekleyin',arGPh:'Grup adı',arEditG:'Grupları düzenleyin',arGDone:'Bitti',arGMax:'En fazla 12 grup olabilir',arCnt:'{n} link',arTodo:'{n} izlenecek',arOnlyNew:'Sadece izlenmeyenler',arPlAll:'Tümü',arPlWeb:'Web',arPlMu:'Müzik',arPlSh:'Kısa',arSeenSet:'İzlendi olarak işaretleyin',arSeenUnset:'İzlenmedi olarak geri alın',arTi:'Başlık',arNt:'Kısa not',arGrp:'Grup',arDel:'Silin',arEmpty:'Henüz link yok. Bir link yapıştırarak başlayın.',arEmptyF:'Bu filtrede link yok.',arHint:'Linkleri gruplamak için önce grup ekleyin.',arEdit:'Düzenleyin',arSeenB:'İzledim',arUnseenB:'İzlenmedi',arDragHint:'Satırı basılı tutup bir gruba sürükleyin',arNoGDrag:'Sürüklemek için önce bir grup ekleyin (+)',nbPrev:'Önceki not',nbNext:'Sonraki not',nbSortHint:'Notlar zamana göre sıralı. Elle sıralamak için ⇅ düğmesine dokunun.',nbHomeOn:'Kategorileri ana ekranda gösterin',nbHomeOff:'Tüm notları tek listede gösterin',nbTabsHint:'Bir kategoriye dokunun',nbTabsLbl:'Kategoriler',nbFolderPick:'Kategori seçin',nbFull:'Tam ekran düzenleyin',nbFullDone:'Bitti',nbViewCard:'Kart görünümü',nbViewList:'Liste görünümü',nbHd:'Başlık',projects:'Projeler',pjConv:'Projeye dönüştürün',pjConvd:'Proje yapıldı',pjBackList:'Projeler listesine dönün',pjClrDone:'Tarih kaldırıldı',pjArcBtn:'Projeyi arşivleyin',pjArcShort:'Arşivle',pjCollapse:'Maddeleri gizleyin',welT:'Yarın Defteri’ne hoş geldiniz',welB:'Aynı işe gün, hafta, ay, yıl ve 10 yıl görünümlerinden bakarsınız. İstediğiniz kadar erteleyin, gözünüzden kaçmaz. Özgürce erteleyin: bir gün elbet yapacaksınız ya da vazgeçip sileceksiniz.',welGo:'Başlayın',welVid:'Tanıtım videosu',welVidS:'2 dakika · sesli',welVidErr:'Video açılamadı',decOffT:'10 Yıl sekmesi',pinT:'Uygulama kilidi (PIN)',pinOffSub:'Açılışta PIN sorar',pinOnSub:'Açık · 1 dakikadan uzun arka planda kalırsa kilitlenir',pinLockNow:'Şimdi kilitleyin',pinChange:'PIN’i değiştirin',pinNote:'Bu şifre, telefonunuzu kullanan başka birinin defterinizi açıp verilerinizi görmesini engellemek içindir. Veriyi şifrelemez; gizli notlar için Zamansız Notlar’da kategori şifresini kullanın.',pinEnter:'PIN’inizi girin',pinNew:'Yeni PIN belirleyin',pinNewSub:'4 ile 6 rakam · unutursanız geri getirilemez',pinAgain:'PIN’i tekrar girin',pinMis:'PIN’ler aynı değil',pinWrong:'PIN yanlış',pinWait:'{n} sn sonra tekrar deneyin',pinSet:'PIN belirlendi',pinOffDone:'Kilit kaldırıldı',pinCurT:'Şu anki PIN’iniz',pinNext:'Devam',pinCancel:'Vazgeçin',pinNo:'Bu tarayıcı PIN kilidini desteklemiyor.',pinFail:'PIN kaydedilemedi',pinForgot:'PIN’i unuttum',pinForgotTx:'PIN geri getirilemez. Kilit yalnızca tarayıcının bu site verisi silinerek kalkar; yedeğiniz varsa sonra geri yükleyebilirsiniz.',pinBack:'Sil',pinChanged:'PIN değişti',shTxt:'Metin olarak paylaşın',shTxtC:'Metin olarak kopyalayın',revBtn:'Geçen haftadan kalanlara bakın',revTi:'Geçen haftadan kalanlar',revSub:'Her biri için bir yer seçin ya da olduğu yerde bırakın.',revEmpty:'Geçen haftadan açık iş kalmadı.',revAllWk:'Hepsini bu haftaya alın',revToday:'Bugüne',revWeek:'Bu haftaya',revOk:'Tamam',dupBtn:'Çoğaltın',dupDone:'Çoğaltıldı',msBtn:'Birden çok madde seçin',msN:'{n} seçili',msAll:'Tümü',msNoneS:'Seçim yapın',msClose:'Seçimi bitirin',msDoneB:'Tamamlayın',msDelAsk:'Seçili {n} madde silinsin mi?',msDelBody:'Silinenler 30 gün çöpte bekler; geri alabilirsiniz.',msDoneT:'Tamamlandı',srchTi:'Arayın',srchPh:'Notlarda, projelerde arayın',srchHint:'Günlük sayfalarda, zamansız notlarda, projelerde ve hızlı notlarda arar.',srchNone:'Sonuç bulunamadı.',srchN:'{n} sonuç',srchMore:'{n}+ sonuç, aramayı daraltın',srchNote:'Zamansız not',srchPin:'Hızlı not',srchPj:'Proje',pjAddL:'Ekle:',pjGroupS:'Adım',pjTblS:'Tablo',pjGDel:'Adımı silin',pjGGone:'Adım silindi',pjIGone:'Madde silindi',pjNeedTi:'Önce projeye bir ad verin',pjNeedDate:'Hatırlatıcı için önce projeyi bir güne, haftaya ya da aya atayın',tblFull:'Tam ekran açın',tblFullX:'Tam ekrandan çıkın',pjTbl:'Tablo ekleyin',pjExpand:'Maddeleri gösterin',pjUnarc:'Arşivden çıkarın',pjArcHead:'Arşiv',pjArcDone:'Proje arşive taşındı',pjUnarcDone:'Proje arşivden çıkarıldı',pjAllArc:'Tüm projeleriniz arşivde.',pjIn:'Alt madde yapın',pjOut:'Üst düzeye alın',pjNoSub:'Önce üstüne bir madde ekleyin',pjGroup:'Adım ekleyin',pjGroupPh:'Adım',pjGroupDrag:'Adımı taşıyın',rename:'Başlığı düzenleyin',pjArch:'Arşiv',pjDrop:'Arşivlemek için buraya bırakın',pjArchived:'Arşivlendi',pjRestore:'Geri alın',pjAttach:'Projeye ekleyin',pjDetach:'Projeden çıkarın',pjNone:'Henüz proje yok',pjAdded:'Projeye eklendi',pinMax:'En fazla 10 not',pinNoRep:'Bu görev taşınamaz',pinTasks:'Taşınan görevler',pinHere:'Bu güne taşıyın',pinToNb:'Zamansız Notlara taşıyın',trashS:'Çöp',pinDropHint:'Hızlı notlar dışında tutmak için görevi buraya sürükleyin',pinPick:'Boş not taşınamaz',pinSub:'alt madde',calendar:'Takvim',pjNeedTitle:'Önce proje adı yazın',chkS:'+ Madde',bulS:'• Liste',pjNoItems:'madde yok',pjOff:'Nota çevirin',hereS:'Bu gün',tmrwS:'Yarın',nextS:'Ertesi gün',toWeekS:'Hafta',toMonthS:'Ay',delS:'Silin',tabNotes:'Notlar',project:'Proje',pjNew:'+ Yeni proje',pjV1:'Tek sütun liste',pjV2:'İki sütun liste',pjUntitled:'Adsız proje',pjTitlePh:'Proje adı',pjEmpty:'Henüz proje yok. Uzun soluklu işler için bir proje açın, maddelere tarih verirseniz o günün defterine de düşer.',pjAdd:'+ Madde ekleyin',pjTodoPh:'Yapılacak…',delTodo:'Maddeyi silin',pjNotes:'Akla gelenler',pjNotesPh:'Not…',pjDel:'Projeyi silin',pjGone:'Proje silindi',pjMake:'Proje yapın',pjOpen:'Projeyi açın',pjDate:'Tarih verin',pjClr:'Tarihi kaldırın',pjDone:'tamam',pjBack:'Projeler',pjMade:'Proje oluşturuldu',here:'Bu güne alın',moveTo:'Güne taşıyın',repeat:'Tekrarlayın',repNone:'Tekrarsız',repW:'Her hafta',repM:'Her ay',repY:'Her yıl',repD:'Her … günde bir',repWd:'Haftanın günleri',repEvN:'günde bir',rmBtn:'Hatırlatıcı',rmTitle:'Hatırlatıcılar',rmSet:'Hatırlatıcı kurun',rmDate:'Tarih',rmTime:'Saat',rmClear:'Kaldırın',rmEmpty:'Bekleyen hatırlatıcı yok.',rmSnooze:'+1 sa',rmOk:'Tamam',rmNote:'Uygulama açıkken hatırlatıcı ekranda belirir; kapalıyken açtığınızda sizi bekler.',rmOn:'Hatırlatıcı kuruldu',rmOff:'Hatırlatıcı kaldırıldı',rmPend:'hatırlatıcı bekliyor',rmSee:'Görün',toWeek:'Haftaya alın',toMonth:'Aya alın',tmrw:'Yarına erteleyin',nextday:'Ertesi güne erteleyin',bullet:'• Madde',check2:'☐ Görev',noteClr:'Notu temizleyin',undoCap:'Geri alın',del:'Görevi silin',pins:'Hızlı notlar',plPlaceOn:'Çizgiye taş koyma modunu açın',plPlaceOff:'Taş koyma modunu kapatın',plPlaceHint:'Taş koymak istediğiniz aralığa dokunun. Bitince + ya yeniden basın.',plNoteNew:'Yeni not',plNotePh:'Not…',plMaxNote:'En fazla 100 not',plMaxStone:'En fazla 30 taş',plStepMax:'En fazla 15 adım',plStepsN:'adım',plNotesToggle:'Notları açın ya da kapatın',plNoNotes:'Henüz not yok.',plPickDay:'Takvimden seçin',plAddDate:'Tarih ekleyin',plStepDate:'Tarih seçin',plStepClr:'Tarihi kaldırın',fbBtn:'Geri bildirim gönderin',fbTitle:'Geri bildirim',fbIntro:'Bir öneriniz, gördüğünüz bir hata ya da sevdiğiniz bir şey mi var? Birkaç satırla yazın.',fbPh:'Yazın…',fbDev:'Sürüm ve cihaz bilgisini ekleyin (hatayı bulmama yarar)',fbSend:'Gönderin',fbSending:'Gönderiliyor…',fbDone:'Teşekkürler, mesajınız iletildi',fbFail:'Gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin',fbNote2:'Gönderin’e basınca mesajınız doğrudan bana iletilir; kimlik ya da e-posta bilgisi toplanmaz. Defter kendiliğinden hiçbir şey göndermez.',fbCopy:'Yalnızca kopyalayın',fbEmpty:'Önce birkaç söz yazın',fbOpened:'Mesajınız kopyalandı. Formda “Mesajınız” alanına yapıştırıp gönderin',fbNote:'Gönderin’e basınca mesajınız kopyalanır ve geri bildirim formu açılır; “Mesajınız” alanına yapıştırıp göndermeniz yeterli. Defter kendiliğinden hiçbir şey göndermez.',plTabN:'Zamansız Notlar',plTabP:'Planlar',plIntro:'Gelecek için bir yer. Önce hayal kurun, yol kendiliğinden çıkar.',plNew:'Yeni bir hayal',plPrompt:'{y}’nin sonunda bir sabah uyanıyorsunuz. Ne görüyorsunuz?',plHints:['Neredeyim?','Kiminleyim?','Nasıl hissediyorum?','Ne yapıyorum?'],plHintLead:'Takılırsanız bir ipucu seçin, ister yok sayın:',plRest:'Hazır olunca. Acele yok.',plToPath:'Yola dökün',plKeep:'Şimdilik böyle kalsın',plBack:'Planlar',plTitlePh:'Hayalin adı',plUntitled:'Adsız hayal',plWritePh:'Hayalinizi yazın…',plEditDream:'Hayali düzenleyin',plCaption:'Hayalden bugüne doğru, geriye çalışın. Taşlar kendiliğinden yıl, ay ve hafta sayfalarına düşer.',plAddStone:'Taş ekleyin',plFirst:'Yola ilk taşı koyun. Örneğin: “Mart’ta kira netleşmiş olsun.”',plToday:'Bugün',plAskT:'Merak ettiklerim ve notlar',plAskAdd:'Soru ekleyin',plAskPh:'Merak ettiğiniz…',plStone:'Taş',plStonePh0:'Bu taşta ne olmuş olacak?',plStoneNote:'Nasıl hissettirecek? (isteğe bağlı)',plWhen:'Ne zaman?',plNoDate:'Tarih vermeyin',plWithDate:'Tarih verin',plNoDateH:'Taş yolda durur; vakti gelince tarihe koyarsınız.',plNoDateL:'Zamanı sonra',plSchHint:'Seçtiğiniz katmanın sayfasına düşer; günü şimdi seçmeniz gerekmez.',plSteps:'Küçük adımlar',plOpt:'isteğe bağlı',plAddStep:'Adım ekleyin',plStepPh:'Adım…',plTmrw:'Yarın',plThisWeek:'Bu hafta',plPickDate:'Tarih',plGo:'Yola koyun',plSave:'Kaydedin',plRmStone:'Taşı kaldırın',plStoneGone:'Taş kaldırıldı; takvimdeki satırlar kaldı',plNext:'Sıradaki taş',plNoStones:'Henüz taş yok',plBlank:'Boş sayfa',plSetDate:'Tarihe koyun',plDel:'Hayali silin',plGone:'Hayal silindi; takvimdeki satırlar kaldı',plMax:'En fazla 100 hayal',plEmpty:'Henüz hayal yok. Boş bir sayfayla başlayın.',plPlan:'Hayale gidin',plPlaced:'Yola koyuldu',nb:'Zamansız Notlar',nbAll:'Etiketsiz notlar',nbEvery:'Tüm notlar',nbSortT:'Zamana göre sıralı (yenisi üstte)',nbSortM:'Kendi sıranız',nbDef:'Arşiv',nbAddPh:'Yeni not…',nbTabPh:'Kategori adı',nbNewTab:'Yeni kategori',nbEmpty:'Henüz not yok. Aklınızdakini yukarıya yazın.',nbDefEmpty:'Arşivlemek istediğiniz görevi alttaki defter simgesine sürükleyin ya da satır menüsündeki saat ikonuna basın; alt maddeleri ve notuyla burada bekler.',nbMove:'Taşıyın',nbNone:'Kategorisiz',nbRename:'Adı değiştirin',nbDelTab:'Kategoriyi silin',nbDelSure:'Emin misiniz? Notlar Diğer\'de kalır',nbTabMax:'En fazla 12 kategori',nbGone:'Not silindi',nbMore:'Seçenekler',nbDrag:'Sürükleyin',nbTrash:'Çöp',nbEmptyTrash:'Çöpü boşaltın',nbEmptySure:'Emin misiniz? Dokunun',nbTrashEmpty:'Çöp boş.',nbPerm:'Kalıcı silin',nbMoreTx:'Devamını gösterin',nbLess:'Kısaltın',nbDel:'Silin',pinNew:'+ Yeni',pinDarkT:'Koyu not',pinLight:'Sarı not',pinPh:'Telefon, alışveriş, aklınıza gelen…',pinTi:'Başlık',pinDel:'Silin',pinGone:'Not silindi',pinMove:'Taşıyın',fs:'Tam ekran',brand:['YARIN','DEFTERİ'],themeLight:'Açık tema',themeDark:'Koyu tema',fsOn:'Açın',fsOff:'Kapatın',fsFail:'Tarayıcı tam ekrana izin vermedi',fsIos:'Tam ekran için Paylaş › Ana Ekrana Ekle deyin, sonra defteri ana ekrandan açın; tarayıcı çubukları olmadan açılır.',pinDay:'Güne',pinWeek:'Haftaya',pinMonth:'Aya',pinSize:'Boyutu sürükleyin',
     deleted:'Silindi',undo:'geri alın',moved:'Taşındı',archive:'Arşiv',arch:'Arşivleyin',archived:'Arşivlendi',trashT:'Çöp',archEmpty:'Arşivde madde yok.',trashEmpty:'Silinen madde yok.',archNote:'Arşivlenenler sayfalardan kalkar; Zamansız Notlar\u2019daki Arşiv sekmesiyle aynı yerdir.',trashNote:'Çöpteki maddeler 30 gün burada kalır, sonra kalıcı olarak silinir.',putBack:'Geri koyun',delForever:'Kalıcı silin',emptyTrash:'Çöpü boşaltın',emptySure:'Emin misiniz? Tekrar dokunun',backed:'Geri konuldu',hideDone:'Bitenleri gizleyin',hidS:'biten gizli',hideAgain:'Bitenleri gizleyin',hideDoneL:'Biten yok',
     settings:'Ayarlar',nbEnter:'Ekleyin (Enter)',lang:'Dil',font:'Yazı tipi',fontHand:'El yazısı',fontPlain:'Düz yazı',note:'Not',notePh:'Bu satır için not…',backup:'Yedek/Senkron',
     backupNote:'İkinci güvence: defteriniz dosya olarak da elinizde dursun. Arada bir yedek alın.',
@@ -2516,9 +2599,9 @@ syncNote:'Bir kez bağlanın, gerisini Defter halleder: notlarınız Drive’ın
     carryweek:'from last week',subOf:'Sub-heading',subs:'Sub-headings',carryyear:'from last year',pastY:'Past years',tpYear:'Year {P}% elapsed',tpYearR:'{N} days left',tpDec:'Decade {P}% elapsed',tpDecR:'Year {K} / 10',carrymonth:'from last month',bring:'bring here',
     pull:'move unfinished to today',wkShort:'W',openDay:'Go to day',mprevPh:'this day…',mprojects:'Active projects',mexp:'Expand',mcol:'Collapse',moreN:'+{N} more',days:'This month',noDays:'Nothing written on a day this month yet.',
     srcGo:'Go to the line it belongs to',lkPendMsg:'The note you moved will be added to this category once you enter the password.',
-    jrTi:'Journal',jrPh:'Write whatever is on your mind…',jrSaved:'Saved',jrSmaller:'Smaller text',jrBigger:'Larger text',jrPrev:'Previous day',jrNext:'Next day',jrMenu:'Password options',jrEncOn:'Encrypt the journal',jrEncNote:'Optional. The whole journal is encrypted with this password, also in backups and on Drive. If you forget it, the journal cannot be recovered.',jrLockNow:'Lock now',jrChg:'Change password',jrRm:'Remove encryption',jrEncd:'Encrypted',jrSetT:'Encrypt the journal',jrSetB:'This password is only for your journal; it is separate from your Drive password and your note-category passwords.\n<b>If you forget it, the journal cannot be recovered.</b>',jrSetGo:'Encrypt',jrChgT:'Change password',jrChgB:'First enter your current journal password.',jrChgGo:'Continue',jrNewT:'New password',jrNewB:'Choose your new journal password.',jrRmT:'Remove encryption',jrRmB:'The journal will be stored unencrypted again (and sent unencrypted to Drive if sync is on). Enter your journal password to confirm.',jrRmGo:'Remove',jrLockedTi:'Journal is locked',jrLockedNote:'Type your password; it opens by itself when it is right.',jrOpen:'Open',jrOpening:'Opening…',jrBad:'Wrong password.',jrAuto:'Journal locked',jrNoCry:'This browser does not support encryption.',srchJr:'Journal',
+    jrTi:'Journal',jrPh:'Write whatever is on your mind…',jrSaved:'Saved',jrSmaller:'Smaller text',jrBigger:'Larger text',jrTime:'Insert the current time',jrLine:'Insert a divider line',jrPrev:'Previous day',jrNext:'Next day',jrMenu:'Password options',jrEncOn:'Encrypt the journal',jrEncNote:'Optional. The whole journal is encrypted with this password, also in backups and on Drive. If you forget it, the journal cannot be recovered.',jrLockNow:'Lock now',jrChg:'Change password',jrRm:'Remove encryption',jrEncd:'Encrypted',jrSetT:'Encrypt the journal',jrSetB:'This password is only for your journal; it is separate from your Drive password and your note-category passwords.\n<b>If you forget it, the journal cannot be recovered.</b>',jrSetGo:'Encrypt',jrChgT:'Change password',jrChgB:'First enter your current journal password.',jrChgGo:'Continue',jrNewT:'New password',jrNewB:'Choose your new journal password.',jrRmT:'Remove encryption',jrRmB:'The journal will be stored unencrypted again (and sent unencrypted to Drive if sync is on). Enter your journal password to confirm.',jrRmGo:'Remove',jrLockedTi:'Journal is locked',jrLockedNote:'Type your password; it opens by itself when it is right.',jrOpen:'Open',jrOpening:'Opening…',jrBad:'Wrong password.',jrAuto:'Journal locked',jrNoCry:'This browser does not support encryption.',srchJr:'Journal',
     lkBtn:'Add password',lkLockNow:'Lock now',lkChange:'Change password',lkRemove:'Remove password',lkSetTi:'Encrypt this category',lkSetNote:'If you forget the password, the notes in this category cannot be recovered; there is no recovery code. Notes are stored encrypted on this device and in your Drive backup. The category locks itself after 5 minutes without use.',lkPw:'Password',lkPw2:'Password (again)',lkCur:'Current password',lkNew:'New password',lkGo:'Encrypt',lkGoWeak:'Encrypt anyway',lkWeak:'A short password is easy to guess; 6 or more characters is recommended.',lkMis:'Passwords do not match',lkEmpty:'Enter the password',lkBad:'Wrong password',lkFail:'Could not encrypt',lkSaved:'Category encrypted',lkChanged:'Password changed',lkRemoved:'Password removed',lkLocked:'Category locked',lkAuto:'Encrypted categories were locked',lkPanelTi:'This category is encrypted',lkPanelNote:'If you forget the password, the notes cannot be recovered.',lkOpen:'Open',lkOpening:'Opening…',lkDelTab:'Delete category and its notes',lkDelSure:'Its notes will be deleted too. Sure?',lkNo:'This browser does not support encryption.',
-    openLink:'Open link',arTile:'Link archive',arPaste:'Paste a link',arBad:'Paste a valid link',arDup:'This link is already here',arAllG:'All',arNoG:'No group',arAddG:'Add a group',arGPh:'Group name',arEditG:'Edit groups',arGDone:'Done',arGMax:'Up to 12 groups',arCnt:'{n} links',arTodo:'{n} to watch',arOnlyNew:'Unwatched only',arPlAll:'All',arPlWeb:'Web',arPlMu:'Music',arPlSh:'Short',arSeenSet:'Mark as watched',arSeenUnset:'Mark as not watched',arTi:'Title',arNt:'Short note',arGrp:'Group',arDel:'Delete',arEmpty:'No links yet. Paste one to start.',arEmptyF:'No links match this filter.',arHint:'Add a group first to sort your links.',arEdit:'Edit',arSeenB:'Watched',arUnseenB:'Not watched',arDragHint:'Hold a row and drag it onto a group',arNoGDrag:'Add a group first (+) to drag links into',nbPrev:'Previous note',nbNext:'Next note',nbSortHint:'Notes are sorted by time. Tap the ⇅ button to arrange them by hand.',nbHomeOn:'Show categories on the home screen',nbHomeOff:'Show all notes in one list',nbTabsHint:'Tap a category',nbTabsLbl:'Categories',nbFolderPick:'Choose category',nbFull:'Edit full screen',nbFullDone:'Done',nbViewCard:'Card view',nbViewList:'List view',nbHd:'Title',projects:'Projects',pjConv:'Turn into a project',pjConvd:'Turned into a project',pjBackList:'Back to projects',pjClrDone:'Date removed',pjArcBtn:'Archive project',pjArcShort:'Archive',pjCollapse:'Hide items',welT:'Welcome to Yarın Defteri',welB:'Look at the same task from a day, week, month, year or 10-year page. Postpone as much as you like: it won’t slip out of sight. Postpone freely: one day you’ll do it, or let it go and delete it.',welGo:'Get started',welVid:'Intro video',welVidS:'2 minutes · with sound',welVidErr:'Could not open the video',decOffT:'10-year tab',pinT:'App lock (PIN)',pinOffSub:'Asks for a PIN on opening',pinOnSub:'On · locks after more than 1 minute in the background',pinLockNow:'Lock now',pinChange:'Change PIN',pinNote:'This password keeps someone else who is using your phone from opening your notebook and seeing your data. It does not encrypt the data; for private notes, use a category password in Timeless Notes.',pinEnter:'Enter your PIN',pinNew:'Choose a new PIN',pinNewSub:'4 to 6 digits · it cannot be recovered if forgotten',pinAgain:'Enter the PIN again',pinMis:'The PINs do not match',pinWrong:'Wrong PIN',pinWait:'Try again in {n} s',pinSet:'PIN set',pinOffDone:'Lock removed',pinCurT:'Your current PIN',pinNext:'Continue',pinCancel:'Cancel',pinNo:'This browser does not support the PIN lock.',pinFail:'Could not save the PIN',pinForgot:'I forgot my PIN',pinForgotTx:'The PIN cannot be recovered. The lock only goes away by clearing this site’s data in the browser; if you have a backup, you can restore it afterwards.',pinBack:'Delete',pinChanged:'PIN changed',shTxt:'Share as text',shTxtC:'Copy as text',revBtn:'Look at what is left from last week',revTi:'Left from last week',revSub:'Pick a place for each one, or leave it where it is.',revEmpty:'Nothing open is left from last week.',revAllWk:'Move all to this week',revToday:'Today',revWeek:'This week',revOk:'Done',dupBtn:'Duplicate',dupDone:'Duplicated',msBtn:'Select several items',msN:'{n} selected',msAll:'All',msNoneS:'Select items',msClose:'Done selecting',msDoneB:'Mark done',msDelAsk:'Delete {n} selected items?',msDelBody:'Deleted items stay in the trash for 30 days; you can undo.',msDoneT:'Done',srchTi:'Search',srchPh:'Search notes and projects',srchHint:'Searches your days, timeless notes, projects and quick notes.',srchNone:'No results.',srchN:'{n} results',srchMore:'{n}+ results, narrow your search',srchNote:'Timeless note',srchPin:'Quick note',srchPj:'Project',pjAddL:'Add:',pjGroupS:'Step',pjTblS:'Table',pjGDel:'Delete step',pjGGone:'Step deleted',pjIGone:'Item deleted',pjNeedTi:'Give the project a name first',pjNeedDate:'Assign the project to a day, week or month first to set a reminder',tblFull:'Open full screen',tblFullX:'Exit full screen',pjTbl:'Add table',pjExpand:'Show items',pjUnarc:'Restore',pjArcHead:'Archive',pjArcDone:'Project archived',pjUnarcDone:'Project restored',pjAllArc:'All your projects are archived.',pjIn:'Make sub-item',pjOut:'Move out',pjNoSub:'Add a line above first',pjGroup:'Add a step',pjGroupPh:'Step',pjGroupDrag:'Move step',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjV1:'Single-column list',pjV2:'Two-column list',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',repD:'Every … days',repWd:'Days of the week',repEvN:'days',rmBtn:'Reminder',rmTitle:'Reminders',rmSet:'Set a reminder',rmDate:'Date',rmTime:'Time',rmClear:'Remove',rmEmpty:'No pending reminders.',rmSnooze:'+1 h',rmOk:'Done',rmNote:'The reminder appears on screen while the app is open; if it was closed, it waits there when you open it.',rmOn:'Reminder set',rmOff:'Reminder removed',rmPend:'reminder waiting',rmSee:'View',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',plPlaceOn:'Turn on stone-placing on the line',plPlaceOff:'Turn off stone-placing',plPlaceHint:'Tap the gap where you want a stone. Press + again when done.',plNoteNew:'New note',plNotePh:'Note…',plMaxNote:'Up to 100 notes',plMaxStone:'Up to 30 stones',plStepMax:'Up to 15 steps',plStepsN:'steps',plNotesToggle:'Show or hide notes',plNoNotes:'No notes yet.',plPickDay:'Pick from calendar',plAddDate:'Add a date',plStepDate:'Pick a date',plStepClr:'Remove date',fbBtn:'Send feedback',fbTitle:'Feedback',fbIntro:'A suggestion, a bug you noticed, or something you like? Write a few lines.',fbPh:'Write here…',fbDev:'Include app and device info (helps me find bugs)',fbSend:'Send',fbSending:'Sending…',fbDone:'Thank you, your message was sent',fbFail:'Could not send. Check your connection and try again',fbNote2:'Send delivers your message straight to me; no identity or email is collected. The notebook never sends anything by itself.',fbCopy:'Copy only',fbEmpty:'Write a few words first',fbOpened:'Message copied. Paste it into the “Mesajınız” field and submit',fbNote:'Send copies your message and opens the feedback form; just paste it into the “Mesajınız” field and submit. The notebook never sends anything by itself.',plTabN:'Timeless Notes',plTabP:'Plans',plIntro:'A place for the future. Dream first; the road shows itself.',plNew:'A new dream',plPrompt:'At the end of {y} you wake up one morning. What do you see?',plHints:['Where am I?','Who is with me?','How do I feel?','What am I doing?'],plHintLead:'If you get stuck, pick a hint, or ignore them:',plRest:'When you are ready. No hurry.',plToPath:'Draw the road',plKeep:'Leave it like this for now',plBack:'Plans',plTitlePh:'Name of the dream',plUntitled:'Untitled dream',plWritePh:'Write your dream…',plEditDream:'Edit the dream',plCaption:'Work backwards, from the dream to today. Stones land on the year, month and week pages by themselves.',plAddStone:'Add a stone',plFirst:'Lay the first stone. For example: “The rent is settled by March.”',plToday:'Today',plAskT:'Things I wonder and notes',plAskAdd:'Add a question',plAskPh:'What you wonder…',plStone:'Stone',plStonePh0:'What will be true at this stone?',plStoneNote:'How will it feel? (optional)',plWhen:'When?',plNoDate:'No date',plWithDate:'Give it a date',plNoDateH:'The stone waits on the road; put it on a date when the time comes.',plNoDateL:'Time later',plSchHint:'It lands on the page of the layer you choose; no need to pick a day now.',plSteps:'Small steps',plOpt:'optional',plAddStep:'Add a step',plStepPh:'Step…',plTmrw:'Tomorrow',plThisWeek:'This week',plPickDate:'Date',plGo:'Lay the stone',plSave:'Save',plRmStone:'Remove the stone',plStoneGone:'Stone removed; its calendar lines stay',plNext:'Next stone',plNoStones:'No stones yet',plBlank:'Blank page',plSetDate:'Put on a date',plDel:'Delete the dream',plGone:'Dream deleted; its calendar lines stay',plMax:'Up to 100 dreams',plEmpty:'No dreams yet. Start with a blank page.',plPlan:'Go to the dream',plPlaced:'Stone laid',nb:'Timeless Notes',nbAll:'Untagged notes',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Category name',nbNewTab:'New category',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No category',nbRename:'Rename',nbDelTab:'Delete category',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 categories',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
+    openLink:'Open link',rutin:'Routine',rutinler:'Routines',rtShow:'Show routines',rtSort:'Drag to reorder',rtHidHint:'Routines are hidden.',rtHidOn:'show',rtMk:'Turn into a routine',rtEd:'Edit',rtEdA:'Edit routine',cvt:'Convert',rtAdd:'Add routine',rtNew:'Routine name',rtGo:'Next',repT:'Repeat',repDy:'day',rtFreq:'How often',rtD1:'Every day',rtWk:'Weekdays',rtWdS:'Chosen days',rtEvN:'Every N days',rtMd:'Day of month',rtTime:'Time',rtNoT:'No time',rtRem:'Remind at that time',rtStop:'Stop routine',rtPlain:'Make plain repeat',rtOk:'Save',rtNoMove:'The Routines line stays on its day',rtMade:'Routine set',rtOff:'Routine stopped',rtPlainD:'Now a plain repeat',rtNoTs:'no time',rtOpenD:'Description',arSeenL:'Watched',arRate:'Rating',arRateN:'{n} star(s)',arTile:'Link archive',arPaste:'Paste a link',arBad:'Paste a valid link',arDup:'This link is already here',arAllG:'All',arNoG:'No group',arAddG:'Add a group',arGPh:'Group name',arEditG:'Edit groups',arGDone:'Done',arGMax:'Up to 12 groups',arCnt:'{n} links',arTodo:'{n} to watch',arOnlyNew:'Unwatched only',arPlAll:'All',arPlWeb:'Web',arPlMu:'Music',arPlSh:'Short',arSeenSet:'Mark as watched',arSeenUnset:'Mark as not watched',arTi:'Title',arNt:'Short note',arGrp:'Group',arDel:'Delete',arEmpty:'No links yet. Paste one to start.',arEmptyF:'No links match this filter.',arHint:'Add a group first to sort your links.',arEdit:'Edit',arSeenB:'Watched',arUnseenB:'Not watched',arDragHint:'Hold a row and drag it onto a group',arNoGDrag:'Add a group first (+) to drag links into',nbPrev:'Previous note',nbNext:'Next note',nbSortHint:'Notes are sorted by time. Tap the ⇅ button to arrange them by hand.',nbHomeOn:'Show categories on the home screen',nbHomeOff:'Show all notes in one list',nbTabsHint:'Tap a category',nbTabsLbl:'Categories',nbFolderPick:'Choose category',nbFull:'Edit full screen',nbFullDone:'Done',nbViewCard:'Card view',nbViewList:'List view',nbHd:'Title',projects:'Projects',pjConv:'Turn into a project',pjConvd:'Turned into a project',pjBackList:'Back to projects',pjClrDone:'Date removed',pjArcBtn:'Archive project',pjArcShort:'Archive',pjCollapse:'Hide items',welT:'Welcome to Yarın Defteri',welB:'Look at the same task from a day, week, month, year or 10-year page. Postpone as much as you like: it won’t slip out of sight. Postpone freely: one day you’ll do it, or let it go and delete it.',welGo:'Get started',welVid:'Intro video',welVidS:'2 minutes · with sound',welVidErr:'Could not open the video',decOffT:'10-year tab',pinT:'App lock (PIN)',pinOffSub:'Asks for a PIN on opening',pinOnSub:'On · locks after more than 1 minute in the background',pinLockNow:'Lock now',pinChange:'Change PIN',pinNote:'This password keeps someone else who is using your phone from opening your notebook and seeing your data. It does not encrypt the data; for private notes, use a category password in Timeless Notes.',pinEnter:'Enter your PIN',pinNew:'Choose a new PIN',pinNewSub:'4 to 6 digits · it cannot be recovered if forgotten',pinAgain:'Enter the PIN again',pinMis:'The PINs do not match',pinWrong:'Wrong PIN',pinWait:'Try again in {n} s',pinSet:'PIN set',pinOffDone:'Lock removed',pinCurT:'Your current PIN',pinNext:'Continue',pinCancel:'Cancel',pinNo:'This browser does not support the PIN lock.',pinFail:'Could not save the PIN',pinForgot:'I forgot my PIN',pinForgotTx:'The PIN cannot be recovered. The lock only goes away by clearing this site’s data in the browser; if you have a backup, you can restore it afterwards.',pinBack:'Delete',pinChanged:'PIN changed',shTxt:'Share as text',shTxtC:'Copy as text',revBtn:'Look at what is left from last week',revTi:'Left from last week',revSub:'Pick a place for each one, or leave it where it is.',revEmpty:'Nothing open is left from last week.',revAllWk:'Move all to this week',revToday:'Today',revWeek:'This week',revOk:'Done',dupBtn:'Duplicate',dupDone:'Duplicated',msBtn:'Select several items',msN:'{n} selected',msAll:'All',msNoneS:'Select items',msClose:'Done selecting',msDoneB:'Mark done',msDelAsk:'Delete {n} selected items?',msDelBody:'Deleted items stay in the trash for 30 days; you can undo.',msDoneT:'Done',srchTi:'Search',srchPh:'Search notes and projects',srchHint:'Searches your days, timeless notes, projects and quick notes.',srchNone:'No results.',srchN:'{n} results',srchMore:'{n}+ results, narrow your search',srchNote:'Timeless note',srchPin:'Quick note',srchPj:'Project',pjAddL:'Add:',pjGroupS:'Step',pjTblS:'Table',pjGDel:'Delete step',pjGGone:'Step deleted',pjIGone:'Item deleted',pjNeedTi:'Give the project a name first',pjNeedDate:'Assign the project to a day, week or month first to set a reminder',tblFull:'Open full screen',tblFullX:'Exit full screen',pjTbl:'Add table',pjExpand:'Show items',pjUnarc:'Restore',pjArcHead:'Archive',pjArcDone:'Project archived',pjUnarcDone:'Project restored',pjAllArc:'All your projects are archived.',pjIn:'Make sub-item',pjOut:'Move out',pjNoSub:'Add a line above first',pjGroup:'Add a step',pjGroupPh:'Step',pjGroupDrag:'Move step',rename:'Edit title',pjArch:'Archive',pjDrop:'Drop here to archive',pjArchived:'Archived',pjRestore:'Restore',pjAttach:'Add to project',pjDetach:'Remove from project',pjNone:'No projects yet',pjAdded:'Added to project',pinMax:'Up to 10 notes',pinNoRep:"This task can't be moved",pinTasks:'Moved tasks',pinHere:'Move to this day',pinToNb:'Move to Timeless Notes',trashS:'Trash',pinDropHint:'Drag a task here to keep it outside the notes',pinPick:'An empty note can\'t be moved',pinSub:'sub-items',calendar:'Calendar',pjNeedTitle:'Give the project a name first',chkS:'+ Item',bulS:'• Bullet',pjNoItems:'no items',pjOff:'Make it a note',hereS:'This day',tmrwS:'Tomorrow',nextS:'Next day',toWeekS:'Week',toMonthS:'Month',delS:'Delete',tabNotes:'Notes',project:'Project',pjNew:'+ New project',pjV1:'Single-column list',pjV2:'Two-column list',pjUntitled:'Untitled project',pjTitlePh:'Project name',pjEmpty:'No projects yet. Start one for long-running work; give an item a date and it also shows up on that day.',pjAdd:'+ Add item',pjTodoPh:'To do…',delTodo:'Delete item',pjNotes:'Ideas',pjNotesPh:'Note…',pjDel:'Delete project',pjGone:'Project deleted',pjMake:'Make project',pjOpen:'Open project',pjDate:'Set date',pjClr:'Remove date',pjDone:'done',pjBack:'Projects',pjMade:'Project created',here:'Move to this day',moveTo:'Move to day',repeat:'Repeat',repNone:'No repeat',repW:'Every week',repM:'Every month',repY:'Every year',repD:'Every … days',repWd:'Days of the week',repEvN:'days',rmBtn:'Reminder',rmTitle:'Reminders',rmSet:'Set a reminder',rmDate:'Date',rmTime:'Time',rmClear:'Remove',rmEmpty:'No pending reminders.',rmSnooze:'+1 h',rmOk:'Done',rmNote:'The reminder appears on screen while the app is open; if it was closed, it waits there when you open it.',rmOn:'Reminder set',rmOff:'Reminder removed',rmPend:'reminder waiting',rmSee:'View',toWeek:'Move to week',toMonth:'Move to month',tmrw:'Postpone to tomorrow',nextday:'Postpone a day',bullet:'• Bullet',check2:'☐ Task',noteClr:'Clear note',undoCap:'Undo',del:'Delete task',pins:'Quick notes',plPlaceOn:'Turn on stone-placing on the line',plPlaceOff:'Turn off stone-placing',plPlaceHint:'Tap the gap where you want a stone. Press + again when done.',plNoteNew:'New note',plNotePh:'Note…',plMaxNote:'Up to 100 notes',plMaxStone:'Up to 30 stones',plStepMax:'Up to 15 steps',plStepsN:'steps',plNotesToggle:'Show or hide notes',plNoNotes:'No notes yet.',plPickDay:'Pick from calendar',plAddDate:'Add a date',plStepDate:'Pick a date',plStepClr:'Remove date',fbBtn:'Send feedback',fbTitle:'Feedback',fbIntro:'A suggestion, a bug you noticed, or something you like? Write a few lines.',fbPh:'Write here…',fbDev:'Include app and device info (helps me find bugs)',fbSend:'Send',fbSending:'Sending…',fbDone:'Thank you, your message was sent',fbFail:'Could not send. Check your connection and try again',fbNote2:'Send delivers your message straight to me; no identity or email is collected. The notebook never sends anything by itself.',fbCopy:'Copy only',fbEmpty:'Write a few words first',fbOpened:'Message copied. Paste it into the “Mesajınız” field and submit',fbNote:'Send copies your message and opens the feedback form; just paste it into the “Mesajınız” field and submit. The notebook never sends anything by itself.',plTabN:'Timeless Notes',plTabP:'Plans',plIntro:'A place for the future. Dream first; the road shows itself.',plNew:'A new dream',plPrompt:'At the end of {y} you wake up one morning. What do you see?',plHints:['Where am I?','Who is with me?','How do I feel?','What am I doing?'],plHintLead:'If you get stuck, pick a hint, or ignore them:',plRest:'When you are ready. No hurry.',plToPath:'Draw the road',plKeep:'Leave it like this for now',plBack:'Plans',plTitlePh:'Name of the dream',plUntitled:'Untitled dream',plWritePh:'Write your dream…',plEditDream:'Edit the dream',plCaption:'Work backwards, from the dream to today. Stones land on the year, month and week pages by themselves.',plAddStone:'Add a stone',plFirst:'Lay the first stone. For example: “The rent is settled by March.”',plToday:'Today',plAskT:'Things I wonder and notes',plAskAdd:'Add a question',plAskPh:'What you wonder…',plStone:'Stone',plStonePh0:'What will be true at this stone?',plStoneNote:'How will it feel? (optional)',plWhen:'When?',plNoDate:'No date',plWithDate:'Give it a date',plNoDateH:'The stone waits on the road; put it on a date when the time comes.',plNoDateL:'Time later',plSchHint:'It lands on the page of the layer you choose; no need to pick a day now.',plSteps:'Small steps',plOpt:'optional',plAddStep:'Add a step',plStepPh:'Step…',plTmrw:'Tomorrow',plThisWeek:'This week',plPickDate:'Date',plGo:'Lay the stone',plSave:'Save',plRmStone:'Remove the stone',plStoneGone:'Stone removed; its calendar lines stay',plNext:'Next stone',plNoStones:'No stones yet',plBlank:'Blank page',plSetDate:'Put on a date',plDel:'Delete the dream',plGone:'Dream deleted; its calendar lines stay',plMax:'Up to 100 dreams',plEmpty:'No dreams yet. Start with a blank page.',plPlan:'Go to the dream',plPlaced:'Stone laid',nb:'Timeless Notes',nbAll:'Untagged notes',nbEvery:'All notes',nbSortT:'Sorted by time (newest first)',nbSortM:'Your own order',nbDef:'Archive',nbAddPh:'New note…',nbTabPh:'Category name',nbNewTab:'New category',nbEmpty:'No notes yet. Write what is on your mind above.',nbDefEmpty:'Drag a task onto the notebook icon below, or tap the clock icon in its menu, to archive it; it waits here with its sub-items and notes.',nbMove:'Move',nbNone:'No category',nbRename:'Rename',nbDelTab:'Delete category',nbDelSure:"Sure? Notes stay in Other",nbTabMax:'Up to 12 categories',nbGone:'Note deleted',nbMore:'Options',nbDrag:'Drag',nbTrash:'Trash',nbEmptyTrash:'Empty trash',nbEmptySure:'Sure? Tap again',nbTrashEmpty:'Trash is empty.',nbPerm:'Delete forever',nbMoreTx:'Show more',nbLess:'Show less',nbDel:'Delete',pinNew:'+ New',pinDarkT:'Dark note',pinLight:'Yellow note',pinPh:'A phone number, shopping, a stray thought…',pinTi:'Title',pinDel:'Delete',pinGone:'Note deleted',pinMove:'Move',fs:'Full screen',brand:['TOMORROW’S','NOTEBOOK'],themeLight:'Light theme',themeDark:'Dark theme',fsOn:'Enter',fsOff:'Exit',fsFail:'The browser did not allow full screen',fsIos:'For full screen, tap Share › Add to Home Screen, then open the notebook from there; it opens without browser bars.',pinDay:'To day',pinWeek:'To week',pinMonth:'To month',pinSize:'Drag to resize',
     deleted:'Deleted',undo:'undo',moved:'Moved',archive:'Archive',arch:'Archive',archived:'Archived',trashT:'Trash',archEmpty:'Nothing archived.',trashEmpty:'Nothing deleted.',archNote:'Archived items leave the pages; this is the same place as the Archive tab in Timeless Notes.',trashNote:'Items in the trash stay here for 30 days, then are removed for good.',putBack:'Put back',delForever:'Delete for good',emptyTrash:'Empty trash',emptySure:'Sure? Tap again',backed:'Put back',hideDone:'Hide done',hidS:'done hidden',hideAgain:'Hide done',hideDoneL:'No done items',
     settings:'Settings',nbEnter:'Add (Enter)',lang:'Language',font:'Font',fontHand:'Handwriting',fontPlain:'Plain',note:'Note',notePh:'A note for this line…',backup:'Backup/Sync',
     backupNote:'A second safety net: keep a copy of your notebook as a file. A backup now and then is a good idea.',
@@ -2724,6 +2807,7 @@ function clean(o){
     if(typeof x.note==='string'&&x.note.trim())o.note=x.note;
     var im0=cleanIm(x.im);if(im0)o.im=im0;
     if(x.rep==='w'||x.rep==='m'||x.rep==='y'||(typeof x.rep==='string'&&/^(d:\d{1,2}|md:([1-9]|[12]\d|3[01])|wd:[0-6](,[0-6]){0,6})$/.test(x.rep))){o.rep=x.rep;if(typeof x.rs==='string')o.rs=x.rs;if(typeof x.rto==='string')o.rto=x.rto}
+    if(o.rep&&x.rt===1){o.rt=1;if(typeof x.rtm==='string'&&/^\d{2}:\d{2}$/.test(x.rtm))o.rtm=x.rtm;if(typeof x.rtn==='number'&&isFinite(x.rtn))o.rtn=Math.max(0,Math.min(9999,Math.round(x.rtn)))}
     if(typeof x.rmd==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x.rmd)){o.rmd=x.rmd;if(x.rmx)o.rmx=1}else if(x.rmx)o.rmx=1;
     if(typeof x.rmt==='string'&&/^\d{2}:\d{2}$/.test(x.rmt))o.rmt=x.rmt;
     if(typeof x.src==='string'&&x.src)o.src=x.src;
@@ -2895,7 +2979,7 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:!!(o&&o.lite),selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
   return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
@@ -2904,7 +2988,7 @@ function imNb(){var nb=realNb();if(idbOK){nb.notes=imSlim(nb.notes);if(Array.isA
 function persist(){
   clearTimeout(saveTimer);saveTimer=null;
   if(idbOK)imFill();
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,rmOn:S.rmOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
   if(idbOK)imSync();
 }
@@ -3241,7 +3325,7 @@ try{if(window.claude&&window.claude.use){window.claude.use('downloads').then(fun
 /* ---------- items ---------- */
 /* a project that sits in the Archive takes its line (and its dated steps) off the pages until it is restored */
 function pjArcd(i){if(!i.pj)return false;var p=findProject(i.pj);return !!(p&&p.ar)}
-function listFor(layer,key){return S.items.filter(function(i){return i.layer===layer&&i.key===key&&!pjArcd(i)})}
+function listFor(layer,key,withRt){return S.items.filter(function(i){return i.layer===layer&&i.key===key&&!pjArcd(i)&&(withRt||!isRt(i))})}
 function findItem(id){for(var i=0;i<S.items.length;i++)if(S.items[i].id===id)return S.items[i];return null}
 function addItem(layer,key,text,afterId){
   var it={id:uid(),text:text,done:false,layer:layer,key:key};
@@ -3428,6 +3512,249 @@ function ensureReps(){
   });
   repReg();
   if(changed)queueSave();
+}
+
+/* ---------- routines: repeating lines gathered in one "Routines" line per day ---------- */
+var rtM=null;
+var RT_I='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.6l1.2 1.2 2.1-2.3M2.6 9.1l1.2 1.2 2.1-2.3M2.6 13.6l1.2 1.2 2.1-2.3M9 5h6.4M9 9.5h6.4M9 14h6.4"/></svg>';
+var RT_CH='<svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5-5 5"/></svg>';
+function rtMap(){if(!rtM){rtM={};S.items.forEach(function(x){if(x.rt&&x.rep)rtM[x.id]=1})}return rtM}
+function rtRoot(it){return it?(it.src?findItem(it.src):(it.rep?it:null)):null}
+function isRt(it){if(!it||it.layer!=='day')return false;var r=it.src||(it.rep?it.id:'');return !!(r&&rtMap()[r])}
+function rtTimeOf(it){var r=rtRoot(it);return (r&&r.rtm)||''}
+function rtGroup(key){
+  var a=S.items.filter(function(x){return x.layer==='day'&&x.key===key&&x.text.trim()&&!pjArcd(x)&&isRt(x)})
+    .map(function(x,i){var r=rtRoot(x);return {it:x,i:i,t:rtTimeOf(x)||'99:99',n:(r&&typeof r.rtn==='number')?r.rtn:1e9}});
+  /* elle sıralama yapıldıysa o sıra (rtn), yapılmadıysa saate göre */
+  var manual=a.some(function(o){return o.n<1e9});
+  a.sort(function(p,q){
+    if(manual&&p.n!==q.n)return p.n-q.n;
+    return p.t<q.t?-1:p.t>q.t?1:p.i-q.i;
+  });
+  return a.map(function(o){return o.it});
+}
+function rtRename(x,v){
+  var old=x.text,root=rtRoot(x),src=root?root.id:x.id,k0=x.key;
+  S.items.forEach(function(y){
+    if(y===x||y===root){y.text=v;return}
+    if(y.src===src&&y.layer==='day'&&y.key>k0&&y.text===old)y.text=v;
+  });
+  queueSave();
+}
+function rtApplyCfg(it,cfg){
+  var root=(it.src&&findItem(it.src))||it;
+  if(cfg.stop){delete root.rt;delete root.rtm;delete root.rtn;delete root.rmt;rtM=null;setRep(it,'');try{rmUpdate()}catch(e){}toast(T.rtOff);return}
+  if(cfg.plain){delete root.rt;delete root.rtm;delete root.rtn;rtM=null;queueSave();render();toast(T.rtPlainD);return}
+  if(!root.rt&&typeof root.rtn!=='number'){var mxn=-1;S.items.forEach(function(x){if(x.rt&&x.rep&&typeof x.rtn==='number'&&x.rtn>mxn)mxn=x.rtn});if(mxn>=0)root.rtn=mxn+1}
+  root.rt=1;if(cfg.time)root.rtm=cfg.time;else delete root.rtm;
+  if(cfg.remind&&cfg.time)root.rmt=cfg.time;else delete root.rmt;
+  S.items.forEach(function(x){if((x.src===root.id||x.id===root.id)&&!x.rmd)delete x.rmx});
+  rtM=null;setRep(it,cfg.rep);rtM=null;try{rmUpdate()}catch(e){}
+  if(S.rtOn===false)toast(T.rtMade+' · '+T.rtHidHint,{label:T.rtHidOn,fn:function(){S.rtOn=true;persist();render()}});
+  else toast(T.rtMade);
+}
+function rtEditCard(anchor,it,done){
+  var root=rtRoot(it)||it,cur=root.rep||'',isR=!!(root.rt&&root.rep);
+  var seedDt=pd(it.layer==='day'?it.key:dkey(today())),seedWd=(seedDt.getDay()+6)%7;
+  var st={mode:'d1',days:{},n:3,dn:seedDt.getDate(),time:root.rtm||'',remind:!!root.rmt};
+  if(cur==='d:1')st.mode='d1';
+  else if(cur==='wd:0,1,2,3,4')st.mode='wk';
+  else if(cur.indexOf('wd:')===0){st.mode='wd';cur.slice(3).split(',').forEach(function(x){st.days[x]=1})}
+  else if(cur.indexOf('d:')===0){st.mode='d';st.n=parseInt(cur.slice(2),10)||3}
+  else if(cur.indexOf('md:')===0){st.mode='md';st.dn=parseInt(cur.slice(3),10)||1}
+  else if(cur==='w'){st.mode='wd';st.days[(pd(root.rs||it.key).getDay()+6)%7]=1}
+  else if(cur==='m'){st.mode='md';st.dn=pd(root.rs||it.key).getDate()}
+  if(!Object.keys(st.days).length)st.days[seedWd]=1;
+  var box=h('div',{class:'pmenu rcust rtpop'}),place=null;
+  function chip(v,label){return h('button',{type:'button',class:'rpc'+(st.mode===v?' on':''),'aria-pressed':String(st.mode===v),text:label,onclick:function(){st.mode=v;draw()}})}
+  function stepper(get,set,unit,pre){
+    var num=h('span',{class:'rcn',text:String(get())});
+    var kids=[];if(pre)kids.push(h('span',{class:'rcu',text:pre}));
+    kids.push(h('button',{type:'button',class:'rcb','aria-label':'-',text:'\u2212',onclick:function(){set(get()-1);num.textContent=String(get())}}),num,
+      h('button',{type:'button',class:'rcb','aria-label':'+',text:'+',onclick:function(){set(get()+1);num.textContent=String(get())}}),h('span',{class:'rcu',text:unit}));
+    return h('div',{class:'rcs'},kids);
+  }
+  function repVal(){
+    if(st.mode==='d1')return 'd:1';
+    if(st.mode==='wk')return 'wd:0,1,2,3,4';
+    if(st.mode==='wd'){var v=Object.keys(st.days).map(Number).sort().join(',');return v?'wd:'+v:''}
+    if(st.mode==='d')return 'd:'+st.n;
+    return 'md:'+st.dn;
+  }
+  function draw(){
+    box.innerHTML='';
+    box.appendChild(h('div',{class:'rct rtt0',html:RT_I,}));
+    box.firstChild.appendChild(h('span',{text:T.rutin}));
+    box.appendChild(h('div',{class:'rtl2',text:T.rtFreq}));
+    box.appendChild(h('div',{class:'rtchips'},[chip('d1',T.rtD1),chip('wk',T.rtWk),chip('wd',T.rtWdS),chip('d',T.rtEvN),chip('md',T.rtMd)]));
+    if(st.mode==='wd'){
+      var row=h('div',{class:'rcw'});
+      T.wds.forEach(function(nm,i){
+        var b=h('button',{type:'button',class:'rcd'+(st.days[i]?' on':''),'aria-pressed':String(!!st.days[i]),text:nm,onclick:function(){
+          if(st.days[i])delete st.days[i];else st.days[i]=1;b.classList.toggle('on',!!st.days[i]);b.setAttribute('aria-pressed',String(!!st.days[i]));okb.disabled=!repVal();okb.style.opacity=okb.disabled?'.45':''}});
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    }else if(st.mode==='d'){
+      box.appendChild(stepper(function(){return st.n},function(v){st.n=Math.max(1,Math.min(99,v))},T.repEvN,T.repEvery));
+    }else if(st.mode==='md'){
+      box.appendChild(stepper(function(){return st.dn},function(v){st.dn=v<1?31:v>31?1:v},T.repMdU));
+      box.appendChild(h('p',{class:'rmnote',text:T.repMdNote}));
+    }
+    box.appendChild(h('div',{class:'rtl2',text:T.rtTime}));
+    var ti=h('input',{type:'time',class:'rmin',value:st.time||'09:00','aria-label':T.rtTime});
+    var noT=h('button',{type:'button',class:'rpc rtno'+(st.time?'':' on'),'aria-pressed':String(!st.time),text:T.rtNoT});
+    var remB=h('button',{type:'button',class:'rpc rtrem'+(st.remind?' on':''),'aria-pressed':String(!!st.remind),text:T.rtRem});
+    function sync(){noT.classList.toggle('on',!st.time);noT.setAttribute('aria-pressed',String(!st.time));ti.style.opacity=st.time?'':'.45';remB.hidden=!st.time;if(place)place()}
+    ti.addEventListener('input',function(){st.time=ti.value||'';sync()});
+    noT.addEventListener('click',function(){if(st.time){st.time=''}else{st.time=ti.value||'09:00'}sync()});
+    remB.addEventListener('click',function(){st.remind=!st.remind;remB.classList.toggle('on',st.remind);remB.setAttribute('aria-pressed',String(st.remind))});
+    box.appendChild(h('div',{class:'rtrow2'},[ti,noT]));
+    box.appendChild(h('div',{class:'rtrow2 rtrem2'},[remB]));
+    var okb=h('button',{type:'button',class:'rcok',text:T.rtOk,onclick:function(){
+      var rv=repVal();if(!rv)return;popClose();done({rep:rv,time:st.time,remind:st.remind&&!!st.time});
+    }});
+    okb.disabled=!repVal();okb.style.opacity=okb.disabled?'.45':'';
+    box.appendChild(okb);
+    if(isR){
+      box.appendChild(h('div',{class:'rtacts'},[
+        h('button',{type:'button',class:'rcno',text:T.rtStop,onclick:function(){popClose();done({stop:true})}}),
+        h('button',{type:'button',class:'rtlnk',text:T.rtPlain,onclick:function(){popClose();done({plain:true})}})]));
+    }
+    sync();
+  }
+  draw();place=popOpen(anchor,box,'left');if(place)place();
+}
+/* the one "Routines" line on a day page */
+function makeRtStrip(key){
+  var g=rtGroup(key);if(!g.length)return null;
+  var wrap=h('div',{class:'rtstrip'});
+  var sc=h('div',{class:'rtsc'});
+  function allDone(){return g.every(function(x){return x.done})}
+  function more(){wrap.classList.toggle('rtmore',sc.scrollWidth-sc.clientWidth-sc.scrollLeft>4)}
+  wrap.appendChild(h('button',{class:'rtsi',type:'button','aria-label':T.rutinler,title:T.rutinler,html:RT_I,onclick:function(){openRtCard(key)}}));
+  g.forEach(function(x){
+    var cell=h('div',{class:'rtcell'+(x.done?' done':''),'data-id':x.id});
+    var cb=h('button',{class:'cb rtck',type:'button','aria-label':T.check,'aria-pressed':String(!!x.done),html:BOX,onclick:function(){
+      x.done=!x.done;if(x.done)justDone[x.id]=1;else delete justDone[x.id];
+      cell.classList.toggle('done',x.done);cb.setAttribute('aria-pressed',String(x.done));
+      wrap.classList.toggle('rtall',allDone());queueSave();
+    }});
+    cell.appendChild(cb);
+    cell.appendChild(h('button',{class:'rtct',type:'button',title:x.text,text:x.text,onclick:function(){openRtCard(key)}}));
+    sc.appendChild(cell);
+  });
+  wrap.classList.toggle('rtall',allDone());
+  wrap.appendChild(sc);
+  arHScroll(sc);
+  sc.addEventListener('scroll',more,{passive:true});
+  setTimeout(more,0);
+  return wrap;
+}
+function openRtCard(key){
+  var g=rtGroup(key);if(!g.length)return;
+  var p=h('div',{class:'panel note rtcard',role:'dialog','aria-modal':'true'});
+  var prog=h('span',{class:'rtprog'});
+  var hm=h('div',{class:'hmeta intabs'},[h('span',{class:'hd',text:itemDate({layer:'day',key:key})}),prog]);
+  p.appendChild(h('div',{class:'stick'},[sheetTabs('cur',{label:T.rutinler,kind:'r',open:function(){}},hm)]));
+  var list=h('div',{class:'rtlist'});p.appendChild(list);
+  var addW=h('div',{class:'rtadd'});
+  function addIdle(){
+    addW.innerHTML='';
+    addW.appendChild(h('button',{type:'button',class:'rtaddb',html:'<span class="rtplus" aria-hidden="true">+</span><span>'+T.rtAdd+'</span>',onclick:addOpen}));
+  }
+  function addOpen(){
+    addW.innerHTML='';
+    var inp=h('input',{type:'text',class:'rtin',maxlength:'200',placeholder:T.rtNew,'aria-label':T.rtNew,enterkeyhint:'next',autocomplete:'off'});
+    function go(){
+      var v=inp.value.replace(/[\r\n]+/g,' ').trim();if(!v){inp.focus();return}
+      rtEditCard(inp,{layer:'day',key:key,text:v},function(cfg){
+        var n=addItem('day',key,v);rtApplyCfg(n,cfg);addIdle();draw();
+      });
+    }
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();addIdle()}});
+    addW.appendChild(inp);
+    addW.appendChild(h('button',{type:'button',class:'rtgob',text:T.rtGo,onclick:go}));
+    inp.focus();
+  }
+  addIdle();p.appendChild(addW);
+  var GRIP_I='<svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor"><circle cx="6.5" cy="4.5" r="1.25"/><circle cx="11.5" cy="4.5" r="1.25"/><circle cx="6.5" cy="9" r="1.25"/><circle cx="11.5" cy="9" r="1.25"/><circle cx="6.5" cy="13.5" r="1.25"/><circle cx="11.5" cy="13.5" r="1.25"/></svg>';
+  function rtSortInit(handle,row){
+    handle.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      e.preventDefault();e.stopPropagation();
+      var rows=[].slice.call(list.children),i0=rows.indexOf(row);if(i0<0)return;
+      var rects=rows.map(function(r){return r.getBoundingClientRect()}),h0=rects[i0].height,y0=e.clientY,tgt=i0,pid=e.pointerId;
+      row.classList.add('rtdrag');list.classList.add('rtsorting');
+      try{handle.setPointerCapture(pid)}catch(x){}
+      function mv(ev){
+        if(ev.pointerId!==pid)return;
+        var dy=ev.clientY-y0;
+        row.style.transform='translateY('+dy+'px)';
+        var c=rects[i0].top+h0/2+dy,n=0;
+        for(var j=0;j<rows.length;j++){if(j===i0)continue;if(rects[j].top+rects[j].height/2<c)n++}
+        tgt=n;
+        rows.forEach(function(r,j){
+          if(j===i0)return;
+          var sh=0;if(j<i0&&j>=tgt)sh=h0;else if(j>i0&&j-1<tgt)sh=-h0;
+          r.style.transform=sh?'translateY('+sh+'px)':'';
+        });
+      }
+      function end(ev,commit){
+        if(ev.pointerId!==pid)return;
+        handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);handle.removeEventListener('pointercancel',cx);
+        try{handle.releasePointerCapture(pid)}catch(x){}
+        rows.forEach(function(r){r.style.transform=''});
+        row.classList.remove('rtdrag');list.classList.remove('rtsorting');
+        if(commit&&tgt!==i0){
+          var a=rtGroup(key),m=a.splice(i0,1)[0];a.splice(tgt,0,m);
+          a.forEach(function(x,i){var r=rtRoot(x);if(r)r.rtn=i});
+          queueSave();draw();
+        }
+      }
+      function up(ev){end(ev,true)}
+      function cx(ev){end(ev,false)}
+      handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);handle.addEventListener('pointercancel',cx);
+    });
+  }
+  function upd(){var a=rtGroup(key),d=a.filter(function(x){return x.done}).length;prog.textContent=d+' / '+a.length}
+  function draw(){
+    list.innerHTML='';
+    var a=rtGroup(key);
+    if(!a.length){closeSheet();return}
+    a.forEach(function(x){
+      var row=h('div',{class:'rtr'+(x.done?' done':''),'data-id':x.id});
+      var grip=h('button',{class:'rtgrip',type:'button','aria-label':T.rtSort,title:T.rtSort,html:GRIP_I});
+      rtSortInit(grip,row);
+      var cb=h('button',{class:'cb',type:'button','aria-label':T.check,'aria-pressed':String(!!x.done),html:BOX,onclick:function(){
+        x.done=!x.done;if(x.done)justDone[x.id]=1;else delete justDone[x.id];
+        row.classList.toggle('done',x.done);cb.setAttribute('aria-pressed',String(x.done));queueSave();upd();
+      }});
+      var ttl=h('input',{class:'rtt rtedit',type:'text',value:x.text,maxlength:'200','aria-label':T.rename,enterkeyhint:'done',autocomplete:'off',spellcheck:'false'});
+      ttl.addEventListener('keydown',function(e){
+        if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ttl.blur()}
+        else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ttl.value=x.text;ttl.blur()}
+      });
+      ttl.addEventListener('blur',function(){
+        var v=ttl.value.replace(/[\r\n]+/g,' ').trim();
+        if(!v){ttl.value=x.text;return}
+        if(v!==x.text){rtRename(x,v);ttl.value=v}
+      });
+      var t=rtTimeOf(x);
+      var tag=h('span',{class:'rtg',title:T.rutin});tag.innerHTML=REP_S;tag.appendChild(document.createTextNode(t||T.rtNoTs));
+      function openIt(){
+        openSheet(x);
+        onSheetClose=function(){render();openRtCard(key)};
+      }
+      var more=h('button',{class:'more',type:'button','aria-label':T.more,html:DOTS,onclick:openIt});
+      row.appendChild(h('div',{class:'rtrm'},[grip,cb,ttl,tag,more]));
+      list.appendChild(row);
+    });
+    upd();
+  }
+  draw();
+  showSheet(p,true);
+  onSheetClose=function(){render()};
 }
 
 /* ---------- inline links: [label](url) and [label](tbl:id) ---------- */
@@ -3954,7 +4281,7 @@ function backspaceRow(row){
   if(id){removeItem(id);row.remove()}
   else if(!prev)return;
   if(prev&&prev.classList.contains('row')){
-    var p=prev.querySelector('textarea');p.focus();var n=p.value.length;p.setSelectionRange(n,n);
+    var p=prev.querySelector('textarea');if(p){p.focus();var n=p.value.length;p.setSelectionRange(n,n)}
   }
 }
 function pressEnter(row,box,o){
@@ -4013,7 +4340,7 @@ function makeRow(box,it,o){
   ta.addEventListener('blur',function(){
     if(!row.isConnected)return;
     var id=row.dataset.id;
-    if(id&&ta.value.trim()===''){removeItem(id);row.remove();return}
+    if(id&&ta.value.trim()===''){removeItem(id);try{row.remove()}catch(x){}return}
     clearTimeout(row._ct);
     row._ct=setTimeout(function(){if(document.activeElement!==ta){row.classList.remove('open');row.classList.remove('acts-on')}},260);
   });
@@ -4025,15 +4352,19 @@ function linesBlock(layer,key,o){
   box.style.setProperty('--min',String(o.min||2));
   box.dataset.layer=layer;box.dataset.key=key;
   var hide=hideOn(),hid=0,anyDone=false;
-  listFor(layer,key).forEach(function(it){
+  var rtAny=false;
+  listFor(layer,key,true).forEach(function(it){
+    if(layer==='day'&&isRt(it)){rtAny=true;return}
     if(it.done&&it.text.trim()){anyDone=true;doneN++;if(hide&&!justDone[it.id]){hid++;return}}
     box.appendChild(makeRow(box,it,o));
   });
   box.appendChild(makeRow(box,null,o));
   box.addEventListener('click',function(e){
-    if(e.target===box){var d=box.lastElementChild;if(d)d.querySelector('textarea').focus()}
+    if(e.target===box){var d=box.lastElementChild;var t=d&&d.querySelector('textarea');if(t)t.focus()}
   });
   hidN+=hid;
+  /* Rutinler: sayfanın en üstünde, başlıksız tek şerit (ikon + yan yana kaydırılan rutinler) */
+  if(rtAny&&view==='day'&&S.rtOn!==false){var rs=makeRtStrip(key);if(rs){box.classList.add('hashead');box.insertBefore(rs,box.firstChild)}}
   return box;
 }
 
@@ -4097,7 +4428,7 @@ function carryBlock(layer){
   var cur=keyOf(layer,anchor);
   var prevKey=layer==='week'?dkey(addDays(monday(anchor),-7)):layer==='year'?String(anchor.getFullYear()-1):keyOf('month',new Date(anchor.getFullYear(),anchor.getMonth()-1,1));
   var open=listFor(layer,prevKey).filter(function(i){return !i.done&&i.text.trim()});
-  if(layer==='month')S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prevKey+'-')===0&&!i.done&&!i.pt&&i.text.trim()&&!pjArcd(i))open.push(i)});
+  if(layer==='month')S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prevKey+'-')===0&&!i.done&&!i.pt&&i.text.trim()&&!pjArcd(i)&&!isRt(i))open.push(i)});
   if(!open.length)return null;
   var ck='c:'+layer,cfold=!!(S.mfold&&S.mfold[ck]);
   function ctoggle(){if(!S.mfold)S.mfold={};if(cfold)delete S.mfold[ck];else S.mfold[ck]=1;persist();render()}
@@ -4579,7 +4910,7 @@ function monthFull(y0,m0){
     if(ro)ro.disconnect();
     ov.textContent='';
     var dim=new Date(y,m+1,0).getDate(),prefix=y+'-'+pad(m+1)+'-',byDay={},tk=dkey(today()),cs=[];
-    S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prefix)===0&&i.text.trim()&&!pjArcd(i))(byDay[i.key]=byDay[i.key]||[]).push(i)});
+    S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prefix)===0&&i.text.trim()&&!pjArcd(i)&&!isRt(i))(byDay[i.key]=byDay[i.key]||[]).push(i)});
     var first=new Date(y,m,1),rows=Math.ceil((wdIdx(first)+dim)/7);
     var hd=h('div',{class:'mfh'},[
       h('button',{class:'mfb',type:'button','aria-label':T.prevM||'‹',html:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',onclick:function(){step(-1)}}),
@@ -4636,7 +4967,7 @@ var monthListOpen=false;
 function pageMonth(){
   var f=h('div'),y=anchor.getFullYear(),m=anchor.getMonth(),t0=today(),tk=dkey(t0);
   var mkey=y+'-'+pad(m+1),prefix=mkey+'-',dim=new Date(y,m+1,0).getDate(),byDay={};
-  S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prefix)===0&&i.text.trim()&&!pjArcd(i))(byDay[i.key]=byDay[i.key]||[]).push(i)});
+  S.items.forEach(function(i){if(i.layer==='day'&&i.key.indexOf(prefix)===0&&i.text.trim()&&!pjArcd(i)&&!isRt(i))(byDay[i.key]=byDay[i.key]||[]).push(i)});
   var mi=listFor('month',mkey).filter(function(i){return i.text.trim()});
   var total=mi.length,done=mi.filter(function(i){return i.done}).length;
   Object.keys(byDay).forEach(function(k){total+=byDay[k].length;done+=byDay[k].filter(function(i){return i.done}).length});
@@ -4843,7 +5174,7 @@ function pageYear(){
   var cur=(y===t0.getFullYear()),cm=cur?t0.getMonth():0;
   var total=0,done=0;
   S.items.forEach(function(i){
-    if(!i.text.trim()||pjArcd(i))return;
+    if(!i.text.trim()||pjArcd(i)||isRt(i))return;
     if((i.layer==='year'&&i.key===ys)||((i.layer==='month'||i.layer==='day')&&i.key.slice(0,4)===ys)){total++;if(i.done)done++}
   });
   var hd=null;
@@ -4917,6 +5248,7 @@ window.addEventListener('popstate',function(e){
   }catch(x){}
 });
 function render(){
+  rtM=null;
   var nk=view+'|'+keyOf(view,anchor);if(nk!==lastNav){lastNav=nk;justDone={};revealDone=false;if(msOn)msOff()}
   purgeTrash();ensureReps();syncProjects();hidN=0;doneN=0;
   var page=document.getElementById('page'),hold=document.getElementById('topHold');
@@ -5270,6 +5602,24 @@ function openJournal(key,dir){
     jrCur.tm=setTimeout(function(){jrCur.tm=null;jrSet(key,ta.value);flash()},350);
   });
   jrCur.ta=ta;
+  /* write at the caret: the time of day, or a divider line between two moments of the day */
+  function jrIns(str){
+    var a=ta.selectionStart==null?ta.value.length:ta.selectionStart,b=ta.selectionEnd==null?a:ta.selectionEnd,keep=document.activeElement===ta;
+    ta.setRangeText(str,a,b,'end');
+    ta.dispatchEvent(new Event('input',{bubbles:true}));
+    if(keep){try{ta.focus({preventScroll:true})}catch(x){}}
+    var c=ta.selectionStart;try{ta.setSelectionRange(c,c)}catch(x){}
+  }
+  var bTime=h('button',{type:'button',class:'jrfs jrtmb','aria-label':T.jrTime,title:T.jrTime,html:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></svg>',onmousedown:function(e){e.preventDefault()},onclick:function(){
+    var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2),a=ta.selectionStart==null?ta.value.length:ta.selectionStart,before=ta.value.slice(0,a);
+    jrIns((before===''||/\s$/.test(before)?'':' ')+hm+' ');
+  }});
+  var bLine=h('button',{type:'button',class:'jrfs jrlnb','aria-label':T.jrLine,title:T.jrLine,html:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16"/><path d="M7 7.5h2M11 7.5h2M15 7.5h2M7 16.5h2M11 16.5h2M15 16.5h2" stroke-width="1.6"/></svg>',onmousedown:function(e){e.preventDefault()},onclick:function(){
+    var a=ta.selectionStart==null?ta.value.length:ta.selectionStart,before=ta.value.slice(0,a),after=ta.value.slice(ta.selectionEnd==null?a:ta.selectionEnd);
+    var lead=/^[ \t]*/.exec(after)[0].length,e0=ta.selectionEnd==null?a:ta.selectionEnd;
+    try{ta.setSelectionRange(a,e0+lead)}catch(x){}
+    jrIns((before===''||/\n$/.test(before)?'':'\n')+'──────────────\n');
+  }});
   var kPrev=dkey(addDays(d,-1)),kNext=dkey(addDays(d,1));
   function nv(k,left){
     var b=h('button',{type:'button',class:'jrnv','aria-label':left?T.jrPrev:T.jrNext,onclick:function(){jrCommit();openJournal(k,left?-1:1)}});
@@ -5279,7 +5629,7 @@ function openJournal(key,dir){
   }
   if(jrSbEl)jrSbEl.appendChild(sv);
   p.appendChild(ta);drawIm();p.appendChild(imHost);
-  p.appendChild(h('div',{class:'jrfoot'},[nv(kPrev,true),h('div',{class:'jrfsw'},[bImg,imFi,bMinus,bPlus]),nv(kNext,false)]));
+  p.appendChild(h('div',{class:'jrfoot'},[nv(kPrev,true),h('div',{class:'jrfsw'},[bTime,bLine,bImg,imFi,bMinus,bPlus]),nv(kNext,false)]));
   var tx0=0,ty0=0,tt0=0,tOn=false;
   p.addEventListener('touchstart',function(e){if(e.touches.length!==1){tOn=false;return}tOn=true;tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;tt0=Date.now()},{passive:true});
   p.addEventListener('touchend',function(e){
@@ -6011,7 +6361,7 @@ function cleanNb(x){
     var tb=cleanTb(n.tb),hasTx=typeof n.text==='string'&&n.text.trim(),ti0=(!n.tb&&typeof n.ti==='string')?n.ti.trim().slice(0,120):'';
     if(!tb&&!hasTx&&!ti0)return;
     var id=(typeof n.id==='string'&&n.id&&!ns[n.id])?n.id:uid();ns[id]=1;
-    var no={id:id,text:hasTx?n.text.slice(0,4000):'',tab:(typeof n.tab==='string'&&ts[n.tab])?n.tab:''};if(tb)no.tb=tb;if(ti0)no.ti=ti0;if(n.c===0||n.c===1)no.c=n.c;if(typeof n.d==='number'&&n.d>0)no.d=n.d;if(typeof n.t==='number'&&n.t>0)no.t=n.t;var imn=cleanIm(n.im);if(imn&&!tb)no.im=imn;if(!tb&&no.tab&&tgs[no.tab]){if(typeof n.g==='string'&&tgs[no.tab][n.g])no.g=n.g;if(n.w===1)no.w=1;if(typeof n.nt==='string'&&n.nt.trim())no.nt=n.nt.trim().slice(0,200);if(typeof n.au==='string'&&n.au.trim())no.au=n.au.trim().slice(0,80);if(n.tf===1)no.tf=1}notes.push(no);
+    var no={id:id,text:hasTx?n.text.slice(0,4000):'',tab:(typeof n.tab==='string'&&ts[n.tab])?n.tab:''};if(tb)no.tb=tb;if(ti0)no.ti=ti0;if(n.c===0||n.c===1)no.c=n.c;if(typeof n.d==='number'&&n.d>0)no.d=n.d;if(typeof n.t==='number'&&n.t>0)no.t=n.t;var imn=cleanIm(n.im);if(imn&&!tb)no.im=imn;if(!tb&&no.tab&&tgs[no.tab]){if(typeof n.g==='string'&&tgs[no.tab][n.g])no.g=n.g;if(n.w===1)no.w=1;if(n.r===1||n.r===2||n.r===3)no.r=n.r;if(typeof n.nt==='string'&&n.nt.trim())no.nt=n.nt.trim().slice(0,200);if(typeof n.au==='string'&&n.au.trim())no.au=n.au.trim().slice(0,80);if(n.tf===1)no.tf=1}notes.push(no);
   });
   var out={tabs:tabs,notes:notes,sort:(x&&x.sort==='time')?'time':'manual',plans:cleanPlans(x&&x.plans),jr:cleanJr(x&&x.jr)};
   var nm=x&&x.names,no2={};
@@ -7196,6 +7546,7 @@ function tileDrag(tile,tab,root,isCd){
 /* ---------- Link arşivi: a category kind for videos, music, pages to come back to ---------- */
 var arSt={};
 function arS(id){return arSt[id]||(arSt[id]={g:'',p:'',hw:false,ge:false,ex:''})}
+function arCkSvg(){return arSvg('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 12.3l2.8 2.8L16.2 9.4"/>')}
 function arSvg(d){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 var AR_P={
   yt:{n:'YouTube',i:'<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.5 9.5v5l4-2.5z"/>'},
@@ -7226,6 +7577,22 @@ function arHScroll(el){
     if(el.scrollWidth<=el.clientWidth+1||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
     el.scrollLeft+=e.deltaY;e.preventDefault();
   },{passive:false});
+  /* mouse: grab the strip and drag it sideways (a finger already scrolls it natively) */
+  el.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0||el.scrollWidth<=el.clientWidth+1)return;
+    if(e.target.closest&&e.target.closest('input,textarea'))return;
+    var sx=e.clientX,sl=el.scrollLeft,moved=false;
+    function mv(ev){
+      var dx=ev.clientX-sx;
+      if(!moved&&Math.abs(dx)<5)return;
+      moved=true;el.classList.add('grabbing');el.scrollLeft=sl-dx;ev.preventDefault();
+    }
+    function up(){
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);el.classList.remove('grabbing');
+      if(moved){var stop=function(ev){ev.preventDefault();ev.stopPropagation()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(function(){el.removeEventListener('click',stop,true)},0)}
+    }
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+  });
   return el;
 }
 function arAddBar(cur){
@@ -7538,11 +7905,12 @@ function arRow(cur,n,f){
   var tile=h(url?'a':'div',{class:'artile ap-'+f.p,html:arSvg(AR_P[f.p].i)});
   var bodyKids=[h('div',{class:'artt',text:title})];
   if(g)bodyKids.push(h('span',{class:'argt',text:g.name}));
+  if(n.r>=1&&n.r<=3)bodyKids.push(h('span',{class:'arst','aria-label':T.arRateN.replace('{n}',n.r),text:'★★★'.slice(0,n.r)}));
   bodyKids.push(h('div',{class:'arm',text:meta.join(' · ')}));
   if(n.nt)bodyKids.push(h('div',{class:'arnt',text:n.nt}));
   var body=h(url?'a':'div',{class:'arbody'},bodyKids);
   if(url){[tile,body].forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',T.openLink+' · '+title)})}
-  var chk=h('button',{type:'button',class:'archk','aria-pressed':String(!!n.w),'aria-label':n.w?T.arSeenUnset:T.arSeenSet,title:n.w?T.arSeenUnset:T.arSeenSet,html:n.w?arSvg('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'):arSvg('<circle cx="12" cy="12" r="9"/>'),onclick:function(){
+  var chk=h('button',{type:'button',class:'archk','aria-pressed':String(!!n.w),'aria-label':T.arSeenL,title:n.w?T.arSeenUnset:T.arSeenSet,html:arCkSvg(),onclick:function(){
     if(n.w)delete n.w;else n.w=1;queueSave();nbRedrawKeep();
   }});
   var more=h('button',{type:'button',class:'armore','aria-pressed':String(open),'aria-label':T.arEdit,title:T.arEdit,html:PEN_I,onclick:function(){st.ex=open?'':n.id;nbRedrawKeep()}});
@@ -7552,6 +7920,9 @@ function arRow(cur,n,f){
     ti.addEventListener('input',function(){var v=ti.value.trim();if(v)n.ti=v.slice(0,120);else delete n.ti;queueSave()});
     var nt=h('input',{class:'arin',type:'text',maxlength:'200',value:n.nt||'',placeholder:T.arNt,'aria-label':T.arNt});
     nt.addEventListener('input',function(){var v=nt.value.trim();if(v)n.nt=v.slice(0,200);else delete n.nt;queueSave()});
+    [ti,nt].forEach(function(inp){inp.addEventListener('keydown',function(e){
+      if((e.key==='Enter'||e.key==='Escape')&&!e.isComposing){e.preventDefault();inp.blur();st.ex='';nbRedrawKeep()}
+    })});
     var gc=arHScroll(h('div',{class:'arpgs'}));
     function gch(id,label){gc.appendChild(h('button',{type:'button',class:'arcp'+((n.g||'')===id?' on':''),'aria-pressed':String((n.g||'')===id),text:label,onclick:function(){if(id)n.g=id;else delete n.g;queueSave();nbRedrawKeep()}}))}
     if(gs.length){gch('',T.arNoG);gs.forEach(function(q){gch(q.id,q.name)})}
@@ -7560,9 +7931,11 @@ function arRow(cur,n,f){
       toast(T.moved+' · '+T.nbTrash,{label:T.undo,fn:function(){delete n.d;queueSave();nbRedrawKeep()}});
     }});
     var ed=h('div',{class:'arpanel'},[ti,nt]);
-    if(gs.length){ed.appendChild(h('div',{class:'arlbl',text:T.arGrp}));ed.appendChild(gc)}
-    var seenB=h('button',{type:'button',class:'arbtn',text:n.w?T.arUnseenB:T.arSeenB,onclick:function(){if(n.w)delete n.w;else n.w=1;queueSave();nbRedrawKeep()}});
-    ed.appendChild(h('div',{class:'arpact'},[seenB,del]));
+    if(gs.length)ed.appendChild(gc);
+    var seenB=h('button',{type:'button',class:'arck','aria-pressed':String(!!n.w),title:n.w?T.arSeenUnset:T.arSeenSet,html:arCkSvg()+'<span>'+T.arSeenL+'</span>',onclick:function(){if(n.w)delete n.w;else n.w=1;queueSave();nbRedrawKeep()}});
+    var stars=h('div',{class:'arstars',role:'group','aria-label':T.arRate});
+    for(var si=1;si<=3;si++)(function(v){stars.appendChild(h('button',{type:'button',class:n.r>=v?'on':'','aria-pressed':String(n.r===v),'aria-label':T.arRateN.replace('{n}',v),title:T.arRateN.replace('{n}',v),html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4 6.9 19.3 8 13.6 3.7 9.6l5.8-.7z"/></svg>',onclick:function(){if(n.r===v)delete n.r;else n.r=v;queueSave();nbRedrawKeep()}}))})(si);
+    ed.appendChild(h('div',{class:'arrate'},[seenB,stars,del]));
     row.appendChild(ed);
   }
   return row;
@@ -9576,7 +9949,7 @@ function openSheet(it){
     tt.focus();try{tt.setSelectionRange(r.s,r.e)}catch(x){}
   }
   var isPjSheet=!!(rec&&!rec.n);
-  var ctx={label:isPjSheet?T.project:T.note,kind:isPjSheet?'p':'n',open:function(){openSheet(it)}};
+  var ctx={label:isPjSheet?T.project:(isRt(it)?T.rutin:T.note),kind:isPjSheet?'p':(isRt(it)?'r':'n'),open:function(){openSheet(it)}};
   var hm=h('div',{class:'hmeta'},[h('span',{class:'hd',text:itemDate(it)})]);
   var upc=null;
   var upEl=upc?h('button',{class:'upchip',type:'button','aria-label':T.subOf+': '+(upc.title.trim()||T.pjUntitled),onclick:function(){leaveSheet();openProject(upc.id)}},[h('span',{class:'ui',html:PJ_I}),h('span',{text:T.subOf+' \u00b7 '+(upc.title.trim()||T.pjUntitled)})]):null;
@@ -9683,11 +10056,13 @@ function openSheet(it){
     });
   }},[h('span',{class:'ico',html:ALARM_I})]);
   rA.appendChild(calB);
+  if(isRt(it))[].slice.call(rA.querySelectorAll('.chip')).forEach(function(c){c.remove()});
   var rB=h('div',{class:'ibg'},[rmB0]);
   var rroot=(it.src&&findItem(it.src))||it;
   if(it.layer==='day'||rroot.rep){
     var repCur=rroot.rep||'';
     var rpb=h('button',{class:'ibtn'+(repCur?' on':''),type:'button',title:T.repeat,'aria-label':T.repeat,onclick:function(){
+      if(isRt(it)){rtEditCard(rpb,it,function(cfg){if(body)body.tidy();closeSheet();rtApplyCfg(it,cfg)});return}
       var rk=repCur.indexOf('d:')===0?'d':repCur.indexOf('wd:')===0?'wd':repCur.indexOf('md:')===0?'md':repCur;
       var CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       function pick(v){
@@ -9697,21 +10072,35 @@ function openSheet(it){
           setTimeout(function(){repCustom(rpb,v,repCur,seedWd,function(nv){repCur=nv;setRep(it,nv);rpb.classList.toggle('on',!!nv)})},0);
           return;
         }
+        if(v==='d1')v='d:1';
         repCur=v;setRep(it,v);rpb.classList.toggle('on',!!v);
       }
-      function item(val,label){
-        var on=val===rk;
+      function item(val,label,ov){
+        var on=ov===undefined?val===rk:ov;
         return h('button',{class:'pmi'+(on?' on':''),type:'button',role:'menuitemradio','aria-checked':on?'true':'false',onclick:function(){pick(val)}},[h('span',{text:label}),h('span',{class:'pmk',html:on?CK:''})]);
       }
-      function chip(val,label){
-        return h('button',{class:'rpc'+(val===rk?' on':''),type:'button',role:'menuitemradio','aria-checked':val===rk?'true':'false',text:label,onclick:function(){pick(val)}});
+      function sq(val,label,ov){
+        var on=ov===undefined?val===rk:ov;
+        return h('button',{class:'rpc rpq'+(on?' on':''),type:'button',role:'menuitemradio','aria-checked':on?'true':'false',onclick:function(){pick(val)}},[h('span',{text:label})]);
       }
+      function chip(val,label,ov){
+        var on=ov===undefined?val===rk:ov;
+        return h('button',{class:'rpc'+(on?' on':''),type:'button',role:'menuitemradio','aria-checked':on?'true':'false',text:label,onclick:function(){pick(val)}});
+      }
+      var isD1=repCur==='d:1',onD=rk==='d'&&!isD1;
       var box=h('div',{class:'pmenu rpm',role:'menu'});
       box.appendChild(item('',T.repNone));
-      box.appendChild(h('div',{class:'rpr'},[h('span',{class:'rpl',text:T.repEvery}),chip('w',T.repWk),chip('m',T.repMo),chip('y',T.repYr)]));
-      box.appendChild(item('d',rk==='d'?repLabel(repCur):T.repD));
-      box.appendChild(item('wd',rk==='wd'?repLabel(repCur):T.repWd));
-      box.appendChild(item('md',rk==='md'?repLabel(repCur):T.repMd));
+      box.appendChild(h('div',{class:'rpr'},[h('span',{class:'rpl',text:T.repEvery}),chip('d1',T.repDy,isD1),chip('w',T.repWk),chip('m',T.repMo),chip('y',T.repYr)]));
+      box.appendChild(h('div',{class:'rpr rpr3'},[
+        sq('d',onD?repLabel(repCur):T.repD,onD),
+        sq('wd',rk==='wd'?repLabel(repCur):T.repWd),
+        sq('md',rk==='md'?repLabel(repCur):T.repMd)]));
+      if(it.layer==='day'){
+        box.appendChild(h('div',{class:'rpm2f'},[h('span',{class:'rpm2l',text:T.cvt+':'}),
+          h('button',{class:'rpt rpt-rt',type:'button',onclick:function(){
+            popClose();setTimeout(function(){rtEditCard(rpb,it,function(cfg){if(body)body.tidy();closeSheet();rtApplyCfg(it,cfg)})},0);
+          }},[h('span',{class:'rpi',html:RT_I}),h('span',{class:'rpx',text:T.rutin})])]));
+      }
       popOpen(rpb,box);
     }},[h('span',{class:'ico',html:REP_I})]);
     rB.appendChild(rpb);
@@ -9720,18 +10109,19 @@ function openSheet(it){
   rB.appendChild(h('span',{class:'isep','aria-hidden':'true'}));
   if(isPjSheet)rB.insertBefore(h('button',{class:'ibtn',type:'button',title:shLabel(),'aria-label':shLabel(),onclick:function(){shareText(pjText(rec),rec.title)}},[h('span',{class:'ico',html:SHARE_I})]),rB.querySelector('.isep'));
   if(!isPjSheet&&!it.pt&&LAYERS.indexOf(it.layer)>=0){
-    rB.insertBefore(h('button',{class:'ibtn',type:'button',title:T.dupBtn,'aria-label':T.dupBtn,onclick:function(){
+    ptask.appendChild(h('button',{class:'dupt',type:'button',title:T.dupBtn,'aria-label':T.dupBtn,onclick:function(){
       var c=dupItem(it);closeSheet();render();
       toast(T.dupDone,{label:T.undo,fn:function(){removeItem(c.id);render()}});
-    }},[h('span',{class:'ico',html:DUP_I})]),rB.querySelector('.isep'));
+    }},[h('span',{class:'ico',html:DUP_I})]));
     /* çoklu seçim şimdilik kapalı: msEnter(it.id) ile yeniden açılır */
   }
   if(archBtn){rB.appendChild(archBtn);rB.appendChild(h('span',{class:'isep','aria-hidden':'true'}))}
   rB.appendChild(delBtn);
   rA.appendChild(rB);
   p.appendChild(rA);
-  if(rec&&rec.n&&!it.pt){
-    p.appendChild(h('button',{class:'pjmk',type:'button','aria-label':T.pjConv,html:PJ_I+'<span>'+T.pjConv+'</span>',onclick:function(){
+  var mkRow=h('div',{class:'pjadds mkrow'});
+  if(rec&&rec.n&&!it.pt&&!isRt(it)){
+    mkRow.appendChild(h('button',{class:'pjgadd cvb cvp',type:'button','aria-label':T.pjConv,title:T.pjConv,html:PJ_I+'<span>'+T.project+'</span>',onclick:function(){
       if(body)body.tidy();
       delete rec.n;queueSave();
       closeSheet();render();
@@ -9739,6 +10129,13 @@ function openSheet(it){
       openProject(rec.id);
     }}));
   }
+  if(it.layer==='day'&&!it.pt&&!isPjSheet){
+    var rtb=h('button',{class:'pjgadd cvb cvr',type:'button','aria-label':isRt(it)?T.rtEdA:T.rtMk,title:isRt(it)?T.rtEdA:T.rtMk,html:RT_I+'<span>'+(isRt(it)?T.rtEd:T.rutin)+'</span>',onclick:function(){
+      rtEditCard(rtb,it,function(cfg){if(body)body.tidy();closeSheet();rtApplyCfg(it,cfg)});
+    }});
+    mkRow.appendChild(rtb);
+  }
+  if(mkRow.children.length){mkRow.insertBefore(h('span',{class:'pjaddl',text:(isRt(it)?T.rutin:T.cvt)+':'}),mkRow.firstChild);p.appendChild(mkRow)}
   showSheet(p,true);
   if(!it.pt&&it.pj&&findProject(it.pj))sheetPj=it.pj;
   fitTt();
@@ -11135,6 +11532,7 @@ function openSettings(){
       bcell(T.selbarT,'<path d="M6 18L12 5l6 13M8.6 13h6.8M5 21.5h14"/>',S.selbar!==false,function(v,sw){S.selbar=v;persist();sbHide();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.tbarT,'<path d="M3 5h18"/><path d="M3 5h9" stroke-width="3"/><path d="M6 12h12M6 17h8"/>',S.tbar!==false,function(v,sw){S.tbar=v;persist();render();sw.setAttribute('aria-checked',String(v))}),
       bcell(T.decOffT,'<path d="M4 8h16M4 12h10M4 16h6"/><path d="M16 14l4 4M20 14l-4 4"/>',!S.noDec,function(v){S.noDec=!v;if(!v&&view==='decade')view='year';persist();buildTabs();render();openSettings()}),
+      bcell(T.rtShow,'<path d="M3.5 6.5l1.6 1.6 2.9-3.2M3.5 12.5l1.6 1.6 2.9-3.2M3.5 18.5l1.6 1.6 2.9-3.2M11.5 7h9M11.5 13h9M11.5 19h9"/>',S.rtOn!==false,function(v){S.rtOn=v;persist();render();openSettings()}),
       bcell(T.hideDone,'<path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/><path d="M4.5 4.5l15 15"/>',S.hideDone,function(v){S.hideDone=v;revealDone=false;justDone={};persist();queueSave();render();openSettings()}),
       bcell(T.rmBubble,'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.6M4.5 5.5L8 3M19.5 5.5L16 3"/>',S.rmOn!==false,function(v){S.rmOn=v;persist();rmUpdate()}),
       bcell(T.liteMode,'<path d="M12 3l1.9 5.4L19.5 10l-5.6 1.7L12 17.5l-1.9-5.8L4.5 10l5.6-1.6z"/><path d="M18.5 16.5v3M17 18h3"/>',S.lite,function(v){setLite(v)},T.betaTag)
@@ -11304,7 +11702,7 @@ function beginDrag(x,y){
   drag={it:it,row:pending.row,btn:pending.btn,x:x,y:y,target:null,overChip:false};
   pending=null;suppressClick=true;
   drag.row.classList.add('dragging');
-  ghost=h('div',{class:'ghost',text:dispText(it.text)});document.body.appendChild(ghost);
+  ghost=h('div',{class:'ghost',text:drag.row&&drag.row.dataset.rt?T.rutinler:dispText(it.text)});document.body.appendChild(ghost);
   document.body.classList.add('dragging-now');document.body.classList.toggle('arrows-on',view!=='nb');
   document.body.classList.add('tabs-on');
   if(view!=='nb'){
@@ -11434,8 +11832,10 @@ function toPin(it){
   }});
 }
 function applyDrop(d){
+  if(isRt(d.it)&&(d.target.trash||d.target.pin)){toast(T.rtNoMove);return}
   if(d.target.trash){trashItem(d.it);return}
   if(d.target.pin){toPin(d.it);return}
+  if(isRt(d.it)&&(d.target.layer!==d.it.layer||d.target.key!==d.it.key)){toast(T.rtNoMove);return}
   var it=d.it,t=d.target,changed=(it.layer!==t.layer||it.key!==t.key);
   S.items.splice(S.items.indexOf(it),1);
   it.layer=t.layer;it.key=t.key;
@@ -11446,6 +11846,7 @@ function applyDrop(d){
     idx=last>=0?last+1:S.items.length;
   }
   S.items.splice(idx,0,it);
+  if(isRt(it)){var oth=S.items.filter(function(x){return x!==it&&x.layer===it.layer&&x.key===it.key&&isRt(x)});oth.forEach(function(x){S.items.splice(S.items.indexOf(x),1)});S.items.splice.apply(S.items,[S.items.indexOf(it)+1,0].concat(oth))}
   queueSave();render();
   if(changed)toast(T.moved+' · '+dropLabel(t.layer,t.key));
 }
@@ -12379,6 +12780,7 @@ document.addEventListener('keydown',function(e){
   },{passive:true});
   document.addEventListener('touchmove',function(e){
     if(!on||e.touches.length!==1)return;
+    if(document.body.classList.contains('nbdragging')){on=false;ax=null;reset(false);return}   /* a link/note is being dragged: not a swipe between categories */
     var t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
     if(!ax){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;ax=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y'}
     if(ax!=='x')return;
@@ -12476,7 +12878,7 @@ function pjNavList(){var pl=S.projects.filter(function(x){return !x.n&&!x.ar});r
 var pageEl=document.getElementById('page'),sx=null,sy=0,st=0,swAx=null,swVx=0,swLx=0,swLt=0;
 pageEl.addEventListener('touchstart',function(e){
   if(e.touches.length!==1){sx=null;return}
-  if(e.target.closest&&e.target.closest('.mcar')){sx=null;return}
+  if(e.target.closest&&e.target.closest('.mcar,.rtsc')){sx=null;return}
   sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
   swAx=null;swVx=0;swLx=sx;swLt=st;
 },{passive:true});
