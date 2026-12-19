@@ -3634,7 +3634,7 @@ function rtApplyCfg(it,cfg){
   var root=(it.src&&findItem(it.src))||it;
   if(cfg.stop){delete root.rt;delete root.rtm;delete root.rtn;delete root.rmt;rtM=null;setRep(it,'');try{rmUpdate()}catch(e){}toast(T.rtOff);return}
   if(cfg.plain){delete root.rt;delete root.rtm;delete root.rtn;rtM=null;queueSave();render();toast(T.rtPlainD);return}
-  var wasRt=!!(root.rt&&root.rep);
+  var wasRt=!!(root.rt&&root.rep);delete root.rtbk;
   if(!root.rt&&typeof root.rtn!=='number'){var mxn=-1;S.items.forEach(function(x){if(x.rt&&x.rep&&typeof x.rtn==='number'&&x.rtn>mxn)mxn=x.rtn});if(mxn>=0)root.rtn=mxn+1}
   root.rt=1;if(cfg.time)root.rtm=cfg.time;else delete root.rtm;
   if(cfg.remind&&cfg.time)root.rmt=cfg.time;else delete root.rmt;
@@ -3763,16 +3763,18 @@ function zmCard(anchor,it,done,opts){
   var root=rtRoot(it)||(it.src&&findItem(it.src))||it,cur=root.rep||'',isR=!!(root.rt&&root.rep);
   var seedDt=pd(opts.seedKey||(it.layer==='day'?it.key:dkey(today()))),seedWd=(seedDt.getDay()+6)%7;
   var st={seg:null,sub:'',days:{},n:3,dn:seedDt.getDate(),time:root.rtm||root.rmt||'',remind:!!root.rmt,rt:isR,rd:'',rtt:'',auto:false};
-  if(cur){
+  function parseRep(cur){
+    if(!cur)return;
     if(cur==='d:1'){st.seg='d';st.sub='d1'}
     else if(cur==='wd:0,1,2,3,4'){st.seg='d';st.sub='wk'}
-    else if(cur.indexOf('wd:')===0){st.seg='w';st.sub='wd';cur.slice(3).split(',').forEach(function(x){st.days[x]=1})}
+    else if(cur.indexOf('wd:')===0){st.seg='w';st.sub='wd';st.days={};cur.slice(3).split(',').forEach(function(x){st.days[x]=1})}
     else if(cur.indexOf('d:')===0){st.seg='d';st.sub='dn';st.n=parseInt(cur.slice(2),10)||3}
     else if(cur.indexOf('md:')===0){st.seg='m';st.sub='md';st.dn=parseInt(cur.slice(3),10)||1}
     else if(cur==='w'){st.seg='w';st.sub='w'}
     else if(cur==='m'){st.seg='m';st.sub='m'}
     else if(cur==='y'){st.seg='y';st.sub='y'}
   }
+  parseRep(cur);
   if(!cur&&it.rmd){st.rd=it.rmd.slice(0,10);st.rtt=it.rmd.slice(11)}
   if(!Object.keys(st.days).length)st.days[seedWd]=1;
   function repVal(){
@@ -3912,7 +3914,11 @@ function zmCard(anchor,it,done,opts){
   function syncRt(){if(rsw){rsw.classList.toggle('on',st.rt);rsw.setAttribute('aria-checked',String(st.rt))}}
   if(opts.rtOk||isR){
     rsw=h('button',{type:'button',class:'rsw'+(st.rt?' on':''),role:'switch','aria-checked':String(!!st.rt),'aria-label':T.zmRtSw,onclick:function(){
-      if(!st.rt){st.rt=true;if(!st.seg){st.seg='d';st.sub='d1';st.auto=true}}
+      if(!st.rt){st.rt=true;if(!st.seg){
+        var bk=root.rtbk;
+        if(bk&&bk.rep){parseRep(bk.rep);if(!Object.keys(st.days).length)st.days[seedWd]=1;st.time=bk.rtm||bk.rmt||st.time;st.remind=!!bk.rmt}
+        else{st.seg='d';st.sub='d1'}
+        st.auto=true}}
       else{st.rt=false;if(st.auto){st.seg=null;st.sub='';st.auto=false}}/* anahtarın kendiliğinden koyduğu tekrar, anahtar kapanınca geri alınır */
       syncRt();sums();refill('rep',true);refill('rem',true)}},[h('i')]);
     box.appendChild(h('div',{class:'zsec zsrt'},[h('div',{class:'zsh zsh0'},[h('span',{class:'zsi',html:RT_I}),
@@ -3959,7 +3965,7 @@ function zmApply(it,cfg,seedKey){
       rtApplyCfg(it,{rep:cfg.rep,time:cfg.time,remind:cfg.remind});
     }else{
       if(wasRt){delete root.rt;delete root.rtm;delete root.rtn;rtM=null}
-      setRep(it,cfg.rep);
+      delete root.rtbk;setRep(it,cfg.rep);
       if(cfg.time)root.rmt=cfg.time;else delete root.rmt;
       S.items.forEach(function(x){if((x.src===root.id||x.id===root.id)&&!x.rmd)delete x.rmx});
       queueSave();try{rmUpdate()}catch(e){}
@@ -4012,7 +4018,11 @@ function makeRtStrip(key,empty){
 function rtDropIn(it,key,beforeId){
   if(it.pt){toast(T.rtPtNo);return}
   var was=isRt(it),prev={layer:it.layer,key:it.key};
-  if(!was){it.layer='day';it.key=key;rtApplyCfg(it,{rep:'d:1',time:'',remind:false})}
+  if(!was){
+    it.layer='day';it.key=key;
+    var bk=((it.src&&findItem(it.src))||it).rtbk;
+    rtApplyCfg(it,(bk&&bk.rep)?{rep:bk.rep,time:bk.rtm,remind:!!bk.rmt}:{rep:'d:1',time:'',remind:false});
+  }
   var g=rtGroup(key).filter(function(x){return x!==it});
   var idx=beforeId?g.findIndex(function(x){return x.id===beforeId}):-1;if(idx<0)idx=g.length;
   g.splice(idx,0,it);
@@ -5692,8 +5702,9 @@ function toast(msg,act){
 /* rutinler şeridinden başka yere taşınan satır rutinlikten çıkar (geri alınabilir) */
 function rtLeave(it){
   var sn=JSON.stringify(S.items),rr=rtRoot(it)||it;
-  /* yalnızca rutinlikten çıkar: tekrarı ve hatırlatıcısı (rmt) kalır */
-  delete rr.rt;delete rr.rtm;delete rr.rtn;rtM=null;queueSave();
+  /* rutinlikten çıkınca tekrar da durur; ayarı rtbk'ta saklanır, rutine geri konunca tekrar gelir */
+  rr.rtbk={rep:rr.rep||'',rtm:rr.rtm||'',rmt:rr.rmt||''};
+  delete rr.rt;delete rr.rtm;delete rr.rtn;delete rr.rmt;rtM=null;setRep(it,'');
   return sn;
 }
 function rtLeaveAct(sn){return {label:T.undo,fn:function(){S.items=JSON.parse(sn);rtM=null;ensureReps();queueSave();try{rmUpdate()}catch(e){}render()}}}
@@ -11332,7 +11343,7 @@ tr:[
 ['Hatırlatıcı ve tekrar tek yerde','Görev kartının altındaki tek satır hatırlatıcıyı, tekrarı ve rutin durumunu gösterir; dokununca tek kart açılır: hatırlatıcı, “Her gün / hafta / ay / yıl”, saat ve “Rutinlerde göster” anahtarı. Alarm ve tekrar düğmeleri ile “Dönüştür” satırı kalktı; “Projeye dönüştürün” bağlantısı duruyor.'],
 ['Üst zaman çubuğu','Gün, hafta ve ay sayfalarının en üstündeki ince çubuk, o günün, haftanın ya da ayın ne kadarının geçtiğini gösterir; gün 24, hafta 7, ay 30 dilime bölünmüştür. Yalnızca bugünü, bu haftayı ve bu ayı gösterirken görünür. Ayarlar’daki “Üst zaman çubuğu” ile kapatabilirsiniz.'],
 ['Rutinler','Her gün tekrarlayan işleriniz günün sayfasının en üstünde tek bir şeritte toplanır: yalnızca ikon ve yan yana kayan rutinler; kutucuğu işaretlemek tamamladığınız anlamına gelir; tamamlanan rutin yerinde yalnızca onay kutusuna küçülür. İkona ya da bir rutinin adına dokununca Rutinler kartı açılır: adına dokunup doğrudan düzenler, tutamaçtan sürükleyip sıralar, üç noktayla ayrıntıya geçersiniz. Sıra tüm günlere yansır. Ayarlar’daki “Rutinleri göster” anahtarıyla şeridi gizleyebilirsiniz.'],
-['Satırı rutine taşıyın','Gün sayfasındaki bir satırı, “bu hafta içinde” ya da “bu ay içinde” bölümündeki bir satırı ya da bir proje satırını onay kutusundan tutup (telefonda kısa basılı tutarak) şeride sürükleyin: günlük rutin olur ve bıraktığınız yere girer; görev kartındaki “Rutinlerde göster” anahtarıyla da olur. Proje satırı rutin olunca projeye bağlı kalır, turuncu görünür, Projeler’de durur ve dokununca projenin kendi kartı açılır. Bir rutini şeridin dışına sürüklerseniz rutinlikten çıkar (tekrarı ve hatırlatıcısı kalır) ve bıraktığınız yere normal satır olarak taşınır; “geri alın” ile eski yerine döner.'],
+['Satırı rutine taşıyın','Gün sayfasındaki bir satırı, “bu hafta içinde” ya da “bu ay içinde” bölümündeki bir satırı ya da bir proje satırını onay kutusundan tutup (telefonda kısa basılı tutarak) şeride sürükleyin: günlük rutin olur ve bıraktığınız yere girer; görev kartındaki “Rutinlerde göster” anahtarıyla da olur. Proje satırı rutin olunca projeye bağlı kalır, turuncu görünür, Projeler’de durur ve dokununca projenin kendi kartı açılır. Bir rutini şeridin dışına sürüklerseniz rutinlikten çıkar, tekrarı durur ve bıraktığınız yere normal satır olarak taşınır; yeniden rutine bırakırsanız tekrarı geri gelir; “geri alın” ile eski yerine döner.'],
 ['Günlük','Sol üstte, kum saatinin yanında bir defter ikonu var; gün, hafta, ay sayfalarında ve Zamansız Notlar / Projeler’de günlüğü açar (hafta ve ayda seçili günü, notlarda bugünü). Maddeler, kutucuklar yok; yalnızca yazı. Yazdıkça kendiliğinden kaydedilir, sağa sola kaydırarak (ya da alttaki gün düğmeleriyle) önceki ve sonraki güne geçer, − / + ile yazıyı küçültüp büyütür, yanındaki resim düğmesiyle güne fotoğraf eklersiniz. Ay görünümünde günlüğü olan günlerin sayısının yanında küçük bir defter ikonu çıkar; alttaki gün kartındaki ikonla da o güne yazabilirsiniz. İsterseniz kilit ikonundan günlüğe ayrı bir parola koyarsınız: şifreli günlük yedekte ve Drive’da da şifreli gider, kilitliyken hiçbir yerde görünmez, 5 dakika hareketsizlikte kendiliğinden kilitlenir. Parolayı unutursanız kurtarılamaz.'],
 ['Arama','Üstteki büyüteç (bilgisayarda Ctrl+K) günlük sayfalarda, zamansız notlarda, projelerde, hızlı notlarda ve şifresiz günlükte arar; sonuca dokununca doğrudan oraya gidersiniz. Şifreli günlük aramaya girmez.'],
 ['Uygulama kilidi (PIN)','Ayarlar’dan 4–6 haneli bir PIN koyabilirsiniz; defter açılışta PIN sorar ve 1 dakikadan uzun arka planda kalırsa yeniden kilitlenir. PIN, yanınızdan geçen birinin bakmasını engeller; veriyi şifrelemez.'],
@@ -11383,7 +11394,7 @@ en:[
 ['Reminder and repeat in one place','The single line under a task’s card shows its reminder, repeat and routine status; tap it for one card: reminder, “Every day / week / month / year”, a time and the “Show in routines” switch. The alarm and repeat buttons and the “Convert” row are gone; the “Turn into a project” link stays.'],
 ['Top time bar','The thin bar at the very top of the day, week and month pages shows how much of that day, week or month has passed; the day is split into 24 segments, the week into 7, the month into 30. It only shows while you are looking at today, this week or this month. You can turn it off with “Top time bar” in Settings.'],
 ['Routines','Tasks you repeat every day are gathered in a single strip at the very top of the day page: just an icon and the routines side by side, scrolling sideways; ticking a box marks it done, and a finished routine shrinks to just its checkbox in place. Tap the icon or a routine’s name to open the Routines card: tap a name to edit it right there, drag the handle to reorder, use the three dots for details. The order carries over to every day. The “Show routines” switch in Settings hides the strip.'],
-['Move a line into routines','Hold a line from the day page, from the “this week” or “this month” section, or a project line by its checkbox (a short press-and-hold on a phone) and drag it onto the strip: it becomes a daily routine, placed where you drop it; the “Show in routines” switch on the task’s card does the same. A project line stays linked to its project when it becomes a routine: it shows in orange, stays in Projects, and tapping it opens the project’s own card. Drag a routine out of the strip and it stops being a routine (its repeat and reminder stay) and lands where you drop it as an ordinary line; “undo” brings it back.'],
+['Move a line into routines','Hold a line from the day page, from the “this week” or “this month” section, or a project line by its checkbox (a short press-and-hold on a phone) and drag it onto the strip: it becomes a daily routine, placed where you drop it; the “Show in routines” switch on the task’s card does the same. A project line stays linked to its project when it becomes a routine: it shows in orange, stays in Projects, and tapping it opens the project’s own card. Drag a routine out of the strip and it stops being a routine, its repeat pauses, and it lands where you drop it as an ordinary line; drop it back into routines and the repeat returns; “undo” brings it back.'],
 ['Journal','A notebook icon sits at the top left next to the hourglass on the day, week and month pages and in Timeless Notes / Projects: it opens the journal (the day’s own, the selected day on week and month, today in the notebook). No bullets or checkboxes, just writing. It saves as you type, you swipe left or right (or use the day buttons at the bottom) to move to the previous or next day, and − / + change the text size. In the month view, days with a journal show a small notebook icon next to the date; the icon on the day card below lets you write for any day. If you like, the lock icon sets a separate password for the journal: an encrypted journal also goes encrypted to backups and Drive, shows up nowhere while locked, and locks itself after 5 idle minutes. A forgotten password cannot be recovered.'],
 ['Search','The magnifier at the top (Ctrl+K on a computer) searches day pages, timeless notes, projects, quick notes and the unencrypted journal; tap a result to go straight there. An encrypted journal is not searched.'],
 ['App lock (PIN)','In Settings you can set a 4–6 digit PIN; the notebook asks for it on opening and locks again after more than a minute in the background. The PIN keeps passers-by out; it does not encrypt your data.'],
