@@ -8934,7 +8934,14 @@ function deleteProject(pj){
   S.items=S.items.filter(function(x){if(x.pj===pj.id&&x.pt&&ids[x.pt]){gone.push(x);return false}return true});
   queueSave();return {pj:pj,index:i,items:gone};
 }
-function fitTa(ta){ta.style.height='auto';ta.style.height=Math.max(36,ta.scrollHeight)+'px'}
+function scrollPar(el){for(var e=el.parentElement;e&&e!==document.body;e=e.parentElement){var oy=getComputedStyle(e).overflowY;if(oy==='auto'||oy==='scroll')return e}return null}
+function fitTa(ta){
+  var sc=scrollPar(ta),st=sc?sc.scrollTop:0,h0=ta.style.height;
+  ta.style.height='auto';
+  var nh=Math.max(36,ta.scrollHeight)+'px';
+  ta.style.height=nh;
+  if(sc&&sc.scrollTop!==st)sc.scrollTop=st;
+}
 /* todos + ideas of one project; used inside the task sheet and on the stand-alone project page */
 function projectBody(pj){
   var prog=h('div',{class:'pjprog'});
@@ -13364,22 +13371,43 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
 
 /* klavye açılınca pencereler görünür alanın içinde kalsın */
 (function(){
-  var vv=window.visualViewport,root=document.documentElement;
+  var vv=window.visualViewport,root=document.documentElement,kt=0;
   if(!vv)return;
-  function upd(){
-    if(Math.abs(vv.scale-1)>.02){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return}
-    root.style.setProperty('--vvh',Math.round(vv.height)+'px');
-    root.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');
+  function scrollPar(el){for(var e=el.parentElement;e&&e!==document.body;e=e.parentElement){var oy=getComputedStyle(e).overflowY;if(oy==='auto'||oy==='scroll')return e}return null}
+  /* odaktaki alanı yalnızca gerekirse, yalnızca kaydırılabilir kabın içinde kaydırır (sayfayı/görünümü oynatmaz) */
+  function keep(){
     var a=document.activeElement;
-    if(a&&sheet&&sheet.contains(a)&&/^(TEXTAREA|INPUT)$/.test(a.tagName))a.scrollIntoView({block:'nearest'});
+    if(!a||!sheet||!sheet.contains(a)||!/^(TEXTAREA|INPUT)$/.test(a.tagName))return;
+    var sc=scrollPar(a);if(!sc)return;
+    var r=a.getBoundingClientRect(),top=vv.offsetTop+10,bot=vv.offsetTop+vv.height-10,d=0;
+    if(r.height>bot-top)return;
+    if(r.bottom>bot)d=r.bottom-bot;else if(r.top<top)d=r.top-top;
+    if(Math.abs(d)>1)sc.scrollTop+=d;
   }
-  vv.addEventListener('resize',upd);vv.addEventListener('scroll',upd);
+  function keepSoon(){if(kt)return;kt=requestAnimationFrame(function(){kt=0;keep()})}
+  function vars(){
+    if(Math.abs(vv.scale-1)>.02){root.style.removeProperty('--vvh');root.style.removeProperty('--vvt');return false}
+    var h=Math.round(vv.height)+'px',t=Math.round(vv.offsetTop)+'px';
+    if(root.style.getPropertyValue('--vvh')!==h)root.style.setProperty('--vvh',h);
+    if(root.style.getPropertyValue('--vvt')!==t)root.style.setProperty('--vvt',t);
+    return true;
+  }
+  vv.addEventListener('resize',function(){if(vars())keepSoon()});
+  vv.addEventListener('scroll',vars);
+  /* pencere açıkken klavye sayfayı kaydırmak yerine düzeni küçültsün (Chrome/Brave Android): yazarken görünüm titremez */
+  var mv=document.querySelector('meta[name=viewport]'),mb=mv?mv.getAttribute('content'):'',mt=0;
+  function kbMode(on){if(!mv)return;var c=on?mb+',interactive-widget=resizes-content':mb;if(mv.getAttribute('content')!==c)mv.setAttribute('content',c)}
+  sheet.addEventListener('focusout',function(){clearTimeout(mt);mt=setTimeout(function(){if(!sheet.contains(document.activeElement))kbMode(false)},400)});
+  sheet.addEventListener('focusin',function(e){
+    if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)){clearTimeout(mt);kbMode(true)}
+  });
   sheet.addEventListener('focusin',function(e){
     var t=e.target;if(!/^(TEXTAREA|INPUT)$/.test(t.tagName))return;
-    setTimeout(function(){upd();t.scrollIntoView({block:'nearest'})},120);
-    setTimeout(function(){t.scrollIntoView({block:'nearest'})},400);
+    setTimeout(function(){vars();keep()},120);
+    setTimeout(keep,400);
   });
-  upd();
+  sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
+  vars();
 })();
 </script>
 <script>
