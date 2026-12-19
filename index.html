@@ -4327,7 +4327,9 @@ function fmtWrap(v,s,e,mk){
   return{v:v.slice(0,a2)+mk+v.slice(a2,b2)+mk+v.slice(b2),s:a2+L,e:b2+L};
 }
 /* ---------- floating format bar: opens over any selected text in a writing field ---------- */
-var SB=null,SBst=null,SBt=0,SBdown=false,SBlink=false;
+var SB=null,SBst=null,SBt=0,SBdown=false,SBlink=false,SBpush=true,SBwant=false,SBpad=null;
+/* pencerede (sheet) klavye çubuğunun yüksekliği kadar alttan boşluk bırak: yazı çubuğun altına girmez, tarayıcının kendi imleç kaydırması yeter */
+function sbPadSet(bd,px){if(SBpad&&SBpad!==bd){SBpad.style.paddingBottom='';SBpad=null}if(bd){var v=px?px+'px':'';if(bd.style.paddingBottom!==v)bd.style.paddingBottom=v;SBpad=px?bd:null}}
 var GRIP_I='<svg viewBox="0 0 12 16" aria-hidden="true" fill="currentColor"><circle cx="3.5" cy="3" r="1.35"/><circle cx="8.5" cy="3" r="1.35"/><circle cx="3.5" cy="8" r="1.35"/><circle cx="8.5" cy="8" r="1.35"/><circle cx="3.5" cy="13" r="1.35"/><circle cx="8.5" cy="13" r="1.35"/></svg>';
 function sbOk(el){
   if(S.selbar===false)return false;
@@ -4348,7 +4350,7 @@ function sbCaret(ta,pos){
   document.body.removeChild(d);
   return {x:x,y:y,h:lh};
 }
-function sbHide(){if(SB){SB.remove();SB=null}SBst=null;SBlink=false}
+function sbHide(){if(SB){SB.remove();SB=null}SBst=null;SBlink=false;sbPadSet(null,0)}
 function sbBtn(ic,label,fn){
   return h('button',{type:'button','aria-label':label,title:label,html:ic,onmousedown:function(e){e.preventDefault()},onclick:fn});
 }
@@ -4441,9 +4443,12 @@ function sbPlace(){
     SB.style.left=Math.round(vv.offsetLeft)+'px';SB.style.right='auto';SB.style.width=Math.round(vv.width)+'px';
     SB.style.bottom=Math.max(0,Math.round(innerHeight-(vv.offsetTop+vv.height)))+'px';
   }
-  /* keep the caret clear of the bar: scroll the writing surface (page or sheet) just enough */
+  /* inside a sheet: the sheet itself ends above the bar, the browser keeps the caret in view; on the page: push just enough, and only when the text/caret moved (never on scroll events) */
+  var bd=ta.closest&&ta.closest('.backdrop');
+  if(bd){sbPadSet(bd,SB.offsetHeight);return}
+  sbPadSet(null,0);
   var bt=SB.getBoundingClientRect().top,p=sbCaret(ta,SBst.e),over=p.y+p.h+8-bt;
-  if(over>2){
+  if(over>2&&SBpush){
     var el=ta.parentElement,sc=null;
     while(el&&el!==document.body&&el!==document.documentElement){
       var oy=getComputedStyle(el).overflowY;
@@ -4484,15 +4489,15 @@ function sbEval(){
   if(!sbCoarse()&&e-s<1){sbHide();return}
   sbShow(ta,s,e);
 }
-function sbEvalSoon(){clearTimeout(SBt);SBt=setTimeout(sbEval,90)}
+function sbEvalSoon(q){clearTimeout(SBt);if(q!==true)SBwant=true;SBt=setTimeout(function(){SBpush=SBwant;SBwant=false;sbEval();SBpush=true},90)}
 document.addEventListener('selectionchange',sbEvalSoon);
 document.addEventListener('pointerdown',function(e){SBdown=e.pointerType==='mouse'&&!(SB&&SB.contains(e.target))});
 document.addEventListener('pointerup',function(){if(SBdown){SBdown=false;sbEvalSoon()}});
 document.addEventListener('keyup',sbEvalSoon);
 document.addEventListener('focusout',function(){setTimeout(sbEval,0)});
-window.addEventListener('scroll',function(){if(SB)sbEvalSoon()},true);
-window.addEventListener('resize',sbEvalSoon);
-if(window.visualViewport){visualViewport.addEventListener('resize',sbEvalSoon);visualViewport.addEventListener('scroll',sbEvalSoon)}
+window.addEventListener('scroll',function(){if(SB)sbEvalSoon(true)},true);
+window.addEventListener('resize',function(){sbEvalSoon(true)});
+if(window.visualViewport){visualViewport.addEventListener('resize',function(){sbEvalSoon(true)});visualViewport.addEventListener('scroll',function(){sbEvalSoon(true)})}
 sbKbOpen();if(window.visualViewport)visualViewport.addEventListener('resize',sbKbOpen);window.addEventListener('orientationchange',function(){SBbase=0});
 
 /* while editing, the format marks (** == ~~ and [ ](url)) are drawn faint: a mirror layer paints the text, the textarea keeps the caret and selection */
@@ -13379,7 +13384,7 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
     var a=document.activeElement;
     if(!a||!sheet||!sheet.contains(a)||!/^(TEXTAREA|INPUT)$/.test(a.tagName))return;
     var sc=scrollPar(a);if(!sc)return;
-    var r=a.getBoundingClientRect(),top=vv.offsetTop+10,bot=vv.offsetTop+vv.height-10,d=0;
+    var r=a.getBoundingClientRect(),cr=sc.getBoundingClientRect(),top=Math.max(vv.offsetTop,cr.top)+10,bot=Math.min(vv.offsetTop+vv.height,cr.bottom)-10,d=0;
     if(r.height>bot-top)return;
     if(r.bottom>bot)d=r.bottom-bot;else if(r.top<top)d=r.top-top;
     if(Math.abs(d)>1)sc.scrollTop+=d;
