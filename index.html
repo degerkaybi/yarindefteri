@@ -10798,7 +10798,7 @@ function samePins(rp){
 function editing(){var a=document.activeElement;return !!(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))}
 /* ---------- Mektuplar / Letters: two people, each writes only to their own file in their own Google Drive.
    Nothing here runs unless the switch in Settings is on. Letters are AES-GCM encrypted with a password the two people agree on themselves. ---------- */
-var MKEY='';/* Google Picker needs a browser API key: see MEKTUPLAR-KURULUM.md */
+var MKEY='AIzaSyBoc1duSi_SRRA8_avaY_hjDIORh_MVKRQ';/* Google Picker needs a browser API key: see MEKTUPLAR-KURULUM.md */
 var MKAPP=String(GCLIENT||'').split('-')[0],MKSCOPE='https://www.googleapis.com/auth/drive.file',MKTK='defter.mk.gt',MKCHK='defter-mk-ok',MKFOLD='Yarın Defteri Mektuplar';
 var mkTokV=null,mkTokExp=0,mkKey=null,mkTimer=null,mkBusy=false,mkSending=false,mkData=null,mkCacheMod=0,mkUnreadN=-1;
 try{var mkc=JSON.parse(localStorage.getItem(MKTK)||'null');if(mkc&&mkc.t&&mkc.exp>Date.now()+60000){mkTokV=mkc.t;mkTokExp=mkc.exp}}catch(e){}
@@ -14066,6 +14066,11 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
   sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
   vars();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
