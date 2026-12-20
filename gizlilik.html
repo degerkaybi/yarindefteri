@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik Politikası · Yarın Defteri</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#faf6ee;--fg:#2b2a33;--mut:#6b6a75;--acc:#c8702f;--line:#e4dccb}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1d24;--fg:#e9e6df;--mut:#a09fab;--acc:#e8a066;--line:#34343f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:28px max(18px,env(safe-area-inset-left)) 60px}
+main{max-width:680px;margin:0 auto}
+h1{font-size:28px;line-height:1.2;margin:.2em 0 .1em}
+h2{font-size:19px;margin:1.6em 0 .3em}
+p,li{color:var(--fg)}li{margin:.25em 0}
+.sub,.nav{color:var(--mut);font-size:14px}
+a{color:var(--acc)}
+.nav{display:flex;gap:14px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+section{padding-top:8px}
+hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+</style>
+</head>
+<body>
+<main>
+<div class="nav"><a href="./">← Yarın Defteri</a><a href="#tr">Türkçe</a><a href="#en">English</a></div>
+<section id="tr" lang="tr">
+<h1>Gizlilik Politikası</h1>
+<p class="sub">Son güncelleme: 20 Aralık 2026</p>
+<h2>Kısaca</h2>
+<p>Yarın Defteri, notlarınızı ve planlarınızı <strong>yalnızca kendi cihazınızda</strong> saklayan bir planlama defteridir. Bir hesap açmazsınız, bize ait bir sunucu yoktur ve verileriniz bize ulaşmaz.</p>
+<h2>Cihazınızda saklanan veriler</h2>
+<p>Yazdığınız notlar, görevler, projeler, günlük kayıtları ve eklediğiniz görseller tarayıcınızın yerel depolamasında (localStorage ve IndexedDB) tutulur. Tarayıcı verilerini silerseniz bunlar da silinir. Ayarlardan yedek dosyası alabilir ve isterseniz bu dosyayı parolayla şifreleyebilirsiniz.</p>
+<h2>İsteğe bağlı Google Drive eşitlemesi</h2>
+<p>Eşitlemeyi siz açarsanız uygulama Google ile oturum açmanızı ister ve yalnızca <code>drive.appdata</code> iznini kullanır. Bu izin, uygulamanın Drive hesabınızda <em>yalnızca bu uygulamaya ait gizli bir klasöre</em> (<code>yarin-defteri.json</code>) yazıp okumasını sağlar. Diğer Drive dosyalarınızı göremez. İsterseniz bu dosyayı parolayla şifreleyebilirsiniz; bu durumda Google dahil kimse içeriğini okuyamaz. Eşitlemeyi istediğiniz an kapatabilir, ayrıca Google Hesabınızın "Üçüncü taraf erişimi" bölümünden izni kaldırabilirsiniz.</p>
+<p>Yarın Defteri'nin Google API'lerinden aldığı bilgileri kullanması ve başkalarına aktarması, Sınırlı Kullanım gereklilikleri dahil olmak üzere <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Hizmetleri Kullanıcı Verisi Politikası</a>'na uygundur. Bu veriler yalnızca eşitleme işlevini sağlamak için kullanılır; reklam, analiz veya üçüncü kişilerle paylaşım için kullanılmaz.</p>
+<h2>Üçüncü taraf istekleri</h2>
+<p>Uygulama bazı özellikler için tarayıcınızdan şu hizmetlere istek gönderir; bu isteklerde sizin notlarınız gönderilmez, ancak IP adresiniz bu hizmetlere ulaşır:</p>
+<ul>
+<li><strong>Google Fonts</strong>: yazı tipleri.</li>
+<li><strong>Open-Meteo</strong>: hava durumu özelliğini açarsanız, aradığınız şehir adı ya da yaklaşık (iki ondalığa yuvarlanmış) konumunuz. Konum yalnızca "Burada" düğmesine bastığınızda ve tarayıcı izin verirse kullanılır.</li>
+<li><strong>YouTube, Vimeo, SoundCloud, Spotify, noembed.com</strong>: notlara bağlantı eklediğinizde bağlantının başlığını göstermek için, yalnızca o bağlantı adresi.</li>
+</ul>
+<h2>Reklam, izleme, çerez</h2>
+<p>Reklam, analiz veya izleme aracı yoktur. Uygulama çerez kullanmaz; yalnızca yukarıdaki yerel depolamayı kullanır.</p>
+<h2>Verilerinizin silinmesi</h2>
+<p>Verileriniz sizdedir. Tarayıcınızın site verilerini silerek cihazdaki kopyayı, Ayarlar'dan eşitlemeyi kapatarak ve Drive'daki dosyayı silerek buluttaki kopyayı kaldırabilirsiniz.</p>
+<h2>İletişim</h2>
+<p>Sorularınız için Instagram'da <a href="https://instagram.com/kaybid">@kaybid</a> hesabına yazabilir ya da <a href="https://kaybid.live">kaybid.live</a> adresine bakabilirsiniz. Bu metin değişirse bu sayfa güncellenir.</p>
+</section>
+<hr>
+<section id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="sub">Last updated: December 20, 2026</p>
+<h2>In short</h2>
+<p>Yarın Defteri is a planner that keeps your notes and plans <strong>only on your own device</strong>. There is no account, we run no server, and your data never reaches us.</p>
+<h2>Data stored on your device</h2>
+<p>Your notes, tasks, projects, journal entries and images you add are kept in your browser's local storage (localStorage and IndexedDB). If you clear the browser's site data, they are deleted. In Settings you can export a backup file and optionally protect it with a password.</p>
+<h2>Optional Google Drive sync</h2>
+<p>If you turn sync on, the app asks you to sign in with Google and uses only the <code>drive.appdata</code> permission. It lets the app read and write <em>one hidden folder that belongs to this app alone</em> in your Drive (<code>yarin-defteri.json</code>). It cannot see your other Drive files. You can encrypt that file with a password, in which case nobody, Google included, can read its contents. You can switch sync off at any time and also revoke access in your Google Account under "Third-party access".</p>
+<p>Yarın Defteri's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. This data is used only to provide the sync feature; it is not used for advertising, analytics, or shared with third parties.</p>
+<h2>Third-party requests</h2>
+<p>For some features your browser contacts the services below. Your notes are not sent, but your IP address reaches them:</p>
+<ul>
+<li><strong>Google Fonts</strong>: typefaces.</li>
+<li><strong>Open-Meteo</strong>: if you turn on the weather feature, the city name you search for or your approximate location (rounded to two decimals). Location is used only when you tap "Here" and your browser allows it.</li>
+<li><strong>YouTube, Vimeo, SoundCloud, Spotify, noembed.com</strong>: when you add a link to a note, only that link's address, to show its title.</li>
+</ul>
+<h2>Ads, tracking, cookies</h2>
+<p>There are no ads, analytics or trackers. The app sets no cookies; it uses only the local storage described above.</p>
+<h2>Deleting your data</h2>
+<p>Your data is yours. Clear your browser's site data to remove the on-device copy; turn sync off in Settings and delete the file in Drive to remove the cloud copy.</p>
+<h2>Contact</h2>
+<p>Write to <a href="https://instagram.com/kaybid">@kaybid</a> on Instagram or see <a href="https://kaybid.live">kaybid.live</a>. If this text changes, this page will be updated.</p>
+</section>
+</main>
+</body>
+</html>
