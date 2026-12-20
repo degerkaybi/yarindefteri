@@ -13,4 +13,5 @@ Ayrıca Drive API'nin projede açık olması gerekir (yedek eşitleme için zate
 - Davet edilen: linke dokunur, adını yazar, Katıl der. Google izni ve açılan dosya seçicide iki dosyayı da seçer. Bağlantı kurulur; davet eden tarafta hiçbir şey yapılmaz, kendiliğinden bağlanır (uygulama açıkken en geç bir dakika içinde).
 - Brave kullanıyorsanız, dosya seçici açılırken bu site için Shields'ı kapatmanız gerekebilir (üçüncü taraf çerezleri).
 - Mektuplar yazılırken taslak olarak otomatik saklanır (yalnızca o cihazda) ve Mektuplar listesinde "Taslaklar" altında görünür.
+- Başka cihazda (ör. telefon) açmak için: iki cihazda da Yedek/Senkron (Google Drive) açık olsun. Mektuplar bağlantısı senkronla kendiliğinden gelir; yeni cihazda yalnızca Google izni istenir. Şifre kilidi varsa yeni cihaz şifrenizi sorar. Bağlantıyı bir cihazdan kaldırırsanız senkron açıksa diğerlerinden de kalkar.
 - Adını Ayarlar > Mektuplar > "Adımı değiştir" ile değiştirebilirsin; karşıdaki kişide mektup listesinde bu ad görünür.
