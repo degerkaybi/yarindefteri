@@ -11104,7 +11104,7 @@ function mkErr(e){
   if(c==='badlink')return M('badLink');
   if(c==='notmine')return M('notMine');
   if(c==='popup'||c==='timeout'||c==='auth'||/^access_denied|popup/.test(c||''))return M('noAuth');
-  return M('fail');
+  return M('fail')+(c?' ('+String(c).slice(0,40)+')':'');
 }
 function mkForm(o){
   var p=h('div',{class:'panel mkp',role:'dialog','aria-modal':'true','aria-label':o.title}),inputs={},err=h('p',{class:'encerr',role:'alert'}),busy=false;
@@ -14066,6 +14066,11 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
   sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
   vars();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
