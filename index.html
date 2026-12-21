@@ -131,18 +131,19 @@ h1{margin:0;font-weight:inherit}
 .mkpre{font:400 13px var(--sans);color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mkthread{display:flex;flex-direction:column;gap:0;margin-top:6px}
 .mkhr{display:flex;align-items:center;justify-content:space-between;gap:8px}.mkdel{flex:none;position:relative;width:22px;height:22px;display:grid;place-items:center;background:none;border:0;border-radius:6px;color:var(--ink-faint);cursor:pointer;padding:0}.mkdel svg{width:14px;height:14px}.mkdel::after{content:'';position:absolute;inset:-8px -6px}
-.sphandle{position:fixed;z-index:30;width:15px;height:64px;padding:0;border:1px solid var(--rule-strong);background:var(--sheet);color:var(--ink-faint);cursor:pointer;touch-action:none;opacity:.78;display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent}
-.sphandle[hidden]{display:none}.sphandle.r{right:0;border-right:0;border-radius:10px 0 0 10px}.sphandle.l{left:0;border-left:0;border-radius:0 10px 10px 0}
-.sphandle::before{content:'';width:3px;height:24px;border-radius:2px;background:currentColor;opacity:.55}
-.sphandle.pend::after{content:'';position:absolute;top:6px;left:4px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.sphandle.on{opacity:0;pointer-events:none}
-.spback{position:fixed;inset:0;z-index:31;background:rgba(0,0,0,.16)}.spback[hidden]{display:none}
-.spanel{position:fixed;z-index:32;width:min(232px,72vw);padding:6px;background:var(--sheet);border:1px solid var(--rule-strong);box-shadow:0 8px 28px rgba(0,0,0,.28);visibility:hidden;pointer-events:none;transition:transform .2s ease,visibility 0s linear .2s}
-.spanel.r{right:0;border-right:0;border-radius:16px 0 0 16px;transform:translateX(105%)}.spanel.l{left:0;border-left:0;border-radius:0 16px 16px 0;transform:translateX(-105%)}
-.spanel.open{visibility:visible;pointer-events:auto;transform:none;transition:transform .2s ease}
-.spitem{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;background:none;border-radius:12px;color:var(--ink);font:500 15px var(--sans);text-align:left;cursor:pointer}
-.spitem:hover,.spitem:active{background:var(--chip)}.spitem.pend::after{content:'';position:absolute;right:12px;top:50%;margin-top:-3px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.spi{flex:none;display:grid;place-items:center;width:24px;height:24px;color:var(--ink-soft)}.spi svg,.bari svg{width:21px;height:21px;display:block;stroke:currentColor}.spi .pn,.bari .pn{fill:currentColor;fill-opacity:.15}
+.pnbtn.on{color:var(--blue)}
+.spstrip{position:absolute;z-index:6;display:flex;align-items:center;gap:0;padding:0 4px;box-sizing:border-box;overflow-x:auto;scrollbar-width:none;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:6px;box-shadow:0 7px 10px -5px rgba(0,0,0,.38),0 1px 2px rgba(0,0,0,.12);visibility:hidden;pointer-events:none;transition:clip-path .18s ease,visibility 0s linear .18s}
+.spstrip::-webkit-scrollbar{display:none}.spstrip.l{clip-path:inset(0 100% 0 0)}.spstrip.r{clip-path:inset(0 0 0 100%)}
+.spstrip.open{visibility:visible;pointer-events:auto;clip-path:inset(0);transition:clip-path .18s ease}
+.spb{position:relative;flex:0 0 36px;height:100%;max-height:40px;display:grid;place-items:center;border:0;background:none;color:var(--ink-soft);border-radius:5px;cursor:pointer;padding:0}
+.spb:hover,.spb:active{background:var(--chip);color:var(--ink)}.spb svg{width:21px;height:21px;display:block;stroke:currentColor}.spb .pn{fill:currentColor;fill-opacity:.15}
+.spb+.spb::before{content:'';position:absolute;left:0;top:11px;bottom:11px;width:1px;background:var(--rule-strong);opacity:.8}
+.spself{color:var(--blue)}
+.spb.spcog{color:var(--ink-faint)}.spb.spcog svg{width:16px;height:16px}
+.spb.spcog:hover,.spb.spcog:active{color:var(--ink-soft)}
+.spb.w.pend::after,.gear.pend.pw::after{background:var(--ink)}
+.spb.pend::after{content:'';position:absolute;top:6px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.bari svg{width:21px;height:21px;display:block;stroke:currentColor}.bari .pn{fill:currentColor;fill-opacity:.15}
 .sybtn.spin svg{animation:spin 1s linear infinite}
 .bargh{font:600 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);margin:14px 2px 0}
 .barlist{margin-top:8px}.barrow{display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid var(--rule)}.barrow:first-child{border-top:0}
@@ -3176,7 +3177,7 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mk:mkClean(o&&o.mk),mkRead:mkReadClean(o&&o.mkRead),mkRem:(o&&typeof o.mkRem==='string')?o.mkRem.slice(0,100):'',mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar),panelSide:(o&&o.panelSide==='l')?'l':'r',panelOff:!!(o&&o.panelOff),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',panelTop:(o&&typeof o.panelTop==='number')?Math.max(0,Math.min(1,o.panelTop)):.6,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,mkNew:!!(o&&o.mkNew),mkMod:(o&&typeof o.mkMod==='number')?o.mkMod:0,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mk:mkClean(o&&o.mk),mkRead:mkReadClean(o&&o.mkRead),mkRem:(o&&typeof o.mkRem==='string')?o.mkRem.slice(0,100):'',mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar),panelSide:(o&&o.panelSide==='r')?'r':'l',panelOff:!!(o&&o.panelOff),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,mkNew:!!(o&&o.mkNew),mkMod:(o&&typeof o.mkMod==='number')?o.mkMod:0,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
   return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:false,mk:null,mkRead:{},mkRem:'',mkNew:false,mkMod:0,mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
@@ -3186,7 +3187,7 @@ function persist(){
   clearTimeout(saveTimer);saveTimer=null;
   mkXfTouch();
   if(idbOK)imFill();
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mk:mkSavedMk(),mkRead:S.mkRead,mkRem:S.mkRem,mkNew:!!S.mkNew,mkMod:S.mkMod||0,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='l'?'l':'r',panelOff:!!S.panelOff,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',panelTop:typeof S.panelTop==='number'?S.panelTop:.6,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mk:mkSavedMk(),mkRead:S.mkRead,mkRem:S.mkRem,mkNew:!!S.mkNew,mkMod:S.mkMod||0,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',panelOff:!!S.panelOff,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
   if(idbOK)imSync();
 }
@@ -5777,7 +5778,7 @@ function render(){
   purgeTrash();ensureReps();syncProjects();hidN=0;doneN=0;
   var page=document.getElementById('page'),hold=document.getElementById('topHold');
   var pinB=document.getElementById('pinBtn'),gearB=document.getElementById('gear'),srB=document.getElementById('searchBtn');
-  hold.appendChild(pinB);hold.appendChild(srB);hold.appendChild(gearB);hold.appendChild(jrBtnEl);hold.appendChild(mkBtnEl);hold.appendChild(syBtnEl);hold.appendChild(rmBarGet());
+  hold.appendChild(pinB);hold.appendChild(srB);hold.appendChild(gearB);hold.appendChild(jrBtnEl);hold.appendChild(mkBtnEl);hold.appendChild(syBtnEl);hold.appendChild(rmBarGet());hold.appendChild(pnBtnGet());
   page.innerHTML='';
   page.appendChild({day:pageDay,week:pageWeek,month:pageMonth,year:pageYear,decade:pageDecade,nb:pageNb}[view]());
   /* only the main block (list / week / calendar / year card) slides on swipe; headings and quiet sections stay put */
@@ -6051,12 +6052,12 @@ function jrNavBtn(){
   return jrBtnEl;
 }
 /* ---- top bar and side panel: which buttons sit where is the person's choice ---- */
-var BAR_IDS=['pin','jr','search','mk','sync','rm','gear'],BAR_DEF={l:['pin','jr'],r:['search','gear'],p:['mk','sync'],f:'rm'};
+var BAR_IDS=['pin','jr','search','mk','sync','rm','gear'],BAR_DEF={l:['jr'],r:['search','gear'],p:['pin','mk','sync'],f:'rm'};
 var BARS={
-  tr:{cellT:'Yan panel',pOff:'Yan panel kapalı: “Panel” grubundaki simgeler şimdilik görünmez. Düğmeyi açınca geri gelirler.',panel:'Panel',sync:'Eşitle',secT:'Üst bar ve panel',gl:'Üst bar · sol',gr:'Üst bar · sağ',gp:'Panel',gf:'Yüzen simge',gx:'Gizli',ol:'Sol üst',or:'Sağ üst',op:'Panel',of:'Yüzen',ox:'Gizli',side:'Panel kenarı',sl:'Sol',sr:'Sağ',reset:'Varsayılana dön',up:'Yukarı',down:'Aşağı',
-    note:'Her simge üst barda, panelde, yüzen simge olarak ya da hiçbir yerde olabilir. Yüzen simge olarak yalnızca biri seçilebilir (sürükleyip istediğiniz yere bırakırsınız). Üst barın her yanında en fazla 2 simge durur. Ayarlar her zaman erişilebilir kalır. Mektuplar ve Eşitle, ilgili özellik açıkken görünür. Panel kenardaki tutamaçtan dokunarak ya da içeri doğru çekerek açılır; tutamacı yukarı aşağı sürükleyerek yerini seçebilirsiniz.'},
-  en:{cellT:'Side panel',pOff:'The side panel is off: icons in the “Panel” group are hidden for now. Switch it on to bring them back.',panel:'Panel',sync:'Sync',secT:'Top bar and panel',gl:'Top bar · left',gr:'Top bar · right',gp:'Panel',gf:'Floating icon',gx:'Hidden',ol:'Top left',or:'Top right',op:'Panel',of:'Floating',ox:'Hidden',side:'Panel edge',sl:'Left',sr:'Right',reset:'Reset to default',up:'Up',down:'Down',
-    note:'Each icon can sit in the top bar, in the panel, as the floating icon or nowhere. Only one can float (drag it wherever you like). Each side of the top bar holds at most 2 icons. Settings always stays reachable. Letters and Sync show once that feature is on. Open the panel by tapping the handle on the edge or pulling it inward; drag the handle up or down to place it.'}
+  tr:{cellT:'Yan panel',pOff:'Yan panel kapalı: “Panel” grubundaki simgeler şimdilik görünmez. Düğmeyi açınca geri gelirler.',panel:'Panel',sync:'Eşitle',secT:'Üst bar ve panel',gl:'Üst bar · sol',gr:'Üst bar · sağ',gp:'Panel',gf:'Yüzen simge',gx:'Gizli',ol:'Sol üst',or:'Sağ üst',op:'Panel',of:'Yüzen',ox:'Gizli',side:'Panel simgesinin yeri',sl:'Sol',sr:'Sağ',reset:'Varsayılana dön',up:'Yukarı',down:'Aşağı',
+    note:'Her simge üst barda, panelde, yüzen simge olarak ya da hiçbir yerde olabilir. Yüzen simge olarak yalnızca biri seçilebilir (sürükleyip istediğiniz yere bırakırsınız). Üst barın her yanında en fazla 2 simge durur. Ayarlar her zaman erişilebilir kalır. Mektuplar ve Eşitle, ilgili özellik açıkken görünür. Panel simgesine dokununca “Panel” grubundaki simgeler tarihin üstüne doğru bir şerit olarak açılır. Panel simgesi üst barın bir tarafında bir yer tutar; yeri soldan sağa alınabilir.'},
+  en:{cellT:'Side panel',pOff:'The side panel is off: icons in the “Panel” group are hidden for now. Switch it on to bring them back.',panel:'Panel',sync:'Sync',secT:'Top bar and panel',gl:'Top bar · left',gr:'Top bar · right',gp:'Panel',gf:'Floating icon',gx:'Hidden',ol:'Top left',or:'Top right',op:'Panel',of:'Floating',ox:'Hidden',side:'Panel icon position',sl:'Left',sr:'Right',reset:'Reset to default',up:'Up',down:'Down',
+    note:'Each icon can sit in the top bar, in the panel, as the floating icon or nowhere. Only one can float (drag it wherever you like). Each side of the top bar holds at most 2 icons. Settings always stays reachable. Letters and Sync show once that feature is on. Tapping the panel icon opens the icons of the “Panel” group as a strip over the date. The panel icon takes one place on its side of the top bar and can sit left or right.'}
 };
 function BSt(k){return BARS[S.lang==='en'?'en':'tr'][k]}
 function barClean(b){
@@ -6074,7 +6075,7 @@ function barLabel(id){return {pin:T.pins,jr:T.jrTi,search:T.srchTi,mk:M('envLbl'
 function barAvail(id){if(id==='rm')return S.rmOn!==false;if(id==='mk')return mkReady();if(id==='sync')return !!(SYNC_OK&&S.syncOn);return true}
 function barGet(raw){
   var b=barClean(S.bar)||BAR_DEF,out={l:[],r:[],p:[],f:null},seen={};
-  function add(side,id){if(seen[id])return;seen[id]=1;if(side!=='p'&&out[side].length>=2)side='p';out[side].push(id)}
+  function add(side,id){if(seen[id])return;seen[id]=1;if(side!=='p'&&out[side].length>=barCap(side)){if(id==='gear'){var ev=out[side].pop();if(ev)out.p.push(ev)}else side='p'}out[side].push(id)}
   ['l','r','p'].forEach(function(k){b[k].forEach(function(id){add(k,id)})});
   var f=b.f===undefined?'rm':b.f;
   if(f&&!seen[f]){seen[f]=1;out.f=f}
@@ -6083,98 +6084,90 @@ function barGet(raw){
   return out;
 }
 function barPlace(sl,sr){
-  spBuild();
+  spOpen=false;spKey='';var pn=pnBtnGet();
   var B=barGet(),els=barEls(),jrOk=view==='day'||view==='week'||view==='month'||view==='nb';
   jrNavBtn();
   [['l',sl],['r',sr]].forEach(function(p){if(!p[1])return;B[p[0]].forEach(function(id){if(id==='jr'&&!jrOk)return;p[1].appendChild(els[id])})});
+  var pside=spSide(),ps=pside==='l'?sl:sr;
+  if(ps&&!S.panelOff){
+    if(pside==='l')ps.appendChild(pn);else ps.insertBefore(pn,ps.firstChild);
+    var nav=ps.parentNode;spStrip=h('div',{class:'spstrip '+pside,role:'toolbar','aria-label':BSt('panel')});nav.appendChild(spStrip);
+    if(getComputedStyle(nav).position==='static')nav.style.position='relative';
+  }else spStrip=null;
   syBtnEl.hidden=!barAvail('sync');
   rmBarGet().hidden=!barAvail('rm');
   spUpdate();
 }
-var spOpen=false,spH=null,spP=null,spB=null,spDragged=0;
-function spSide(){return S.panelSide==='l'?'l':'r'}
-function spTop(){var f=typeof S.panelTop==='number'?S.panelTop:.6;return Math.max(8,Math.min(window.innerHeight-72,Math.round(f*window.innerHeight)))}
+var spOpen=false,pnBtn=null,spStrip=null,spKey='';
+function spSide(){return S.panelSide==='r'?'r':'l'}
+function barCap(side){return(!S.panelOff&&spSide()===side)?1:2}
 function spItems(){return barGet().p.filter(barAvail)}
 function spPend(id){return id==='rm'?rmPending().length>0:id==='mk'?!!(mkBtnEl&&mkBtnEl.classList.contains('pend')):id==='sync'?!!(SYNC_OK&&S.syncOn&&S.dirty&&!syncBusy):false}
-function spBuild(){
-  if(spH||!document.body)return;
-  spB=h('div',{class:'spback',hidden:true,onclick:function(){spClose()}});
-  spP=h('div',{class:'spanel r',role:'menu'});
-  spH=h('button',{class:'sphandle r',type:'button',hidden:true,onclick:function(){if(Date.now()-spDragged<450)return;spShow()}});
-  document.body.appendChild(spB);document.body.appendChild(spP);document.body.appendChild(spH);
-  spH.addEventListener('pointerdown',function(e){
-    if(e.button>0)return;
-    var x0=e.clientX,y0=e.clientY,t0=spTop(),mode=null,top=t0,side=spSide(),id=e.pointerId;
-    try{spH.setPointerCapture(id)}catch(x){}
-    function mv(ev){
-      var dx=ev.clientX-x0,dy=ev.clientY-y0;
-      if(!mode){if(Math.abs(dx)<5&&Math.abs(dy)<5)return;mode=Math.abs(dy)>=Math.abs(dx)?'v':'h'}
-      if(mode==='v'){top=Math.max(8,Math.min(window.innerHeight-72,t0+dy));spH.style.top=top+'px';spDragged=Date.now()}
-      else if((side==='r'?-dx:dx)>22){fin();spDragged=Date.now();spShow()}
-    }
-    function fin(){
-      spH.removeEventListener('pointermove',mv);spH.removeEventListener('pointerup',up);spH.removeEventListener('pointercancel',up);
-      try{spH.releasePointerCapture(id)}catch(x){}
-    }
-    function up(){fin();if(mode==='v'){S.panelTop=top/window.innerHeight;persist()}}
-    spH.addEventListener('pointermove',mv);spH.addEventListener('pointerup',up);spH.addEventListener('pointercancel',up);
+function pnIcon(){
+  var r=spSide()==='r',pts=(spOpen?!r:r)?'M14 9.5l-3 2.5 3 2.5':'M10 9.5l3 2.5-3 2.5';
+  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="'+pts+'"/></svg>';
+}
+function pnBtnGet(){
+  if(!pnBtn){
+    pnBtn=h('button',{class:'gear pnbtn',id:'pnBtn',type:'button',hidden:true,'aria-expanded':'false',onclick:function(){if(spOpen)spClose();else spShow()}});
+    document.addEventListener('pointerdown',function(e){
+      if(!spOpen)return;
+      if((spStrip&&spStrip.contains(e.target))||pnBtn.contains(e.target))return;
+      spClose();
+    },true);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&spOpen){e.stopPropagation();spClose()}},true);
+    window.addEventListener('resize',function(){if(spOpen)spLayout()});
+  }
+  return pnBtn;
+}
+function spLayout(){
+  if(!spStrip||!pnBtn||!spStrip.parentNode)return;
+  var nav=spStrip.parentNode,nr=nav.getBoundingClientRect(),ir=pnBtn.getBoundingClientRect(),side=spSide();
+  var opp=nav.querySelector(side==='l'?'.nslot.r':'.nslot.l'),edge=side==='l'?nr.right:nr.left;
+  if(opp){[].forEach.call(opp.children,function(c){
+    if(c.hidden)return;var r=c.getBoundingClientRect();if(!r.width)return;
+    if(side==='l')edge=Math.min(edge,r.left);else edge=Math.max(edge,r.right);
+  })}
+  var x0,x1;
+  if(side==='l'){x0=ir.left-nr.left-5;x1=edge-nr.left-4}else{x1=ir.right-nr.left+5;x0=edge-nr.left+4}
+  var n=Math.max(1,spItems().length),need=(n+1)*36+ir.width+10,w=Math.max(48,Math.min(need,x1-x0));
+  if(side==='r')x0=x1-w;
+  var me=spStrip.querySelector('.spself');if(me)me.style.flex='0 0 '+ir.width+'px';
+  spStrip.style.left=x0+'px';spStrip.style.width=w+'px';
+  spStrip.style.top=(ir.top-nr.top)+'px';spStrip.style.height=ir.height+'px';
+}
+function spFill(){
+  if(!spStrip)return;
+  var key=spItems().map(function(id){return id+(spPend(id)?'*':'')}).join()+'|'+S.lang;
+  if(key===spKey&&spStrip.firstChild)return;
+  spKey=key;spStrip.innerHTML='';var els=barEls(),r=spSide()==='r',nodes=[];
+  spItems().forEach(function(id){
+    var el=els[id],lab=barLabel(id);
+    nodes.push(h('button',{class:'spb'+(spPend(id)?' pend':'')+(id==='mk'?' w':''),type:'button',role:'menuitem','aria-label':lab,title:lab,html:id==='sync'?SYNC_I:(id==='rm'?ALARM_I:el.innerHTML),onclick:function(){spClose();setTimeout(function(){el.click()},0)}}));
   });
-  var px=null,py=null;
-  spP.addEventListener('touchstart',function(e){if(e.touches.length===1){px=e.touches[0].clientX;py=e.touches[0].clientY}else px=null},{passive:true});
-  spP.addEventListener('touchmove',function(e){
-    if(px==null||e.touches.length!==1)return;
-    var dx=e.touches[0].clientX-px,dy=e.touches[0].clientY-py;
-    if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy)*1.3&&(spSide()==='r'?dx>0:dx<0)){px=null;spClose()}
-  },{passive:true});
-  /* a finger pulled in from the screen edge opens it (the day swipe already ignores the outer 22px) */
-  var ex=null,ey=0,eside='r';
-  document.addEventListener('touchstart',function(e){
-    ex=null;
-    if(e.touches.length!==1||spOpen||S.lite||!spItems().length||histOverlay())return;
-    var t=e.touches[0],sd=spSide();
-    if(sd==='r'?t.clientX>window.innerWidth-22:t.clientX<22){ex=t.clientX;ey=t.clientY;eside=sd}
-  },{passive:true,capture:true});
-  document.addEventListener('touchmove',function(e){
-    if(ex==null||e.touches.length!==1)return;
-    var t=e.touches[0],dx=t.clientX-ex,dy=t.clientY-ey;
-    if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3&&(eside==='r'?dx<0:dx>0)){ex=null;S.panelTop=Math.max(.05,Math.min(.9,(t.clientY-40)/window.innerHeight));spShow()}
-  },{passive:true,capture:true});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&spOpen){e.stopPropagation();spClose()}},true);
-  window.addEventListener('resize',function(){spUpdate()});
+  /* the panel's own icon sits inside the open strip (same place as the real one), and a cog at the far end leads to the panel settings */
+  var me=h('button',{class:'spb spself',type:'button','aria-label':BSt('panel'),title:BSt('panel'),html:pnIcon(),onclick:function(){spClose()}});
+  var cog=h('button',{class:'spb spcog',type:'button',role:'menuitem','aria-label':BSt('secT'),title:BSt('secT'),html:MK_GEAR,onclick:function(){spClose();setTimeout(openBarSet,0)}});
+  (r?[cog].concat(nodes,[me]):[me].concat(nodes,[cog])).forEach(function(n){spStrip.appendChild(n)});
 }
 function spUpdate(){
   flUpdate();
-  if(!spH)return;
-  var items=spItems(),side=spSide(),pend=items.some(spPend);
-  spH.hidden=S.lite||(!items.length&&!spOpen);
-  spH.className='sphandle '+side+(pend?' pend':'')+(spOpen?' on':'');
-  spH.style.top=spTop()+'px';spH.setAttribute('aria-label',BSt('panel'));
-  if(spOpen){if(!items.length)spClose();else spFill()}
-  else spP.className='spanel '+side;
-}
-var spSig='';
-function spFill(){
-  var sig=spItems().map(function(id){return id+(spPend(id)?'*':'')}).join()+'|'+spSide()+S.lang;
-  if(sig===spSig&&spP.firstChild){spP.className='spanel '+spSide()+(spOpen?' open':'');return}
-  spSig=sig;
-  spP.innerHTML='';var els=barEls();
-  spItems().forEach(function(id){
-    var el=els[id];
-    var b=h('button',{class:'spitem'+(spPend(id)?' pend':''),type:'button',role:'menuitem',onclick:function(){spClose();setTimeout(function(){el.click()},0)}},[h('span',{class:'spi',html:id==='sync'?SYNC_I:el.innerHTML}),h('span',{class:'spl',text:barLabel(id)})]);
-    spP.appendChild(b);
-  });
-  spP.className='spanel '+spSide()+(spOpen?' open':'');
-  var hh=spP.offsetHeight,top=Math.min(spTop()-8,window.innerHeight-hh-12);
-  spP.style.top=Math.max(8,top)+'px';
+  if(!pnBtn)return;
+  var items=spItems(),pend=items.some(spPend);
+  pnBtn.hidden=!!S.lite||!items.length||!pnBtn.parentNode||!spStrip;
+  pnBtn.classList.toggle('pend',pend&&!spOpen);pnBtn.classList.toggle('pw',items.filter(spPend).every(function(i){return i==='mk'}));pnBtn.classList.toggle('on',spOpen);
+  pnBtn.setAttribute('aria-label',BSt('panel'));pnBtn.title=BSt('panel');pnBtn.setAttribute('aria-expanded',String(spOpen));
+  var ik=spSide()+spOpen;if(pnBtn._ik!==ik){pnBtn._ik=ik;pnBtn.innerHTML=pnIcon()}
+  if(spOpen){if(pnBtn.hidden||!items.length)spClose();else{spFill();spLayout()}}
 }
 function spShow(){
-  spBuild();if(spOpen||!spItems().length)return;
-  spOpen=true;spB.hidden=false;spUpdate();
-  var f=spP.querySelector('.spitem');if(f&&document.activeElement===spH)try{f.focus()}catch(e){}
+  if(spOpen||!spStrip||!spItems().length)return;
+  spOpen=true;spKey='';spFill();spLayout();spUpdate();
+  void spStrip.offsetWidth;spStrip.classList.add('open');
 }
 function spClose(){
   if(!spOpen)return;
-  spOpen=false;spSig='';if(spB)spB.hidden=true;spUpdate();
+  spOpen=false;if(spStrip)spStrip.classList.remove('open');spUpdate();
 }
 /* the one floating icon: it is the reminder bubble's button, which shows whichever action the person chose to float */
 function flId(){return barGet().f}
@@ -6207,7 +6200,7 @@ function barSetNodes(){
         [['l',BSt('ol')],['r',BSt('or')],['p',BSt('op')],['f',BSt('of')],['x',BSt('ox')]].forEach(function(o){
           var op=h('option',{value:o[0],text:o[1]});
           if(o[0]===g[0])op.selected=true;
-          if((o[0]==='l'||o[0]==='r')&&o[0]!==g[0]&&B[o[0]].length>=2)op.disabled=true;
+          if((o[0]==='l'||o[0]==='r')&&o[0]!==g[0]&&B[o[0]].length>=barCap(o[0]))op.disabled=true;
           if(o[0]==='x'&&id==='gear')op.disabled=true;
           sel.appendChild(op);
         });
@@ -6231,10 +6224,10 @@ function barSetNodes(){
     });
     var sd=spSide();
     box.appendChild(h('div',{class:'barside'},[h('span',{text:BSt('side')}),h('span',{class:'barseg'},[
-      h('button',{type:'button',class:sd==='l'?'on':'',text:BSt('sl'),onclick:function(){S.panelSide='l';persist();spUpdate();draw()}}),
-      h('button',{type:'button',class:sd==='r'?'on':'',text:BSt('sr'),onclick:function(){S.panelSide='r';persist();spUpdate();draw()}})
+      h('button',{type:'button',class:sd==='l'?'on':'',text:BSt('sl'),onclick:function(){S.panelSide='l';persist();render();draw()}}),
+      h('button',{type:'button',class:sd==='r'?'on':'',text:BSt('sr'),onclick:function(){S.panelSide='r';persist();render();draw()}})
     ])]));
-    box.appendChild(h('div',{class:'sbtns'},[h('button',{type:'button',class:'sbtn',text:BSt('reset'),onclick:function(){S.bar=null;S.panelSide='r';S.panelTop=.6;persist();render();spUpdate();draw()}})]));
+    box.appendChild(h('div',{class:'sbtns'},[h('button',{type:'button',class:'sbtn',text:BSt('reset'),onclick:function(){S.bar=null;S.panelSide='l';persist();render();draw()}})]));
     box.appendChild(h('p',{class:'snote',text:BSt('note')}));
     if(S.panelOff)box.appendChild(h('p',{class:'snote',text:BSt('pOff')}));
   }
@@ -12791,7 +12784,7 @@ tr:[
 ['Son güncellemeler',[
 ['Hatırlatıcı ve tekrar tek yerde','Görev kartının altındaki tek satır hatırlatıcıyı, tekrarı ve rutin durumunu gösterir; dokununca tek kart açılır: hatırlatıcı, “Her gün / hafta / ay / yıl”, saat ve “Rutinlerde göster” anahtarı. Alarm ve tekrar düğmeleri ile “Dönüştür” satırı kalktı; “Projeye dönüştürün” bağlantısı duruyor.'],
 ['Link arşivi üstte','Link arşivi artık “Tüm notlar” ve “Etiketsiz notlar”ın yanında, üçüncü kutu olarak en üstte durur; tek dokunuşla açılır. Birden fazla link arşiviniz varsa ilki üstte, diğerleri kategorilerin arasında kalır.'],
-['Proje kartı satırla aynı','Henüz bir güne konmamış proje kartında da “Hatırlatıcı veya tekrar” satırı var; seçince proje önce bugüne konur. Yanındaki “Nota çevirin” projeyi, adımları ve notuyla birlikte normal nota çevirir; not satırında da karşılığı “Projeye çevirin”. Çoğalt simgesi artık artı işaretli; çoğaltınca adımlar, not ve görseller de gelir. “Metin olarak kopyalayın” simgesi de sağ üste, Çoğalt’ın yanına geldi. Proje kartı da not kartıyla aynı düzende: üstte “Proje”, yanında projeler listesi, tarih (× ile kaldırılır) ve ilerleme; altında geniş başlık, kopyala ve çoğalt simgeleri. Projeler de artık çoğaltılabiliyor. Alt maddelerdeki tarihi kaldıran × işareti tarih kutusunun içine alındı. Kart başlığı biraz büyüdü ve solunda sekmenin renginde ince bir çizgi var (not mavi, proje turuncu). Projeler sayfasında bir projeyi basılı tutup sürüklerken altta yan yana “Arşivleyin” ve “Silin” alanları çıkıyor; silme “geri alın” ile döner. Zamansız notlarda bir kategoriyi silince artık ana sayfaya dönülür; link arşivi ekleme düğmesi ise isim sormadan arşivi hemen oluşturur (adı sonra değiştirilir). Zamansız notlarda kategori kutuları, not ve link satırları sürüklenirken artık Projeler sayfasındaki gibi kayarak yer açar (mavi çizgi yok). Uzun bir notu açmak ve kapatmak artık tek mantık: notun yazısına dokunmak da notu açar (ok yukarı döner), ok ise her zaman açıp kapatır; ara bir üçüncü hâl kalmadı. Tanıtım filmi artık seçtiğiniz dilde açılıyor: Türkçe seçiliyse Türkçe, İngilizce seçiliyse İngilizce anlatımlı film (yeni özellikleri de anlatıyor). Karşılama kartındaki film küçük bir önizleme olarak duruyor; oynat düğmesi filmi dikey, tam ekran bir pencerede açıyor. Hafta sayfasında gün şeridi artık sol boşluğu kullanıp tüm genişliğe yayılıyor; geçmiş günlerin satırları da daha ince: tarih küçüldü ve yan yana duruyor, böylece bugün ekranda daha yukarı çıkıyor; geçmiş günlerden kalan iş sayısı silik gösteriliyor (yalnızca hatırlatmak için, baskı yapmaz); hafta sayfasını sekmeden açtığınızda bugün ekranın aşağısında kalıyorsa sayfa bugüne doğru kayıyor. Link arşivinde kategori (grup) çiplerini ve kaynak sekmelerini yana kaydırırken kart artık bir sonraki kategoriye geçmiyor; yalnızca satır kayıyor, kartın başka yerinde yana kaydırmak eskisi gibi kategori değiştiriyor. Yeni: Ayarlar’da isteğe bağlı «Mektuplar» (varsayılan kapalı): iki kişi bir davet linkiyle, parolasız ve şifreli mektuplaşabilir; sunucu yok, mektuplar Google Drive’da durur. Mektup penceresi ortada açılır, yazdıklarınız gönderilene kadar taslak olarak saklanır, herkes kendi adını belirler ve karşıdaki bu adı görür. Mektuplar bölümü artık anahtarın hemen altında açılıyor ve “yakında” etiketi taşıyor. Mektuplar isteğe bağlı bir parolayla kilitlenebiliyor (Günlük gibi); anahtarı açınca bilgi metni ve düğmeler tek bir Mektuplar penceresinde çıkıyor; pencereye anahtarın yanındaki küçük çarktan da girilir. Mektup yazıları küçüldü, okuması rahatladı. Mektupta cevap artık e-posta gibi: “Cevapla”ya basınca geniş, kendiliğinden büyüyen bir yazma alanı açılıyor; yeni mektup alanı da büyüdü. Mektuplar listesi artık Zamansız Notlar gibi üç görünümlü (tek satır, iki satır, kartlar); Yeni mektup düğmesi üstte, taslaklar ayrı grup yerine ilgili mektubun yanında işaretleniyor, cevap düğmesi sağda ve hep görünür, gelen görseller küçük önizleme. Mektuplar penceresi büyüdü, tarih satırın sağına alındı. Hatırlatıcı da artık üst bara ya da panele konabiliyor; simgelerden biri (yalnızca biri) yüzen simge olarak seçilebiliyor. Kenardaki tutamaçtan açılan yan panel geldi (dokunarak, içeri çekerek ya da kenardan kaydırarak açılır; tutamacı yukarı aşağı taşıyabilirsiniz). Ayarlar’daki “Yan panel” düğmesinin yanındaki çarktan Mektuplar, Günlük, Zamansız Notlar, Arama, Eşitle ve Ayarlar düğmelerinin üst barda, panelde ya da hiçbir yerde olmasını seçebilirsiniz. Mektuplarda Kopyala, Alıntıla ve Sil düğmeleri ile görsel ekleme (en fazla 4 görsel, küçültülerek gönderilir) geldi; liste önizleme üstte, tarih altta, okunmamışın yanında dik çizgi, Yenile bir ikon oldu. Mektuplar yalnızca sizden silinebiliyor (karşı taraf görmeye devam eder). Geri tuşu artık Mektuplar içinde bir adım geri gidiyor. Senkronla bağlantı gelmediyse Mektuplar penceresinde “Senkrondan al” düğmesi var. Mektuplar artık e-posta gibi: yazıştığınız kişi en üstte, mektuplar sola dayalı alt alta, taslak notu daha küçük. Ayarlardaki yazılar biraz küçüldü, kapalı uygulama kilidi artık mavi değil. Drive senkronu açıksa Mektuplar bağlantısı telefonunuza kendiliğinden gelir (şifre kilidi varsa yalnızca şifreli hâliyle). Rafine mod anahtarı ayarlardan kaldırıldı.'],
+['Proje kartı satırla aynı','Henüz bir güne konmamış proje kartında da “Hatırlatıcı veya tekrar” satırı var; seçince proje önce bugüne konur. Yanındaki “Nota çevirin” projeyi, adımları ve notuyla birlikte normal nota çevirir; not satırında da karşılığı “Projeye çevirin”. Çoğalt simgesi artık artı işaretli; çoğaltınca adımlar, not ve görseller de gelir. “Metin olarak kopyalayın” simgesi de sağ üste, Çoğalt’ın yanına geldi. Proje kartı da not kartıyla aynı düzende: üstte “Proje”, yanında projeler listesi, tarih (× ile kaldırılır) ve ilerleme; altında geniş başlık, kopyala ve çoğalt simgeleri. Projeler de artık çoğaltılabiliyor. Alt maddelerdeki tarihi kaldıran × işareti tarih kutusunun içine alındı. Kart başlığı biraz büyüdü ve solunda sekmenin renginde ince bir çizgi var (not mavi, proje turuncu). Projeler sayfasında bir projeyi basılı tutup sürüklerken altta yan yana “Arşivleyin” ve “Silin” alanları çıkıyor; silme “geri alın” ile döner. Zamansız notlarda bir kategoriyi silince artık ana sayfaya dönülür; link arşivi ekleme düğmesi ise isim sormadan arşivi hemen oluşturur (adı sonra değiştirilir). Zamansız notlarda kategori kutuları, not ve link satırları sürüklenirken artık Projeler sayfasındaki gibi kayarak yer açar (mavi çizgi yok). Uzun bir notu açmak ve kapatmak artık tek mantık: notun yazısına dokunmak da notu açar (ok yukarı döner), ok ise her zaman açıp kapatır; ara bir üçüncü hâl kalmadı. Tanıtım filmi artık seçtiğiniz dilde açılıyor: Türkçe seçiliyse Türkçe, İngilizce seçiliyse İngilizce anlatımlı film (yeni özellikleri de anlatıyor). Karşılama kartındaki film küçük bir önizleme olarak duruyor; oynat düğmesi filmi dikey, tam ekran bir pencerede açıyor. Hafta sayfasında gün şeridi artık sol boşluğu kullanıp tüm genişliğe yayılıyor; geçmiş günlerin satırları da daha ince: tarih küçüldü ve yan yana duruyor, böylece bugün ekranda daha yukarı çıkıyor; geçmiş günlerden kalan iş sayısı silik gösteriliyor (yalnızca hatırlatmak için, baskı yapmaz); hafta sayfasını sekmeden açtığınızda bugün ekranın aşağısında kalıyorsa sayfa bugüne doğru kayıyor. Link arşivinde kategori (grup) çiplerini ve kaynak sekmelerini yana kaydırırken kart artık bir sonraki kategoriye geçmiyor; yalnızca satır kayıyor, kartın başka yerinde yana kaydırmak eskisi gibi kategori değiştiriyor. Yeni: Ayarlar’da isteğe bağlı «Mektuplar» (varsayılan kapalı): iki kişi bir davet linkiyle, parolasız ve şifreli mektuplaşabilir; sunucu yok, mektuplar Google Drive’da durur. Mektup penceresi ortada açılır, yazdıklarınız gönderilene kadar taslak olarak saklanır, herkes kendi adını belirler ve karşıdaki bu adı görür. Mektuplar bölümü artık anahtarın hemen altında açılıyor ve “yakında” etiketi taşıyor. Mektuplar isteğe bağlı bir parolayla kilitlenebiliyor (Günlük gibi); anahtarı açınca bilgi metni ve düğmeler tek bir Mektuplar penceresinde çıkıyor; pencereye anahtarın yanındaki küçük çarktan da girilir. Mektup yazıları küçüldü, okuması rahatladı. Mektupta cevap artık e-posta gibi: “Cevapla”ya basınca geniş, kendiliğinden büyüyen bir yazma alanı açılıyor; yeni mektup alanı da büyüdü. Mektuplar listesi artık Zamansız Notlar gibi üç görünümlü (tek satır, iki satır, kartlar); Yeni mektup düğmesi üstte, taslaklar ayrı grup yerine ilgili mektubun yanında işaretleniyor, cevap düğmesi sağda ve hep görünür, gelen görseller küçük önizleme. Mektuplar penceresi büyüdü, tarih satırın sağına alındı. Hatırlatıcı da artık üst bara ya da panele konabiliyor; simgelerden biri (yalnızca biri) yüzen simge olarak seçilebiliyor. Üst barda bir panel simgesi geldi; dokununca seçtiğiniz simgeler tarihin üstüne doğru küçük bir şerit olarak açılır (simgenin yeri sol ya da sağ seçilebilir). Şeritte panel simgesi de içeride kalır, en sonda panel ayarlarına giden bir çark bulunur; bildirimler şeritte de görünür (mektupta beyaz, hatırlatıcıda mavi nokta). Ayarlar’daki “Yan panel” düğmesinin yanındaki çarktan Mektuplar, Günlük, Zamansız Notlar, Arama, Eşitle ve Ayarlar düğmelerinin üst barda, panelde ya da hiçbir yerde olmasını seçebilirsiniz. Mektuplarda Kopyala, Alıntıla ve Sil düğmeleri ile görsel ekleme (en fazla 4 görsel, küçültülerek gönderilir) geldi; liste önizleme üstte, tarih altta, okunmamışın yanında dik çizgi, Yenile bir ikon oldu. Mektuplar yalnızca sizden silinebiliyor (karşı taraf görmeye devam eder). Geri tuşu artık Mektuplar içinde bir adım geri gidiyor. Senkronla bağlantı gelmediyse Mektuplar penceresinde “Senkrondan al” düğmesi var. Mektuplar artık e-posta gibi: yazıştığınız kişi en üstte, mektuplar sola dayalı alt alta, taslak notu daha küçük. Ayarlardaki yazılar biraz küçüldü, kapalı uygulama kilidi artık mavi değil. Drive senkronu açıksa Mektuplar bağlantısı telefonunuza kendiliğinden gelir (şifre kilidi varsa yalnızca şifreli hâliyle). Rafine mod anahtarı ayarlardan kaldırıldı.'],
 ['Üst zaman çubuğu','Gün, hafta ve ay sayfalarının en üstündeki ince çubuk, o günün, haftanın ya da ayın ne kadarının geçtiğini gösterir; gün 24, hafta 7, ay 30 dilime bölünmüştür. Yalnızca bugünü, bu haftayı ve bu ayı gösterirken görünür. Ayarlar’daki “Üst zaman çubuğu” ile kapatabilirsiniz.'],
 ['Rutinler','Her gün tekrarlayan işleriniz günün sayfasının en üstünde tek bir şeritte toplanır: yalnızca ikon ve yan yana kayan rutinler; kutucuğu işaretlemek tamamladığınız anlamına gelir; tamamlanan rutin yerinde yalnızca onay kutusuna küçülür. İkona ya da bir rutinin adına dokununca Rutinler kartı açılır: adına dokunup doğrudan düzenler, tutamaçtan sürükleyip sıralar, üç noktayla ayrıntıya geçersiniz. Sıra tüm günlere yansır. Ayarlar’daki “Rutinleri göster” anahtarıyla şeridi gizleyebilirsiniz.'],
 ['Satırı rutine taşıyın','Gün sayfasındaki bir satırı, “bu hafta içinde” ya da “bu ay içinde” bölümündeki bir satırı ya da bir proje satırını onay kutusundan tutup (telefonda kısa basılı tutarak) şeride sürükleyin: günlük rutin olur ve bıraktığınız yere girer; görev kartındaki “Rutinlerde göster” anahtarıyla da olur. Proje satırı rutin olunca projeye bağlı kalır, turuncu görünür, Projeler’de durur ve dokununca projenin kendi kartı açılır. Bir rutini şeridin dışına sürüklerseniz rutinlikten çıkar, tekrarı durur ve bıraktığınız yere normal satır olarak taşınır; yeniden rutine bırakırsanız tekrarı geri gelir; “geri alın” ile eski yerine döner.'],
@@ -12844,7 +12837,7 @@ en:[
 ['Latest updates',[
 ['Reminder and repeat in one place','The single line under a task’s card shows its reminder, repeat and routine status; tap it for one card: reminder, “Every day / week / month / year”, a time and the “Show in routines” switch. The alarm and repeat buttons and the “Convert” row are gone; the “Turn into a project” link stays.'],
 ['Link archive on top','The link archive now sits right next to “All notes” and “Untagged notes” as a third box at the very top; one tap opens it. If you have more than one, the first goes on top and the others stay among your categories.'],
-['Project card like a line','A project that is not on a day yet now has the “Reminder or repeat” row too; picking one puts it on today first. “Make it a note” next to it turns the project, with its steps and note, into a regular note; on a note the counterpart is “Make it a project”. The duplicate icon now has a plus; duplicating also brings steps, note and images. “Copy as text” moved to the top right, next to Duplicate. The project card now has the same layout as a note: “Project”, the projects list, the date (removed with ×) and progress on top; a wide title below with the copy and duplicate icons. Projects can now be duplicated too. The × that clears a step’s date now sits inside the date pill. The card title is a bit larger with a thin line in the tab’s colour on its left (blue for notes, orange for projects). On the Projects page, dragging a project shows “Archive” and “Delete” areas side by side at the bottom; Undo brings a deleted project back. In Timeless Notes, deleting a category now returns to the main page, and the add-link-archive button creates the archive right away without asking for a name (rename it afterwards). In Timeless Notes, category tiles, note rows and link rows now slide aside to make room while you drag, like on the Projects page (no more blue line). Opening and closing a long note is now just two states: tapping the note text opens it (the arrow flips up) and the arrow always opens or closes it; the in-between third state is gone. The intro film now plays in the language you picked: Turkish narration for Turkish, English narration for English (it also covers the newer features). On the welcome card the film is now a small preview; the play button opens it in a tall full-screen viewer. On the week page the day strip now spreads across the full width, using the old left gutter, and past-day rows are slimmer: the date is smaller and sits on one line, so today comes up higher on the screen; the count of tasks left over from past days is shown faded (a quiet reminder, no pressure); and opening the week page from the tab scrolls toward today when today would sit low on the screen. In the link archive, swiping the group chips or the source tabs sideways no longer jumps the card to the next category; only the row scrolls, while swiping elsewhere on the card still switches category. New: optional “Letters” in Settings (off by default): two people can exchange encrypted letters through an invite link, with no password; no server, the letters live in Google Drive. The letters window opens in the middle, what you write is kept as a draft until you send it, and everyone sets their own name, which the other person sees. The Letters section now opens right under its switch and carries a “soon” tag. Letters can be locked with an optional password (like the Journal); turning the switch on opens one Letters window with the explanation and the buttons; the small gear next to the switch opens it too. Letter text is now smaller and easier to read. Replying works like e-mail: “Reply” opens a large writing area that grows as you type, and the new-letter area is bigger too. Letters now come in three views like Pinned notes (one line, two lines, cards); New letter sits on top, drafts are marked on their own letter instead of a separate group, the send button is on the right and always visible, and received images are small previews. The Letters window is bigger and the date sits at the right end of each row. Reminders can now go in the top bar or the panel, and one icon (only one) can be chosen as the floating icon. A side panel opens from a handle on the screen edge (tap it, pull it inward or swipe from the edge; drag the handle up or down to place it). In Settings, the gear next to “Side panel” lets you choose whether Letters, Journal, Pinned notes, Search, Sync and Settings sit in the top bar, in the panel or nowhere. Letters now have Copy, Quote and Delete buttons and image attachments (up to 4, downsized); the list shows the preview above the date, unread letters get a vertical line, and Refresh is an icon. Letters can be deleted only for you (the other person still sees them). The back button now goes one step back inside Letters. If the connection did not arrive by sync, the Letters window has a “Get from sync” button. Letters now look like e-mail: the person you write with is shown at the top, letters are left-aligned one under another, and the draft note is smaller. Settings text is slightly smaller and a switched-off app lock is no longer blue. With Drive sync on, the Letters connection reaches your phone by itself (only in encrypted form when a password lock is set). The Refined mode switch was removed from Settings.'],
+['Project card like a line','A project that is not on a day yet now has the “Reminder or repeat” row too; picking one puts it on today first. “Make it a note” next to it turns the project, with its steps and note, into a regular note; on a note the counterpart is “Make it a project”. The duplicate icon now has a plus; duplicating also brings steps, note and images. “Copy as text” moved to the top right, next to Duplicate. The project card now has the same layout as a note: “Project”, the projects list, the date (removed with ×) and progress on top; a wide title below with the copy and duplicate icons. Projects can now be duplicated too. The × that clears a step’s date now sits inside the date pill. The card title is a bit larger with a thin line in the tab’s colour on its left (blue for notes, orange for projects). On the Projects page, dragging a project shows “Archive” and “Delete” areas side by side at the bottom; Undo brings a deleted project back. In Timeless Notes, deleting a category now returns to the main page, and the add-link-archive button creates the archive right away without asking for a name (rename it afterwards). In Timeless Notes, category tiles, note rows and link rows now slide aside to make room while you drag, like on the Projects page (no more blue line). Opening and closing a long note is now just two states: tapping the note text opens it (the arrow flips up) and the arrow always opens or closes it; the in-between third state is gone. The intro film now plays in the language you picked: Turkish narration for Turkish, English narration for English (it also covers the newer features). On the welcome card the film is now a small preview; the play button opens it in a tall full-screen viewer. On the week page the day strip now spreads across the full width, using the old left gutter, and past-day rows are slimmer: the date is smaller and sits on one line, so today comes up higher on the screen; the count of tasks left over from past days is shown faded (a quiet reminder, no pressure); and opening the week page from the tab scrolls toward today when today would sit low on the screen. In the link archive, swiping the group chips or the source tabs sideways no longer jumps the card to the next category; only the row scrolls, while swiping elsewhere on the card still switches category. New: optional “Letters” in Settings (off by default): two people can exchange encrypted letters through an invite link, with no password; no server, the letters live in Google Drive. The letters window opens in the middle, what you write is kept as a draft until you send it, and everyone sets their own name, which the other person sees. The Letters section now opens right under its switch and carries a “soon” tag. Letters can be locked with an optional password (like the Journal); turning the switch on opens one Letters window with the explanation and the buttons; the small gear next to the switch opens it too. Letter text is now smaller and easier to read. Replying works like e-mail: “Reply” opens a large writing area that grows as you type, and the new-letter area is bigger too. Letters now come in three views like Pinned notes (one line, two lines, cards); New letter sits on top, drafts are marked on their own letter instead of a separate group, the send button is on the right and always visible, and received images are small previews. The Letters window is bigger and the date sits at the right end of each row. Reminders can now go in the top bar or the panel, and one icon (only one) can be chosen as the floating icon. The top bar has a new panel icon; tapping it opens the icons you chose as a small strip over the date (the icon can sit on the left or right). The panel icon stays inside the open strip, a cog at the end leads to the panel settings, and notifications show there too (white dot for letters, blue for reminders). In Settings, the gear next to “Side panel” lets you choose whether Letters, Journal, Pinned notes, Search, Sync and Settings sit in the top bar, in the panel or nowhere. Letters now have Copy, Quote and Delete buttons and image attachments (up to 4, downsized); the list shows the preview above the date, unread letters get a vertical line, and Refresh is an icon. Letters can be deleted only for you (the other person still sees them). The back button now goes one step back inside Letters. If the connection did not arrive by sync, the Letters window has a “Get from sync” button. Letters now look like e-mail: the person you write with is shown at the top, letters are left-aligned one under another, and the draft note is smaller. Settings text is slightly smaller and a switched-off app lock is no longer blue. With Drive sync on, the Letters connection reaches your phone by itself (only in encrypted form when a password lock is set). The Refined mode switch was removed from Settings.'],
 ['Top time bar','The thin bar at the very top of the day, week and month pages shows how much of that day, week or month has passed; the day is split into 24 segments, the week into 7, the month into 30. It only shows while you are looking at today, this week or this month. You can turn it off with “Top time bar” in Settings.'],
 ['Routines','Tasks you repeat every day are gathered in a single strip at the very top of the day page: just an icon and the routines side by side, scrolling sideways; ticking a box marks it done, and a finished routine shrinks to just its checkbox in place. Tap the icon or a routine’s name to open the Routines card: tap a name to edit it right there, drag the handle to reorder, use the three dots for details. The order carries over to every day. The “Show routines” switch in Settings hides the strip.'],
 ['Move a line into routines','Hold a line from the day page, from the “this week” or “this month” section, or a project line by its checkbox (a short press-and-hold on a phone) and drag it onto the strip: it becomes a daily routine, placed where you drop it; the “Show in routines” switch on the task’s card does the same. A project line stays linked to its project when it becomes a routine: it shows in orange, stays in Projects, and tapping it opens the project’s own card. Drag a routine out of the strip and it stops being a routine, its repeat pauses, and it lands where you drop it as an ordinary line; drop it back into routines and the repeat returns; “undo” brings it back.'],
@@ -14854,6 +14847,36 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
   sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
   vars();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
