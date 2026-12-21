@@ -13,6 +13,7 @@ Ayrıca Drive API'nin projede açık olması gerekir (yedek eşitleme için zate
 - Davet edilen: linke dokunur, adını yazar, Katıl der. Google izni ve açılan dosya seçicide iki dosyayı da seçer. Bağlantı kurulur; davet eden tarafta hiçbir şey yapılmaz, kendiliğinden bağlanır (uygulama açıkken en geç bir dakika içinde).
 - Brave kullanıyorsanız, dosya seçici açılırken bu site için Shields'ı kapatmanız gerekebilir (üçüncü taraf çerezleri).
 - Mektuplar yazılırken taslak olarak otomatik saklanır (yalnızca o cihazda) ve Mektuplar listesinde "Taslaklar" altında görünür.
-- Mektup silme: kendi mektubunuzu silerseniz Drive’daki dosyanızdan kalkar ve karşı taraf da artık göremez. Karşı tarafın mektubu kendi dosyasından silinemez; yalnızca sizden gizlenir (senkron açıksa diğer cihazlarınızdan da).
+- Mektup silme yalnızca sizden siler: mektup sizin listenizden kalkar (senkron açıksa diğer cihazlarınızdan da), karşı taraf görmeye devam eder. Drive’daki dosyalara dokunulmaz.
 - Başka cihazda (ör. telefon) açmak için: iki cihazda da Yedek/Senkron (Google Drive) açık olsun. Mektuplar bağlantısı senkronla kendiliğinden gelir; yeni cihazda yalnızca Google izni istenir. Şifre kilidi varsa yeni cihaz şifrenizi sorar. Bağlantıyı bir cihazdan kaldırırsanız senkron açıksa diğerlerinden de kalkar.
+- Mektuplara en fazla 4 görsel eklenebilir; görseller gönderilmeden önce küçültülür (en uzun kenar 1100 px, yaklaşık 400 KB'a kadar) ve mektupla birlikte şifreli dosyada saklanır. Çok görselli mektuplar Drive'daki dosyayı büyütür. Her mektupta Kopyala, Alıntıla ve Sil düğmeleri vardır; Sil yalnızca sizden siler.
 - Adını Ayarlar > Mektuplar > "Adımı değiştir" ile değiştirebilirsin; karşıdaki kişide mektup listesinde bu ad görünür.
