@@ -2196,7 +2196,6 @@ body:has(.imv) .mkmir{z-index:2650}
   .title{font-size:calc(36px*var(--hs))}
   .tabs{padding-bottom:44px}
   .backwrap{bottom:112px}
-  .toast{bottom:112px}
 }
 /* drag and drop */
 .cb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -15061,6 +15060,11 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
   sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
   vars();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
