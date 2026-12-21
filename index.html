@@ -201,6 +201,11 @@ body.bardragging,body.bardragging *{cursor:grabbing!important;user-select:none;-
 .mkpim{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mkpim:empty{display:none}.mkth{position:relative;width:64px;height:64px}.mkth img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.mkth button{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--ink);color:var(--sheet);font:600 14px/1 var(--sans);cursor:pointer;padding:0}
 .mklb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:12px;cursor:zoom-out}.mklb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .mkwith{font:500 12px var(--sans);color:var(--ink-soft);margin:0 2px 6px;overflow-wrap:anywhere}
+.mktabs{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding:2px 0;scrollbar-width:none;align-items:center}.mktabs::-webkit-scrollbar{display:none}.mktabs.one{justify-content:space-between;overflow:visible}.mktabs.one .mkwith{margin:0}.mktabs.wrap{flex-wrap:wrap;overflow:visible;margin:0 0 10px}
+.mktab{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;max-width:170px;padding:0 13px;border:1px solid var(--rule);border-radius:18px;background:none;color:var(--ink-soft);font:500 14px var(--sans);cursor:pointer}.mktab .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mktab.on{background:var(--chip);color:var(--ink);border-color:var(--rule-strong)}.mktab.add{padding:0 10px;color:var(--blue)}.mktab.add svg{display:block}
+.mkpd{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.mkud{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--today);flex:none}
+.mkwho{flex:none;display:inline-flex;align-items:center;gap:5px;max-width:96px;font:600 11px var(--sans);color:var(--ink-soft)}.mkwho .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.v-two .mkwho .n{display:none}
+.mkpcard{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin:0 0 12px}.mkpct{display:flex;align-items:center;gap:8px;font:600 15px var(--sans);color:var(--ink);margin:0 0 8px}.mkpcard .mkinfo{margin:0 0 8px}.mkpcard .sbtns{margin:0}.mkto .snote{margin:0 0 6px}
 .mkl{display:flex;flex-direction:column;gap:4px;align-self:stretch;text-align:left;padding:12px 0 12px 12px;border-left:2px solid var(--rule-strong);border-bottom:1px solid var(--rule)}
 .mkl.them{border-left-color:#a8532f}.mkl.me{border-left-color:var(--blue)}
 .mkh{font:400 12px var(--sans);color:var(--ink-soft)}
@@ -3208,17 +3213,17 @@ function load(){
     var raw=localStorage.getItem(STORE);
     if(raw){
       var o=JSON.parse(raw);
-      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mk:mkClean(o&&o.mk),mkRead:mkReadClean(o&&o.mkRead),mkRem:(o&&typeof o.mkRem==='string')?o.mkRem.slice(0,100):'',mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar),panelSide:(o&&o.panelSide==='r')?'r':'l',panelOff:!!(o&&o.panelOff),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,mkNew:!!(o&&o.mkNew),mkMod:(o&&typeof o.mkMod==='number')?o.mkMod:0,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
+      return {lang:o&&o.lang==='tr'?'tr':'en',font:'plain',pinDark:(o&&typeof o.pinDark==='boolean')?o.pinDark:null,seeded:!!(o&&o.seeded),tours:(o&&o.tours&&typeof o.tours==='object'&&!Array.isArray(o.tours))?o.tours:{},mfold:(o&&o.mfold&&typeof o.mfold==='object'&&!Array.isArray(o.mfold))?o.mfold:{},decadeStart:(o&&typeof o.decadeStart==='number')?o.decadeStart:new Date().getFullYear(),zoom:zoomOk(o&&o.zoom),theme:(o&&(o.theme==='light'||o.theme==='dark'))?o.theme:null,yrev:!!(o&&o.yrev),noDec:!!(o&&o.noDec),decOffN:(o&&typeof o.decOffN==='number')?Math.max(0,Math.min(3,Math.floor(o.decOffN))):0,lite:false/* Rafine mod ayarlardan kaldırıldı; kod duruyor, eski kayıtlar normal modda açılır */,selbar:!(o&&o.selbar===false),tbar:!(o&&o.tbar===false),rmOn:!(o&&o.rmOn===false),rtOn:!(o&&o.rtOn===false),encOn:!!(o&&o.encOn),bkEnc:!!(o&&o.bkEnc),bkSalt:(o&&typeof o.bkSalt==='string')?o.bkSalt.slice(0,64):'',bkKey:(o&&typeof o.bkKey==='string')?o.bkKey.slice(0,80):'',encSalt:(o&&typeof o.encSalt==='string')?o.encSalt.slice(0,64):'',encChk:(o&&typeof o.encChk==='string')?o.encChk.slice(0,200):'',encRem:(o&&typeof o.encRem==='string')?o.encRem.slice(0,80):'',rmPos:rmPosOk(o&&o.rmPos),hideDone:!!(o&&o.hideDone),mailOn:!!(o&&o.mailOn),mks:mkLoadList(o),mkTab:(o&&typeof o.mkTab==='string')?o.mkTab.slice(0,26):'all',mkRead:mkReadClean(o&&o.mkRead),mkName:(o&&typeof o.mkName==='string')?o.mkName.slice(0,40):'',mkLock:mkLockClean(o&&o.mkLock),mkDraft:mkDraftClean(o&&o.mkDraft),mkHide:mkHideClean(o&&o.mkHide),bar:barClean(o&&o.bar),panelSide:(o&&o.panelSide==='r')?'r':'l',panelOff:!!(o&&o.panelOff),mkView:(o&&(o.mkView==='two'||o.mkView==='card'))?o.mkView:'one',mkSort:(o&&o.mkSort==='old')?'old':'new',mkTSort:(o&&o.mkTSort==='new')?'new':'old',mkFs:(o&&typeof o.mkFs==='number'&&o.mkFs>=.8&&o.mkFs<=1.6)?o.mkFs:1,mkAt:(o&&typeof o.mkAt==='number')?o.mkAt:0,mkSg:(o&&typeof o.mkSg==='string')?o.mkSg:null,syncOn:!!(o&&o.syncOn),syncEmail:(o&&typeof o.syncEmail==='string')?o.syncEmail:'',syncRev:(o&&typeof o.syncRev==='number')?o.syncRev:null,editAt:(o&&typeof o.editAt==='number')?o.editAt:0,dirty:!!(o&&o.dirty),syncLast:(o&&typeof o.syncLast==='number')?o.syncLast:0,pins:cleanPins(o&&o.pins)||[],nb:cleanNb(o&&o.nb),projects:cleanProjects(o&&o.projects)||[],items:clean(o)||[]};
     }
   }catch(e){storageOK=false}
-  return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:false,mk:null,mkRead:{},mkRem:'',mkNew:false,mkMod:0,mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
+  return {lang:'en',font:'plain',pinDark:null,seeded:false,tours:{},mfold:{},decadeStart:new Date().getFullYear(),zoom:1,theme:null,lite:false,selbar:true,tbar:true,yrev:false,noDec:false,decOffN:0,hideDone:false,mailOn:false,mks:[],mkTab:'all',mkRead:{},mkName:'',mkDraft:{},mkLock:null,mkAt:0,mkSg:null,mkHide:{},encOn:false,bkEnc:false,bkSalt:'',bkKey:'',encSalt:'',encChk:'',encRem:'',syncOn:false,syncEmail:'',syncRev:null,editAt:0,dirty:false,syncLast:0,pins:[],nb:{tabs:[],notes:[]},projects:[],items:[]};
 }
 function imNb(){var nb=realNb();if(idbOK){nb.notes=imSlim(nb.notes);if(Array.isArray(nb.jr))nb.jr=imSlim(nb.jr)}return nb}
 function persist(){
   clearTimeout(saveTimer);saveTimer=null;
   mkXfTouch();
   if(idbOK)imFill();
-  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mk:mkSavedMk(),mkRead:S.mkRead,mkRem:S.mkRem,mkNew:!!S.mkNew,mkMod:S.mkMod||0,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',panelOff:!!S.panelOff,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
+  try{localStorage.setItem(STORE,JSON.stringify({v:1,lang:S.lang,font:S.font,pinDark:S.pinDark,seeded:S.seeded,tours:S.tours,mfold:S.mfold,zoom:S.zoom,theme:S.theme,yrev:S.yrev,noDec:S.noDec,decOffN:S.decOffN||0,lite:S.lite,selbar:S.selbar,tbar:S.tbar!==false,hideDone:S.hideDone,mailOn:!!S.mailOn,mks:mkSavedLocal(),mkTab:S.mkTab||'all',mkRead:S.mkRead,mkName:S.mkName||'',mkDraft:S.mkLock?{}:(S.mkDraft||{}),mkLock:S.mkLock||null,mkAt:S.mkAt||0,mkSg:S.mkSg==null?null:S.mkSg,mkHide:S.mkHide||{},bar:S.bar||null,panelSide:S.panelSide==='r'?'r':'l',panelOff:!!S.panelOff,mkView:S.mkView==='two'||S.mkView==='card'?S.mkView:'one',mkSort:S.mkSort==='old'?'old':'new',mkTSort:S.mkTSort==='new'?'new':'old',mkFs:(typeof S.mkFs==='number'&&S.mkFs>=.8&&S.mkFs<=1.6)?S.mkFs:1,rmOn:S.rmOn!==false,rtOn:S.rtOn!==false,encOn:!!S.encOn,bkEnc:!!S.bkEnc,bkSalt:S.bkSalt||'',bkKey:S.bkKey||'',encSalt:S.encSalt||'',encChk:S.encChk||'',encRem:S.encRem||'',rmPos:S.rmPos||null,syncOn:S.syncOn,syncEmail:S.syncEmail||'',syncRev:S.syncRev,editAt:S.editAt||0,dirty:S.dirty,syncLast:S.syncLast,decadeStart:S.decadeStart,pins:S.pins,nb:imNb(),projects:imSlim(S.projects),items:imSlim(realItems())}));}
   catch(e){storageOK=false;if(!warned){warned=true;toast(T.noStore)}}
   if(idbOK)imSync();
 }
@@ -11351,7 +11356,7 @@ function editing(){var a=document.activeElement;return !!(a&&(a.tagName==='TEXTA
    Nothing here runs unless the switch in Settings is on. Letters are AES-GCM encrypted with a password the two people agree on themselves. ---------- */
 var MKEY='AIzaSyBoc1duSi_SRRA8_avaY_hjDIORh_MVKRQ';/* Google Picker needs a browser API key: see MEKTUPLAR-KURULUM.md */
 var MKAPP=String(GCLIENT||'').split('-')[0],MKSCOPE='https://www.googleapis.com/auth/drive.file',MKTK='defter.mk.gt',MKCHK='defter-mk-ok',MKFOLD='Yarın Defteri Mektuplar';
-var mkTokV=null,mkTokExp=0,mkKey=null,mkTimer=null,mkBusy=false,mkSending=false,mkData=null,mkCacheMod=0,mkUnreadN=-1;
+var mkTokV=null,mkTokExp=0,mkTimer=null,mkBusy=false,mkSending=false,mkRT={};
 try{var mkc=JSON.parse(localStorage.getItem(MKTK)||'null');if(mkc&&mkc.t&&mkc.exp>Date.now()+60000){mkTokV=mkc.t;mkTokExp=mkc.exp}}catch(e){}
 var MKS={
   tr:{
@@ -11459,24 +11464,108 @@ Object.assign(MKS.tr,{xfDone:'Mektuplar bağlantısı bu cihaza aktarıldı.'});
 Object.assign(MKS.en,{xfDone:'The Letters connection was brought to this device.'});
 Object.assign(MKS.tr,{rowEdit:'Değiştir',rowAdd:'Ekle',rowSetLock:'Kilitle',rowLocked:'Kilitli',searchPh:'Mektuplarda ara',noHit:'Eşleşen mektup yok.',sortNew:'Yeniden eskiye',sortOld:'Eskiden yeniye',sortAria:'Sıralama',fsAria:'Yazı boyutu',fsSm:'Yazıyı küçült',fsLg:'Yazıyı büyüt',rowWith:'Yazıştığınız kişi',rowMe:'Adınız',rowNoName:'girilmedi',rowLock:'Parola kilidi',rowLockOn:'Açık',rowLockOff:'Kapalı',grpLetters:'Mektuplar',grpPrivacy:'Gizlilik',grpConn:'Bağlantı',lockHow:'Parola koyarsanız mektuplar bu cihazda kilitli durur: her açılışta parola sorulur; açık değilken 3 dakika sonra kendiliğinden kilitlenir.',expAll:'Mektupları indir',expOne:'Bu yazışmayı indir',expEmpty:'İndirilecek mektup yok.',expNote:'Yazışmanız tek bir sayfa olarak iner; tarayıcıdan yazdırabilir ya da PDF olarak kaydedebilirsiniz.',expHead:'Yarın Defteri · Mektuplar',expOn:'Dışa aktarma tarihi',expLtr:'mektup',vOne:'Tek satır',vTwo:'İkili sıra',vCard:'Kartlar',hasDraft:'Taslak var',copy:'Kopyala',quote:'Alıntıla',copied:'Kopyalandı',addImg:'Görsel ekle',rmImg:'Görseli kaldır',imgFail:'Görsel eklenemedi',imgOnly:'Görsel',reply:'Cevapla',replyCont:'Taslağa devam edin',replyFold:'Küçült',xfNote:'Senkron açık: başka cihazınızda Mektuplar bağlantısı varsa buraya kendiliğinden gelir. Gelmediyse aşağıdaki düğmeyi deneyin.',xfGet:'Senkrondan al',xfWait:'Eşitleniyor…',xfNone:'Senkronda Mektuplar bağlantısı bulunamadı. Diğer cihazda güncel sürümü açıp eşitleyin.',delT:'Mektup silinsin mi?',delHide:'Bu mektup yalnızca sizden silinir; karşı taraf görmeye devam eder. Senkron açıksa diğer cihazlarınızdan da kalkar.',delGo:'Silin',delAria:'Mektubu sil','with':'Yazıştığınız kişi: {n}'});
 Object.assign(MKS.en,{rowEdit:'Change',rowAdd:'Add',rowSetLock:'Lock',rowLocked:'Locked',searchPh:'Search letters',noHit:'No matching letters.',sortNew:'Newest first',sortOld:'Oldest first',sortAria:'Sort order',fsAria:'Text size',fsSm:'Smaller text',fsLg:'Larger text',rowWith:'Writing with',rowMe:'Your name',rowNoName:'not set',rowLock:'Password lock',rowLockOn:'On',rowLockOff:'Off',grpLetters:'Letters',grpPrivacy:'Privacy',grpConn:'Connection',lockHow:'With a password the letters stay locked on this device: it asks every time they are opened, and they lock by themselves 3 minutes after being closed.',expAll:'Download letters',expOne:'Download this thread',expEmpty:'No letters to download.',expNote:'Your letters download as one page; you can print it or save it as a PDF from the browser.',expHead:'Yarın Defteri · Letters',expOn:'Exported on',expLtr:'letters',vOne:'One line',vTwo:'Two columns',vCard:'Cards',hasDraft:'Has a draft',copy:'Copy',quote:'Quote',copied:'Copied',addImg:'Add image',rmImg:'Remove image',imgFail:'Could not add the image',imgOnly:'Image',reply:'Reply',replyCont:'Continue the draft',replyFold:'Collapse',xfNote:'Sync is on: if your other device has a Letters connection it arrives here by itself. If it does not, try the button below.',xfGet:'Get from sync',xfWait:'Syncing…',xfNone:'No Letters connection found in sync. Open the latest version on the other device and sync there.',delT:'Delete this letter?',delHide:'This letter is deleted only for you; the other person still sees it. With sync on it is removed from your other devices too.',delGo:'Delete',delAria:'Delete letter','with':'Writing with {n}'});
+Object.assign(MKS.tr,{tabAll:'Hepsi',tabAdd:'Kişi ekle',maxPpl:'En fazla 5 kişi ekleyebilirsiniz.',linkedSame:'Bu bağlantı zaten ekli.',pickTo:'Önce kime yazacağınızı seçin.',grpPeople:'Kişiler',peopleCount:'{n}/5',grpAdd:'Yeni kişi',addNote:'En fazla 5 kişiyle ayrı ayrı yazışabilirsiniz. Her biri ayrı bir bağlantıdır; grup yazışması yoktur.',expPerson:'Bu kişiyle yazışmaları indirin',rmPerson:'Bu kişiyi kaldırın',rmPersonT:'Bu kişi kaldırılsın mı?',rmPersonB:'Bu kişiyle bağlantı bu cihazdan kalkar; senkron açıksa diğer cihazlarınızdan da. Drive’daki mektup dosyaları silinmez.',waitFor:'Davet bekliyor'});
+Object.assign(MKS.en,{tabAll:'All',tabAdd:'Add person',maxPpl:'You can add up to 5 people.',linkedSame:'This link is already added.',pickTo:'Choose who you are writing to first.',grpPeople:'People',peopleCount:'{n}/5',grpAdd:'Add a person',addNote:'You can write privately with up to 5 people, one to one. Each is a separate connection; there are no group chats.',expPerson:'Download this correspondence',rmPerson:'Remove this person',rmPersonT:'Remove this person?',rmPersonB:'The connection with this person is removed from this device, and from your other devices if sync is on. The letter files in Drive are not deleted.',waitFor:'Waiting for invite'});
 function M(k){return (MKS[S.lang==='en'?'en':'tr'][k])||k}
 function mkClean(o){
   if(!o||typeof o!=='object')return null;
   function s(x,n){return typeof x==='string'?x.slice(0,n):''}
   var st=o.st==='on'?'on':(o.st==='wait'?'wait':'');
   if(!st||!s(o.mine,200))return null;
-  return {st:st,v:o.v===2?2:1,code:s(o.code,20),me:s(o.me,200),other:s(o.other,200),mine:s(o.mine,200),theirs:s(o.theirs,200),salt:s(o.salt,64),chk:s(o.chk,400),k:s(o.k,64),tn:s(o.tn,40)};
+  var code=s(o.code,20),id=s(o.id,26).replace(/[^A-Za-z0-9_-]/g,'');
+  if(!id)id='c'+(code||Math.random().toString(36).slice(2,8));
+  return {id:id,st:st,v:o.v===2?2:1,code:code,me:s(o.me,200),other:s(o.other,200),mine:s(o.mine,200),theirs:s(o.theirs,200),salt:s(o.salt,64),chk:s(o.chk,400),k:s(o.k,64),tn:s(o.tn,40),nm:s(o.nm,40),rem:s(o.rem,100),md:typeof o.md==='number'?o.md:0,nw:!!o.nw};
 }
 function mkDraftClean(o){
   var r={};
   if(o&&typeof o==='object')Object.keys(o).slice(0,40).forEach(function(k){
     var d=o[k];if(!d||typeof d!=='object'||typeof d.b!=='string')return;
-    r[k.slice(0,40)]={th:typeof d.th==='string'?d.th.slice(0,40):'',s:typeof d.s==='string'?d.s.slice(0,200):'',b:d.b.slice(0,20000),t:typeof d.t==='number'?d.t:0};
+    r[k.slice(0,40)]={th:typeof d.th==='string'?d.th.slice(0,40):'',s:typeof d.s==='string'?d.s.slice(0,200):'',b:d.b.slice(0,20000),t:typeof d.t==='number'?d.t:0,c:typeof d.c==='string'?d.c.slice(0,26):''};
   });
   return r;
 }
 function mkReadClean(o){var r={};if(o&&typeof o==='object')Object.keys(o).slice(0,500).forEach(function(k){if(typeof o[k]==='number')r[k.slice(0,40)]=o[k]});return r}
-function mkReady(){return !!(S.mailOn&&S.mk&&S.mk.st==='on')}
+function mkReady(){return !!(S.mailOn&&mkOnes().length)}
+function mkMax(){return 5}
+function mkListClean(a){
+  var out=[],seen={};
+  (Array.isArray(a)?a:[]).forEach(function(x){
+    if(out.length>=mkMax())return;
+    var c=mkClean(x);if(!c||seen[c.id])return;
+    seen[c.id]=1;out.push(c);
+  });
+  return out;
+}
+function mkLoadList(o){
+  if(!o)return [];
+  if(Array.isArray(o.mks))return mkListClean(o.mks);
+  var c=mkClean(o.mk);if(!c)return [];
+  c.nm=typeof o.mkName==='string'?o.mkName.slice(0,40):'';
+  c.rem=typeof o.mkRem==='string'?o.mkRem.slice(0,100):'';
+  c.md=typeof o.mkMod==='number'?o.mkMod:0;c.nw=!!o.mkNew;
+  return [c];
+}
+function mkConns(){return Array.isArray(S.mks)?S.mks:(S.mks=[])}
+function mkConn(id){var a=mkConns();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function mkOnes(){return mkConns().filter(function(c){return c.st==='on'})}
+function mkRTof(c){var id=typeof c==='string'?c:((c&&c.id)||'');return mkRT[id]||(mkRT[id]={key:null,data:null,modT:0,modM:0,modNow:0})}
+function mkCol(id){var a=mkConns(),i=0;for(;i<a.length;i++)if(a[i].id===id)break;return ['#5b8def','#3fa58a','#b565c0','#7d8796','#d95f8a'][i%5]}
+function mkAnyKey(){return mkConns().some(function(c){return !!(c.k||c.rem)})}
+function mkUnreadOf(cid){return mkThreads(cid).filter(function(t){return t.unread}).length}
+function mkLoadAll(manual){
+  var ons=mkOnes();if(!ons.length)return Promise.resolve();
+  return mkTok(!!manual).then(function(){
+    var err=null,ok=0;
+    return Promise.all(ons.map(function(c){return mkLoad(c,manual).then(function(){ok++},function(e){err=err||e})})).then(function(){if(!ok&&err)throw err});
+  });
+}
+function mkRemoveConn(m){
+  var ths={};mkThreads(m.id).forEach(function(t){ths[t.th]=1});
+  var d=mkDraftsAll();Object.keys(d).forEach(function(k){if(d[k].c===m.id||(d[k].th&&ths[d[k].th]))delete d[k]});
+  if(S.mkRead)Object.keys(ths).forEach(function(t){delete S.mkRead[t]});
+  S.mks=mkConns().filter(function(c){return c.id!==m.id});delete mkRT[m.id];
+  if(S.mkTab===m.id)S.mkTab='all';
+  if(!S.mks.length){S.mkLock=null;MKU=null;S.mkRead={};S.mkDraft={}}
+  persist();mkStart();render();openMkSet();
+}
+function mkPersonCard(m,locked){
+  function btn(t,fn){return h('button',{class:'sbtn',type:'button',text:t,onclick:fn})}
+  function pb(t,fn){return h('button',{type:'button',class:'mkrb',text:t,onclick:fn})}
+  function row(lbl,val,dim,act){return h('div',{},[h('span',{class:'l',text:lbl}),h('span',{class:'r'},[h('span',{class:'v'+(dim?' dim':''),text:val}),act||null])])}
+  var card=h('div',{class:'mkpcard'}),dot=h('i',{class:'mkpd'}),sb=h('div',{class:'sbtns'});
+  dot.style.background=mkCol(m.id);
+  card.appendChild(h('div',{class:'mkpct'},[dot,h('span',{text:m.st==='on'?(mkWho(m.id)||'—'):(M('waitFor')+': '+(m.other||''))})]));
+  if(m.st==='wait'&&m.k){
+    card.appendChild(h('p',{class:'snote',text:M('waitNote2').replace('{e}',m.other)}));
+    sb.appendChild(btn(M('share'),function(){mkShareLink(m)}));
+    sb.appendChild(btn(M('copyL'),function(){mkCopyLink(m)}));
+    sb.appendChild(btn(M('refresh'),function(){
+      mkWaitCheck(m,true).then(function(ok){
+        if(ok){toast(M('joined').replace('{e}',mkWho(m.id)));mkStart();render()}else toast(M('stillWait'));
+        openMkSet();
+      },function(e){var t=mkErr(e);if(t)toast(t)});
+    }));
+    sb.appendChild(btn(M('cancelInv'),function(){mkConfirm(M('cancelT'),M('cancelB'),M('cancelGo'),function(){mkRemoveConn(m)})}));
+  }else if(m.st==='wait'){
+    card.appendChild(h('p',{class:'snote',text:M('waitNote').replace('{e}',m.other)}));
+    sb.appendChild(btn(M('pickBtn'),function(){mkFinish(m).then(function(){toast(M('connected'));mkStart();openMkSet()},function(e){var t=mkErr(e);if(t)toast(t)})}));
+    sb.appendChild(btn(M('cancelInv'),function(){mkConfirm(M('cancelT'),M('cancelB'),M('cancelGo'),function(){mkRemoveConn(m)})}));
+  }else{
+    card.appendChild(h('div',{class:'mkinfo'},[
+      row(M('rowWith'),mkWho(m.id)||'—',false),
+      row(M('rowMe'),m.nm||M('rowNoName'),!m.nm,locked?null:pb(m.nm?M('rowEdit'):M('rowAdd'),function(){mkRenameForm(m)}))
+    ]));
+    if(!locked)sb.appendChild(btn(M('expPerson'),function(){mkExport('',m.id)}));
+    var ub=btn(M('rmPerson'),function(){mkConfirm(M('rmPersonT'),M('rmPersonB'),M('unlinkGo'),function(){mkRemoveConn(m)})});
+    ub.classList.add('mkdgr');sb.appendChild(ub);
+  }
+  card.appendChild(sb);
+  return card;
+}
+function mkTabCid(ons){var t=S.mkTab;if(ons.length>1&&t&&t!=='all'){var c=mkConn(t);if(c&&c.st==='on')return t}return ''}
+function mkSavedLocal(){return mkConns().map(function(c){if(!S.mkLock)return c;var o=Object.assign({},c);o.k='';o.rem='';return o})}
+function mkSavedXf(){return mkConns().map(function(c){var o=Object.assign({},c);o.rem='';o.md=0;o.nw=false;if(S.mkLock)o.k='';return o})}
+function mkTabBad(){var t=S.mkTab;return !!t&&t!=='all'&&!mkConn(t)}
 /* --- Google token (drive.file only), kept apart from the backup's appdata token --- */
 function mkSaveTok(){try{if(mkTokV)localStorage.setItem(MKTK,JSON.stringify({t:mkTokV,exp:mkTokExp}));else localStorage.removeItem(MKTK)}catch(e){}}
 function mkTok(interactive){
@@ -11488,7 +11577,7 @@ function mkTok(interactive){
         if(r&&r.access_token){mkTokV=r.access_token;mkTokExp=Date.now()+(r.expires_in||3600)*1000;mkSaveTok();res(mkTokV)}
         else rej(new Error((r&&r.error)||'auth'))},
       error_callback:function(e){clearTimeout(to);rej(new Error((e&&e.type)||'popup'))}});
-    var ro=interactive?{}:{prompt:'none'};var hint=(S.mk&&S.mk.me)||S.syncEmail;if(hint)ro.hint=hint;
+    var ro=interactive?{}:{prompt:'none'};var hint=(mkConns()[0]&&mkConns()[0].me)||S.syncEmail;if(hint)ro.hint=hint;
     c.requestAccessToken(ro);
   })});
 }
@@ -11561,25 +11650,25 @@ function mkCheckPw(pw,saltB64,chk){
 function mkKb2u(b){return String(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function mkKu2b(u){u=String(u).replace(/-/g,'+').replace(/_/g,'/');while(u.length%4)u+='=';return u}
 function mkImport(kb){return crypto.subtle.importKey('raw',b64d(kb),'AES-GCM',true,['encrypt','decrypt'])}
-function mkKeyGet(){
-  if(mkKey)return Promise.resolve(mkKey);
-  var m=S.mk;
-  if(m&&m.k)return mkImport(m.k).then(function(k){mkKey=k;return k},function(){return null});
-  if(S.mkRem&&lkOK()){
-    return crypto.subtle.importKey('raw',b64d(S.mkRem),'AES-GCM',true,['encrypt','decrypt']).then(function(k){mkKey=k;return k},function(){S.mkRem='';persist();return null});
+function mkKeyGet(m){
+  var rt=mkRTof(m);
+  if(rt.key)return Promise.resolve(rt.key);
+  if(m.k)return mkImport(m.k).then(function(k){rt.key=k;return k},function(){return null});
+  if(m.rem&&lkOK()){
+    return crypto.subtle.importKey('raw',b64d(m.rem),'AES-GCM',true,['encrypt','decrypt']).then(function(k){rt.key=k;return k},function(){m.rem='';persist();return null});
   }
   return Promise.resolve(null);
 }
-function mkKeySet(key,remember){
-  mkKey=key;
-  if(!remember){S.mkRem='';persist();return Promise.resolve()}
-  return crypto.subtle.exportKey('raw',key).then(function(r){S.mkRem=b64e(new Uint8Array(r));persist()});
+function mkKeySet(m,key,remember){
+  mkRTof(m).key=key;
+  if(!remember){m.rem='';persist();return Promise.resolve()}
+  return crypto.subtle.exportKey('raw',key).then(function(r){m.rem=b64e(new Uint8Array(r));persist()});
 }
-function mkAskKey(then,cancel){
+function mkAskKey(then,cancel,m){
   if(mkLocked()){mkLockPanel(then);return}
-  var m=S.mk;
+  m=m||mkOnes()[0];if(!m)return;
   pwDialog({title:M('unlockT'),body:M('unlockB'),goLabel:M('unlockGo'),remember:true,cancel:cancel,go:function(pw,rem){
-    return mkCheckPw(pw,m.salt,m.chk).then(function(key){return mkKeySet(key,rem)}).then(function(){if(then)then()});
+    return mkCheckPw(pw,m.salt,m.chk).then(function(key){return mkKeySet(m,key,rem)}).then(function(){if(then)then()});
   }});
 }
 /* --- file content --- */
@@ -11599,7 +11688,7 @@ function mkPayload(j,key){
 function mkLetters(j,key){return mkPayload(j,key).then(function(p){return p.l})}
 function mkBody(m,key,letters,me){
   var own=(typeof me==='string')?me:m.me;
-  return lkEncrypt(key,JSON.stringify({l:letters,n:S.mkName||''})).then(function(c){
+  return lkEncrypt(key,JSON.stringify({l:letters,n:m.nm||''})).then(function(c){
     if(m.k)return JSON.stringify({app:'defter-mk',v:2,code:m.code,own:own,c:c,at:Date.now()});
     return JSON.stringify({app:'defter-mk',v:1,code:m.code,own:own,s:m.salt,it:ENC_IT,chk:m.chk,c:c,at:Date.now()});
   });
@@ -11613,12 +11702,13 @@ function mkParseLink(t){
   return {code:p[0].slice(0,20),a:p[1].slice(0,80),b:p[2].slice(0,80),k:mkKu2b(p[3])};
 }
 function mkInvite(email,name){
-  var code=mkRid(8),raw=crypto.getRandomValues(new Uint8Array(32)),kb=b64e(raw),me='',key,folder,files;
-  S.mkName=String(name||'').slice(0,40);
+  if(mkConns().length>=mkMax())return Promise.reject(new Error('maxppl'));
+  var code=mkRid(8),raw=crypto.getRandomValues(new Uint8Array(32)),kb=b64e(raw),me='',key,folder,files,nm=String(name||'').slice(0,40);
+  S.mkName=nm;
   return mkTok(true).then(function(){return mkMe()}).then(function(e){me=e;return mkImport(kb)}).then(function(k){
     key=k;return mkFolder();
   }).then(function(f){
-    folder=f;var m={code:code,me:me,k:kb};
+    folder=f;var m={code:code,me:me,k:kb,nm:nm};
     return Promise.all([mkBody(m,key,[],me),mkBody(m,key,[],'')]);
   }).then(function(bs){
     return mkCreate('Defter Mektup '+code+' A.json',folder,bs[0]).then(function(a){
@@ -11628,8 +11718,10 @@ function mkInvite(email,name){
     files=fs;
     return mkShare(fs[0].id,email,'reader').then(function(){return mkShare(fs[1].id,email,'writer')});
   }).then(function(){
-    S.mk={st:'wait',v:2,code:code,me:me,other:email,mine:files[0].id,theirs:files[1].id,salt:'',chk:'',k:kb,tn:''};
-    mkKey=key;
+    if(mkConns().length>=mkMax())throw new Error('maxppl');
+    var c=mkClean({id:'c'+code,st:'wait',v:2,code:code,me:me,other:email,mine:files[0].id,theirs:files[1].id,k:kb,nm:nm});
+    mkConns().push(c);mkRTof(c).key=key;
+    return c;
   });
 }
 function mkPickAll(ids){
@@ -11639,8 +11731,10 @@ function mkPickAll(ids){
   });
 }
 function mkJoin(info,name){
-  var key,me='',own='',tn='';
-  S.mkName=String(name||'').slice(0,40);
+  if(mkConns().some(function(c){return c.code===info.code}))return Promise.reject(new Error('dup'));
+  if(mkConns().length>=mkMax())return Promise.reject(new Error('maxppl'));
+  var key,me='',own='',tn='',nm=String(name||'').slice(0,40);
+  S.mkName=nm;
   return mkImport(info.k).then(function(k){key=k;return mkPickAll([info.a,info.b])}).then(function(){
     return Promise.all([mkRd(info.a),mkRd(info.b)]);
   }).then(function(r){
@@ -11650,17 +11744,19 @@ function mkJoin(info,name){
   }).then(function(ps){
     tn=ps[0].n;var mine=ps[1].l;
     return mkMe().then(function(e){
-      me=e;var m={code:info.code,me:me,k:info.k};
+      me=e;var m={code:info.code,me:me,k:info.k,nm:nm};
       return mkBody(m,key,mine,me).then(function(b){return mkWr(info.b,b)});
     });
   }).then(function(){
-    S.mk={st:'on',v:2,code:info.code,me:me,other:own,mine:info.b,theirs:info.a,salt:'',chk:'',k:info.k,tn:tn};
-    mkKey=key;
+    if(mkConns().length>=mkMax())throw new Error('maxppl');
+    var c=mkClean({id:'c'+info.code,st:'on',v:2,code:info.code,me:me,other:own,mine:info.b,theirs:info.a,k:info.k,tn:tn,nm:nm});
+    mkConns().push(c);mkRTof(c).key=key;
+    return c;
   });
 }
-function mkPushName(){
-  var m=S.mk;if(!m)return Promise.resolve();
-  return mkKeyGet().then(function(key){
+function mkPushName(m){
+  if(!m)return Promise.resolve();
+  return mkKeyGet(m).then(function(key){
     if(!key)return;
     return mkTok(true).then(function(){return mkRd(m.mine)}).then(function(j){return mkLetters(j,key)}).then(function(ls){
       return mkBody(m,key,ls).then(function(b){return mkWr(m.mine,b)});
@@ -11668,8 +11764,7 @@ function mkPushName(){
   });
 }
 /* --- connect: person A chooses person B's file --- */
-function mkFinish(){
-  var m=S.mk;
+function mkFinish(m){
   return mkPick({query:'Defter Mektup '+m.code+' B'}).then(function(doc){
     return mkRd(doc.id).then(function(j){
       if(!j||j.app!=='defter-mk'||j.code!==m.code||j.s!==m.salt)throw new Error('notmine');
@@ -11678,15 +11773,22 @@ function mkFinish(){
   });
 }
 /* --- read / send / poll --- */
-function mkThreads(){
-  var d=mkData;if(!d)return [];
+function mkThreads(cid){
   var by={};
-  d.mine.filter(function(l){return !(S.mkHide&&S.mkHide[l.id])}).map(function(l){return Object.assign({me:true},l)}).concat(d.theirs.filter(function(l){return !(S.mkHide&&S.mkHide[l.id])}).map(function(l){return Object.assign({me:false},l)})).forEach(function(l){(by[l.th]=by[l.th]||[]).push(l)});
+  mkConns().forEach(function(c){
+    if(cid&&c.id!==cid)return;
+    var d=mkRTof(c).data;if(!d)return;
+    function add(arr,me){arr.forEach(function(l){
+      if(S.mkHide&&S.mkHide[l.id])return;
+      (by[l.th]=by[l.th]||[]).push(Object.assign({me:me,cid:c.id},l));
+    })}
+    add(d.mine,true);add(d.theirs,false);
+  });
   var a=Object.keys(by).map(function(th){
     var ls=by[th].sort(function(x,y){return x.t-y.t}),first=ls[0],lastT=ls[ls.length-1].t,theirLast=0;
     ls.forEach(function(l){if(!l.me&&l.t>theirLast)theirLast=l.t});
     var subj='';ls.forEach(function(l){if(!subj&&l.s)subj=l.s});
-    return {th:th,letters:ls,subj:subj,last:lastT,theirLast:theirLast,unread:theirLast>(S.mkRead[th]||0)};
+    return {th:th,cid:first.cid,letters:ls,subj:subj,last:lastT,theirLast:theirLast,unread:theirLast>((S.mkRead&&S.mkRead[th])||0)};
   });
   return a.sort(function(x,y){return y.last-x.last});
 }
@@ -11695,45 +11797,59 @@ function mkSentence(b){var s=String(b||'').trim().match(/^[^.!?\n]*[.!?]?/)[0].t
 function mkBtnUpdate(){
   if(!mkBtnEl)return;
   var show=mkReady();mkBtnEl.hidden=!show;
-  var u=show&&(mkData?mkUnread()>0:(S.mkNew===true));
+  var u=false;
+  if(show)mkOnes().forEach(function(c){var rt=mkRTof(c);if(rt.data?mkUnreadOf(c.id)>0:c.nw===true)u=true});
   mkBtnEl.classList.toggle('pend',!!u);
   mkBtnEl.setAttribute('aria-label',M('envLbl')+(u?' •':''));mkBtnEl.title=M('envLbl');spUpdate();
 }
-function mkWho(){var m=S.mk;return m?(m.tn||m.other||''):''}
-function mkLoad(manual){
-  var m=S.mk;
-  return mkTok(!!manual).then(function(){return mkKeyGet()}).then(function(key){
+function mkWho(id){var c=mkConn(id);return c?(c.tn||c.other||''):''}
+function mkLoad(c,manual){
+  var rt=mkRTof(c);
+  return mkTok(!!manual).then(function(){return mkKeyGet(c)}).then(function(key){
     if(!key){
       /* no key on this device: only notice that the other file changed */
-      return mkMod(m.theirs).then(function(t){S.mkNew=t>(S.mkMod||0);S.mkModNow=t;mkBtnUpdate();return false});
+      return mkMod(c.theirs).then(function(t){c.nw=t>(c.md||0);rt.modNow=t;mkBtnUpdate();return false});
     }
-    return Promise.all([mkRd(m.theirs),mkRd(m.mine),mkMod(m.theirs)]).then(function(r){
-      return Promise.all([mkPayload(r[0],key),mkPayload(r[1],key)]).then(function(ps){
-        var before=mkData?mkUnread():-1;
-        mkData={theirs:ps[0].l,mine:ps[1].l,at:Date.now()};mkCacheMod=r[2];S.mkModNow=r[2];
-        if(ps[0].n&&ps[0].n!==m.tn){m.tn=ps[0].n;persist()}
-        var now=mkUnread();
-        mkBtnUpdate();
-        if(before>=0&&now>before)toast(M('newLetter').replace('{e}',mkWho()));
-        return true;
+    /* a tiny check first: the files are downloaded only when they have changed */
+    return Promise.all([mkMod(c.theirs),mkMod(c.mine)]).then(function(ms){
+      var full=!!manual||!rt.data,needT=full||ms[0]!==rt.modT,needM=full||ms[1]!==rt.modM;
+      rt.modNow=ms[0];
+      if(!needT&&!needM)return true;
+      return Promise.all([needT?mkRd(c.theirs):null,needM?mkRd(c.mine):null]).then(function(r){
+        return Promise.all([r[0]?mkPayload(r[0],key):null,r[1]?mkPayload(r[1],key):null]).then(function(ps){
+          var before=rt.data?mkUnreadOf(c.id):-1;
+          rt.data={theirs:ps[0]?ps[0].l:(rt.data?rt.data.theirs:[]),mine:ps[1]?ps[1].l:(rt.data?rt.data.mine:[]),at:Date.now()};
+          rt.modT=ms[0];rt.modM=ms[1];
+          if(ps[0]&&ps[0].n&&ps[0].n!==c.tn){c.tn=ps[0].n;persist()}
+          var now=mkUnreadOf(c.id);
+          mkBtnUpdate();
+          if(before>=0&&now>before)toast(M('newLetter').replace('{e}',mkWho(c.id)));
+          return true;
+        });
       });
     });
   });
 }
 /* the inviter waits until the other one has opened the link and written their file */
-function mkWaitCheck(manual){
-  var m=S.mk;
-  return mkTok(!!manual).then(function(){return Promise.all([mkRd(m.theirs),mkKeyGet()])}).then(function(r){
+function mkWaitCheck(c,manual){
+  return mkTok(!!manual).then(function(){return Promise.all([mkRd(c.theirs),mkKeyGet(c)])}).then(function(r){
     if(!r[0]||!r[0].own||!r[1])return false;
-    return mkPayload(r[0],r[1]).then(function(p){m.st='on';m.other=r[0].own;m.tn=p.n||'';persist();return true});
+    return mkPayload(r[0],r[1]).then(function(p){c.st='on';c.other=r[0].own;c.tn=p.n||'';persist();return true});
   });
 }
-function mkActive(){return !!(S.mailOn&&S.mk&&(S.mk.st==='on'||(S.mk.st==='wait'&&S.mk.k)))}
+function mkActive(){return !!(S.mailOn&&mkConns().some(function(c){return c.st==='on'||(c.st==='wait'&&c.k)}))}
 function mkSync(manual){
   if(!mkActive()||mkBusy)return Promise.resolve();
   mkBusy=true;
-  var p=(S.mk.st==='wait')?mkWaitCheck(false).then(function(ok){if(ok){toast(M('joined').replace('{e}',mkWho()));mkBtnUpdate();render();mkBusy=false;return mkSync(false)}}):mkLoad(manual);
-  return p.catch(function(){}).then(function(){mkBusy=false});
+  var cs=mkConns().filter(function(c){return c.st==='on'||(c.st==='wait'&&c.k)});
+  return mkTok(!!manual).then(function(){
+    return Promise.all(cs.map(function(c){
+      if(c.st==='wait')return mkWaitCheck(c,false).then(function(ok){
+        if(ok){toast(M('joined').replace('{e}',mkWho(c.id)));mkBtnUpdate();render();return mkLoad(c,false)}
+      }).catch(function(){});
+      return mkLoad(c,manual).catch(function(){});
+    }));
+  }).catch(function(){}).then(function(){mkBusy=false});
 }
 function mkStart(){
   mkStop();mkBtnUpdate();
@@ -11747,12 +11863,12 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&mkA
 /* --- drafts: whatever is typed and not sent stays here, on this device only --- */
 var mkDrT=null;
 function mkDraftsAll(){if(!S.mkDraft||typeof S.mkDraft!=='object')S.mkDraft={};return S.mkDraft}
-function mkDraftSet(id,th,s,b){
+function mkDraftSet(id,th,s,b,c){
   var d=mkDraftsAll();
   if(!String(s||'').trim()&&!String(b||'').trim()&&!d[id])return;
   if(!String(s||'').trim()&&!String(b||'').trim())delete d[id];
   else{
-    d[id]={th:th||'',s:String(s||'').slice(0,200),b:String(b||'').slice(0,20000),t:Date.now()};
+    d[id]={th:th||'',s:String(s||'').slice(0,200),b:String(b||'').slice(0,20000),t:Date.now(),c:c||''};
     var ks=Object.keys(d);if(ks.length>40){ks.sort(function(x,y){return d[x].t-d[y].t});delete d[ks[0]]}
   }
   persist();
@@ -11765,19 +11881,24 @@ function mkDelLetter(l,th){
     if(t)openThread(th);else openMk();
   });
 }
-function mkSend(th,subj,body,imgs){
-  var m=S.mk;if(mkSending)return Promise.reject(new Error('busy'));
+function mkSend(th,subj,body,imgs,cid){
+  if(mkSending)return Promise.reject(new Error('busy'));
+  var m=null;
+  if(th){var tt=mkThreads().filter(function(x){return x.th===th})[0];if(tt)m=mkConn(tt.cid)}
+  else m=mkConn(cid);
+  if(!m||m.st!=='on')return Promise.reject(new Error('nocon'));
+  var rt=mkRTof(m);
   mkSending=true;
   function fin(){mkSending=false}
-  return mkKeyGet().then(function(key){
+  return mkKeyGet(m).then(function(key){
     if(!key)throw new Error('needpw');
     return mkTok(true).then(function(){return mkRd(m.mine)}).then(function(j){return mkLetters(j,key)}).then(function(ls){
       var id=mkRid(10),l={id:id,th:th||id,t:Date.now(),s:th?'':String(subj||'').slice(0,200),b:String(body).slice(0,20000)};
       if(imgs&&imgs.length)l.im=imgs.slice(0,3);
       ls.push(l);
       return mkBody(m,key,ls).then(function(b){return mkWr(m.mine,b)}).then(function(){
-        if(!mkData)mkData={theirs:[],mine:[],at:Date.now()};
-        mkData.mine=ls;return l;
+        if(!rt.data)rt.data={theirs:[],mine:[],at:Date.now()};
+        rt.data.mine=ls;return l;
       });
     });
   }).then(function(l){fin();return l},function(e){fin();throw e});
@@ -11787,6 +11908,8 @@ function mkBack(fn){return h('button',{class:'hback',type:'button',html:'<svg vi
 function mkErr(e){
   var c=e&&e.message;
   if(c==='cancel')return '';
+  if(c==='maxppl')return M('maxPpl');
+  if(c==='dup')return M('linkedSame');
   if(c==='nokey')return M('noKey');
   if(c==='badpw')return T.encBad;
   if(c==='badlink')return M('badLink');
@@ -11821,17 +11944,20 @@ function mkForm(o){
   showSheet(p,true);
   var first=inputs[o.fields[0].k];if(first)setTimeout(function(){first.focus()},60);
 }
-function mkInviteForm(){
-  mkForm({title:M('invite'),body:M('inviteB'),go:M('inviteGo'),back:openMkSet,
+function mkInviteForm(back){
+  if(mkConns().length>=mkMax()){toast(M('maxPpl'));return}
+  var made=null;
+  mkForm({title:M('invite'),body:M('inviteB'),go:M('inviteGo'),back:typeof back==='function'?back:openMkSet,
     fields:[{k:'email',lbl:M('emailLbl'),ph:M('emailPh'),type:'email',ac:'email'},{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:S.mkName||'',ac:'nickname'}],
     check:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())?'':M('badEmail')},
-    run:function(v){return mkInvite(v.email.trim(),v.name.trim())},
-    done:function(){persist();mkStart();mkInviteReady()}});
+    run:function(v){return mkInvite(v.email.trim(),v.name.trim()).then(function(c){made=c})},
+    done:function(){persist();mkStart();mkInviteReady(made)}});
 }
-function mkJoinForm(){
-  mkForm({title:M('paste'),body:M('pasteB'),go:M('pasteGo'),back:openMkSet,
+function mkJoinForm(back){
+  if(mkConns().length>=mkMax()){toast(M('maxPpl'));return}
+  mkForm({title:M('paste'),body:M('pasteB'),go:M('pasteGo'),back:typeof back==='function'?back:openMkSet,
     fields:[{k:'link',lbl:M('linkLbl'),ph:M('linkPh')},{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:S.mkName||'',ac:'nickname'}],
-    check:function(v){return mkParseLink(v.link)?'':M('badLink')},
+    check:function(v){var i=mkParseLink(v.link);return i?(mkConns().some(function(c){return c.code===i.code})?M('linkedSame'):''):M('badLink')},
     run:function(v){return mkJoinGo(mkParseLink(v.link),v.name.trim())},
     done:function(){persist();toast(M('connected'));mkStart();render();openMkSet()}});
 }
@@ -11845,76 +11971,62 @@ function mkJoinDialog(info){
     run:function(v){return mkJoinGo(info,v.name.trim())},
     done:function(){persist();toast(M('connected'));mkStart();render();openMkSet()}});
 }
-function mkRenameForm(){
+function mkRenameForm(c){
   mkForm({title:M('renameT'),body:M('renameB'),go:M('renameGo'),back:openMkSet,
-    fields:[{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:S.mkName||'',ac:'nickname'}],
-    run:function(v){S.mkName=v.name.trim().slice(0,40);persist();return mkPushName()},
+    fields:[{k:'name',lbl:M('nameLbl'),ph:M('namePh'),val:c.nm||S.mkName||'',ac:'nickname'}],
+    run:function(v){c.nm=v.name.trim().slice(0,40);S.mkName=c.nm;persist();return mkPushName(c)},
     done:function(){toast(M('renamed'));openMkSet()}});
 }
-function mkShareLink(){
-  var m=S.mk;if(!m||!m.k)return;
-  var url=mkInviteLink(m),txt=M('shText').replace('{n}',S.mkName||m.me);
+function mkShareLink(c){
+  if(!c||!c.k)return;
+  var url=mkInviteLink(c),txt=M('shText').replace('{n}',c.nm||c.me);
   if(navigator.share){navigator.share({title:M('shTitle'),text:txt,url:url}).catch(function(){})}
   else fbCopyText(txt+' '+url,function(){toast(M('copied'))});
 }
-function mkCopyLink(){var m=S.mk;if(m&&m.k)fbCopyText(M('shText').replace('{n}',S.mkName||m.me)+' '+mkInviteLink(m),function(){toast(M('copied'))})}
-function mkInviteReady(){
+function mkCopyLink(c){if(c&&c.k)fbCopyText(M('shText').replace('{n}',c.nm||c.me)+' '+mkInviteLink(c),function(){toast(M('copied'))})}
+function mkInviteReady(c){
   var p=mkShell(M('readyT')),sb=h('div',{class:'sbtns'});
   p.appendChild(h('p',{class:'snote',text:M('readyB')}));
-  sb.appendChild(h('button',{class:'sbtn bkgo',type:'button',text:M('share'),onclick:mkShareLink}));
-  sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('copyL'),onclick:mkCopyLink}));
+  sb.appendChild(h('button',{class:'sbtn bkgo',type:'button',text:M('share'),onclick:function(){mkShareLink(c)}}));
+  sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('copyL'),onclick:function(){mkCopyLink(c)}}));
   sb.appendChild(h('button',{class:'sbtn',type:'button',text:M('ok'),onclick:function(){render();openMkSet()}}));
   p.appendChild(sb);showSheet(p,true);
 }
 function mkConfirm(t,b,go,fn){bkAsk(t,b,go,fn,function(){},true)}
 function mkSetNodes(){
-  var m=S.mk,k=[],sb=h('div',{class:'sbtns'}),xn=null;
+  var conns=mkConns(),k=[];
   function btn(t,fn){return h('button',{class:'sbtn',type:'button',text:t,onclick:fn})}
-  if(!m){
+  function grp(title,btns,note){var o=[h('div',{class:'mkgh',text:title}),h('div',{class:'sbtns'},btns)];if(note)o.push(h('p',{class:'snote',text:note}));return o}
+  function pb(t,fn){return h('button',{type:'button',class:'mkrb',text:t,onclick:fn})}
+  if(!conns.length){
+    var sb=h('div',{class:'sbtns'});
     if(S.syncOn)k.push(h('p',{class:'snote',text:M('xfNote')}));
-    sb.appendChild(btn(M('invite'),mkInviteForm));sb.appendChild(btn(M('paste'),mkJoinForm));
+    sb.appendChild(btn(M('invite'),function(){mkInviteForm()}));sb.appendChild(btn(M('paste'),function(){mkJoinForm()}));
     if(S.syncOn)sb.appendChild(btn(M('xfGet'),mkXfPull));
-  }else if(m.st==='wait'&&m.k){
-    k.push(h('p',{class:'snote',text:M('waitNote2').replace('{e}',m.other)}));
-    sb.appendChild(btn(M('share'),mkShareLink));
-    sb.appendChild(btn(M('copyL'),mkCopyLink));
-    sb.appendChild(btn(M('refresh'),function(){
-      mkWaitCheck(true).then(function(ok){
-        if(ok){toast(M('joined').replace('{e}',mkWho()));mkStart();render()}else toast(M('stillWait'));
-        openMkSet();
-      },function(e){var t=mkErr(e);if(t)toast(t)});
-    }));
-    sb.appendChild(btn(M('cancelInv'),function(){mkConfirm(M('cancelT'),M('cancelB'),M('cancelGo'),function(){S.mk=null;S.mkRem='';mkKey=null;persist();mkStart();openMkSet()})}));
-  }else if(m.st==='wait'){
-    k.push(h('p',{class:'snote',text:M('waitNote').replace('{e}',m.other)}));
-    sb.appendChild(btn(M('pickBtn'),function(){mkFinish().then(function(){toast(M('connected'));mkStart();openMkSet()},function(e){var t=mkErr(e);if(t)toast(t)})}));
-    sb.appendChild(btn(M('cancelInv'),function(){mkConfirm(M('cancelT'),M('cancelB'),M('cancelGo'),function(){S.mk=null;S.mkRem='';mkKey=null;persist();mkStart();openMkSet()})}));
-  }else{
-    function grp(title,btns,note){var o=[h('div',{class:'mkgh',text:title}),h('div',{class:'sbtns'},btns)];if(note)o.push(h('p',{class:'snote',text:note}));return o}
-    function pb(t,fn){return h('button',{type:'button',class:'mkrb',text:t,onclick:fn})}
-    function row(lbl,val,dim,act){return h('div',{},[h('span',{class:'l',text:lbl}),h('span',{class:'r'},[h('span',{class:'v'+(dim?' dim':''),text:val}),act||null])])}
-    var locked=mkLocked(),noteTxt='';
-    var rows=[row(M('rowWith'),mkWho()||'—',false)];
-    if(!locked)rows.push(row(M('rowMe'),S.mkName||M('rowNoName'),!S.mkName,pb(S.mkName?M('rowEdit'):M('rowAdd'),mkRenameForm)));
-    if(locked){
-      rows.push(row(M('rowLock'),M('rowLocked'),false,pb(M('lockUnlockBtn'),function(){mkLockPanel(openMkSet)})));
-    }
-    k.push(h('div',{class:'mkinfo'},rows));
-    if(noteTxt)k.push(h('p',{class:'snote',text:noteTxt}));
+    k.push(sb);
+    return k;
+  }
+  var locked=mkLocked();
+  k.push(h('div',{class:'mkgh',text:M('grpPeople')+' · '+M('peopleCount').replace('{n}',String(conns.length))}));
+  conns.forEach(function(m){k.push(mkPersonCard(m,locked))});
+  if(locked){
+    k.push(h('div',{class:'mkinfo'},[h('div',{},[h('span',{class:'l',text:M('rowLock')}),h('span',{class:'r'},[h('span',{class:'v',text:M('rowLocked')}),pb(M('lockUnlockBtn'),function(){mkLockPanel(openMkSet)})])])]));
+  }
+  if(conns.length<mkMax())k=k.concat(grp(M('grpAdd'),[btn(M('invite'),function(){mkInviteForm()}),btn(M('paste'),function(){mkJoinForm()})],M('addNote')));
+  if(mkOnes().length){
     var g1=[btn(M('openBtn'),function(){closeSheet();openMk()})];
     if(!locked)g1.push(btn(M('expAll'),function(){mkExport('')}));
     k=k.concat(grp(M('grpLetters'),g1,locked?'':M('expNote')));
-    var ub=btn(M('unlink'),function(){mkConfirm(M('unlinkT'),M('unlinkB'),M('unlinkGo'),function(){S.mk=null;S.mkRem='';S.mkRead={};S.mkNew=false;S.mkLock=null;MKU=null;mkKey=null;mkData=null;persist();mkStart();render();openMkSet()})});
-    ub.classList.add('mkdgr');
-    k=k.concat(grp(M('grpConn'),[ub]));
-    return k;
   }
-  k.push(sb);if(xn)k.push(xn);
   return k;
 }
-function mkEnsureKey(then){
+function mkEnsureKey(then,cid){
   if(mkLocked()){mkLockPanel(then);return}
-  mkKeyGet().then(function(k){if(k)then();else mkAskKey(then)});
+  var list=mkOnes().filter(function(c){return !cid||c.id===cid});
+  (function nx(i){
+    if(i>=list.length){then();return}
+    mkKeyGet(list[i]).then(function(k){if(k)nx(i+1);else mkAskKey(function(){nx(i+1)},null,list[i])});
+  })(0);
 }
 function mkShell(title,backFn,backLabel){
   var p=h('div',{class:'panel mkp',role:'dialog','aria-modal':'true','aria-label':title});
@@ -11924,14 +12036,20 @@ function mkShell(title,backFn,backLabel){
   if(backFn)p.appendChild(h('div',{class:'htitle',text:title}));
   return p;
 }
-function mkDraftList(){
-  var d=mkDraftsAll(),ths={};mkThreads().forEach(function(t){ths[t.th]=1});
-  return Object.keys(d).filter(function(k){return !d[k].th||ths[d[k].th]}).sort(function(a,b){return d[b].t-d[a].t}).map(function(k){return {id:k,d:d[k]}});
+function mkDraftList(cid){
+  var d=mkDraftsAll(),ths={};mkThreads().forEach(function(t){ths[t.th]=t.cid});
+  return Object.keys(d).filter(function(k){
+    var x=d[k];
+    if(x.th&&!ths[x.th])return false;
+    if(x.c&&!mkConn(x.c))return false;
+    if(cid){if(x.th)return ths[x.th]===cid;return !x.c||x.c===cid}
+    return true;
+  }).sort(function(a,b){return d[b].t-d[a].t}).map(function(k){return {id:k,d:d[k]}});
 }
 function mkMark(mode,why){
   return h('span',{class:'mkdft pen',title:why,'aria-label':why,html:MK_ICO.pen});
 }
-function mkItemEl(it,mode,open,draw){
+function mkItemEl(it,mode,open,draw,who){
   var isD=it.k==='d',t=it.t,x=it.x,title,pre,dateTxt,unread=false,count=0,hasDr=false;
   if(isD){title=x.d.s||mkSentence(x.d.b)||M('noSubj');pre=it.pre||mkSentence(x.d.b);dateTxt=M('draftTag')+' · '+fmtTime(x.d.t);hasDr=true}
   else{
@@ -11940,11 +12058,14 @@ function mkItemEl(it,mode,open,draw){
     unread=!!t.unread;count=t.letters.length;hasDr=!!it.dr;
   }
   var mk=hasDr?mkMark(mode,M('hasDraft')):null,cls=(unread?' unread':'')+(isD?' isdr':''),row;
+  var whoEl=who?h('span',{class:'mkwho',title:who.n},[h('i',{class:'mkpd'}),h('span',{class:'n',text:who.n})]):null;
+  if(whoEl)whoEl.firstChild.style.background=who.c;
   if(mode==='one'||mode==='two'){
     row=h('button',{class:'mkrow1'+cls,type:'button',onclick:open,title:dateTxt},[
       h('span',{class:'mki',html:isD?MK_ICO.pen:MK_ICO.env}),
       h('span',{class:'mkt1',text:title}),
       h('span',{class:'mkp1',text:(!isD&&it.l.me?M('you')+' · ':'')+pre}),
+      whoEl,
       count>1?h('span',{class:'mkn1',text:String(count)}):null,
       mk,
       isD?null:h('span',{class:'mkch',html:MK_ICO.chev})
@@ -11953,7 +12074,7 @@ function mkItemEl(it,mode,open,draw){
     row=h('button',{class:'mkcard'+cls,type:'button',onclick:open},[
       h('span',{class:'mkch1'},[h('span',{class:'mki',html:isD?MK_ICO.pen:MK_ICO.env}),h('span',{class:'mkt1',text:title}),mk]),
       h('span',{class:'mkpc',text:pre}),
-      h('span',{class:'mkcf'},[h('span',{class:'mkmeta',text:dateTxt}),count>1?h('span',{class:'mkn1',text:String(count)}):null])
+      h('span',{class:'mkcf'},[whoEl,h('span',{class:'mkmeta',text:dateTxt}),count>1?h('span',{class:'mkn1',text:String(count)}):null])
     ]);
   }else{
     row=h('button',{class:'mkrow'+cls+(isD?' draft':''),type:'button',onclick:open},[
@@ -12024,13 +12145,15 @@ function mkExpBody(t){
 }
 function mkExpWhen(t){try{return new Date(t).toLocaleString(S.lang==='en'?'en-GB':'tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function mkExportHtml(ths){
-  var meN=S.mkName||M('you'),otN=mkWho()||'',en=S.lang==='en',n=0;
+  var en=S.lang==='en',n=0,cids={};ths.forEach(function(t){cids[t.cid]=1});
+  var one=Object.keys(cids).length===1,meN0=one?mkExpMe(ths[0].cid):'',otN0=one?(mkWho(ths[0].cid)||''):'';
   ths.forEach(function(t){n+=t.letters.length});
   var css='body{margin:0;background:#faf6ec;color:#2d2f33;font:17px/1.6 Georgia,"Times New Roman",serif}main{max-width:720px;margin:0 auto;padding:40px 22px 70px}h1{font:600 24px/1.3 Georgia,serif;margin:0 0 4px}.sub{color:#80838a;font:14px/1.5 system-ui,sans-serif;margin:0 0 34px}h2{font:600 20px/1.35 Georgia,serif;margin:44px 0 14px;padding-top:22px;border-top:1px solid #ddd6c4}article{margin:0 0 20px;padding:12px 16px 4px;border-left:3px solid #c9c3b0}article.me{border-left-color:#c9692a}.h{font:13px/1.5 system-ui,sans-serif;color:#80838a;margin:0 0 4px}.h b{color:#2d2f33;font-weight:600}p{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin:0 0 12px;padding:2px 0 2px 14px;border-left:2px solid #d6cfbb;color:#6b6f78;white-space:pre-wrap;overflow-wrap:anywhere}img{display:block;max-width:100%;max-height:520px;margin:0 0 12px;border-radius:8px}@media print{body{background:#fff}main{padding:0}h2{break-after:avoid}article{break-inside:avoid}}';
   var o=['<!doctype html><html lang="'+(en?'en':'tr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+mkEsc(M('expHead'))+'</title><style>'+css+'</style></head><body><main>'];
-  o.push('<h1>'+mkEsc(meN)+' &amp; '+mkEsc(otN)+'</h1><p class="sub">'+mkEsc(M('expHead'))+' · '+n+' '+mkEsc(M('expLtr'))+' · '+mkEsc(M('expOn'))+' '+mkEsc(mkExpWhen(Date.now()))+'</p>');
+  o.push('<h1>'+(one?mkEsc(meN0)+' &amp; '+mkEsc(otN0):mkEsc(M('expHead')))+'</h1><p class="sub">'+mkEsc(M('expHead'))+' · '+n+' '+mkEsc(M('expLtr'))+' · '+mkEsc(M('expOn'))+' '+mkEsc(mkExpWhen(Date.now()))+'</p>');
   ths.forEach(function(t){
-    o.push('<section><h2>'+mkEsc(t.subj||mkSentence(t.letters[0].b)||M('noSubj'))+'</h2>');
+    var meN=mkExpMe(t.cid),otN=mkWho(t.cid)||'';
+    o.push('<section><h2>'+(one?'':mkEsc(otN||'?')+' · ')+mkEsc(t.subj||mkSentence(t.letters[0].b)||M('noSubj'))+'</h2>');
     t.letters.forEach(function(l){
       o.push('<article class="'+(l.me?'me':'them')+'"><div class="h"><b>'+mkEsc(l.me?meN:(otN||'?'))+'</b> · '+mkEsc(mkExpWhen(l.t))+'</div>'+mkExpBody(l.b));
       (l.im||[]).forEach(function(u){if(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(String(u)))o.push('<img src="'+u+'" alt="">')});
@@ -12041,31 +12164,56 @@ function mkExportHtml(ths){
   o.push('</main></body></html>');
   return o.join('');
 }
-function mkExport(th){
+function mkExpMe(cid){var c=mkConn(cid);return (c&&c.nm)||M('you')}
+function mkExport(th,cid){
   mkEnsureKey(function(){
+    var sc=mkOnes().filter(function(c){return !cid||c.id===cid});
     function go(){
-      var all=mkThreads().filter(function(t){return !th||t.th===th});
+      var all=mkThreads(cid||undefined).filter(function(t){return !th||t.th===th});
       if(!all.length){toast(M('expEmpty'));return}
       all.sort(function(a,b){return a.letters[0].t-b.letters[0].t});
-      var slug='';
-      if(th){slug='-'+String(all[0].subj||mkSentence(all[0].letters[0].b)||'').toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)}
+      var slug='',sl=function(x){return String(x||'').toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)};
+      if(th)slug='-'+sl(all[0].subj||mkSentence(all[0].letters[0].b));
+      else if(cid)slug='-'+sl(mkWho(cid));
       var name='mektuplar'+(slug==='-'?'':slug)+'-'+dkey(today())+'.html',txt=mkExportHtml(all);
       if(dl){dl.save({filename:name,data:txt}).then(function(){toast(T.saved)}).catch(function(){});return}
       var url=URL.createObjectURL(new Blob([txt],{type:'text/html'}));
       var a=h('a',{href:url,download:name});document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url)},1000);toast(T.saved);
     }
-    if(mkData){go();return}
-    mkLoad(true).then(function(){if(mkData)go();else toast(M('fail'))},function(e){var x=mkErr(e);if(x)toast(x)});
-  });
+    if(sc.every(function(c){return mkRTof(c).data})){go();return}
+    mkLoadAll(true).then(function(){if(sc.some(function(c){return mkRTof(c).data}))go();else toast(M('fail'))},function(e){var x=mkErr(e);if(x)toast(x)});
+  },cid);
 }
 function openMk(q0){
-  var m=S.mk;if(!mkReady())return;
+  if(!mkReady())return;
   mkEnsureKey(function(){
+    var ons=mkOnes();
+    if(!ons.length)return;
     var p=mkShell(M('inbox')),list=h('div',{class:'mklist'}),note=h('p',{class:'snote',text:M('loading')});
-    if(mkWho())p.appendChild(h('div',{class:'mkwith',text:M('with').replace('{n}',mkWho())}));
+    var tabs=h('div',{class:'mktabs'+(ons.length<2?' one':''),role:'tablist'});
+    function drawTabs(){
+      tabs.innerHTML='';
+      var cur=mkTabCid(ons);
+      var ab=mkConns().length<mkMax()?h('button',{type:'button',class:'mktab add','aria-label':M('tabAdd'),title:M('tabAdd'),html:MK_ICO.plus,onclick:function(){mkInviteForm(function(){openMk()})}}):null;
+      if(ons.length<2){
+        tabs.appendChild(h('div',{class:'mkwith',text:M('with').replace('{n}',mkWho(ons[0].id))}));
+        if(ab)tabs.appendChild(ab);
+        return;
+      }
+      function tab(lbl,cid){
+        var on=cid===cur,u=cid?mkUnreadOf(cid)>0:mkUnread()>0;
+        var b=h('button',{type:'button',class:'mktab'+(on?' on':''),role:'tab','aria-selected':String(on),onclick:function(){S.mkTab=cid||'all';persist();draw()}},[cid?h('i',{class:'mkpd'}):null,h('span',{class:'n',text:lbl}),u?h('i',{class:'mkud','aria-hidden':'true'}):null]);
+        if(cid)b.firstChild.style.background=mkCol(cid);
+        return b;
+      }
+      tabs.appendChild(tab(M('tabAll'),''));
+      ons.forEach(function(c){tabs.appendChild(tab(mkWho(c.id)||'—',c.id))});
+      if(ab)tabs.appendChild(ab);
+    }
+    p.appendChild(tabs);
     var nb=h('button',{type:'button',class:'mkpb',onclick:function(){openCompose()}},[h('span',{html:MK_ICO.plus}),h('span',{text:M('newBtn')})]);
-    var rf=h('button',{type:'button',class:'mkpb mkrf','aria-label':M('refresh'),title:M('refresh'),html:MK_ICO.ref,onclick:function(){rf.classList.add('spin');note.textContent=M('loading');mkLoad(true).then(function(){rf.classList.remove('spin');draw()},function(e){rf.classList.remove('spin');note.textContent=mkErr(e)||''})}});
+    var rf=h('button',{type:'button',class:'mkpb mkrf','aria-label':M('refresh'),title:M('refresh'),html:MK_ICO.ref,onclick:function(){rf.classList.add('spin');note.textContent=M('loading');mkLoadAll(true).then(function(){rf.classList.remove('spin');draw()},function(e){rf.classList.remove('spin');note.textContent=mkErr(e)||''})}});
     var vs=h('div',{class:'mkvs',role:'group'});
     function drawVs(){
       vs.innerHTML='';
@@ -12083,7 +12231,7 @@ function openMk(q0){
     p.appendChild(note);p.appendChild(list);
     var hd=p.querySelector('.phead'),xe=hd&&hd.lastChild;
     var lkMenu=null;
-    if(xe&&!mkLocked()&&lkOK()&&(m.k||S.mkRem)){
+    if(xe&&!mkLocked()&&lkOK()&&mkAnyKey()){
       lkMenu=h('div',{class:'jrmenu',hidden:true});
       function lb(t,fn,ic){return h('button',{type:'button',class:'sbtn jrmb',onclick:fn,html:(ic||'')+'<span></span>'})}
       function lbt(t,fn,ic){var b=lb(t,fn,ic);b.lastChild.textContent=t;return b}
@@ -12098,12 +12246,15 @@ function openMk(q0){
     if(xe){var gb=h('button',{class:'xbtn mkhgear',type:'button','aria-label':M('setBtn'),title:M('setBtn'),html:MK_GEAR,onclick:function(){openMkSet(true)}}),gw=h('div',{class:'mkhbtns'});hd.replaceChild(gw,xe);
       if(lkMenu){var lk=h('button',{class:'xbtn mkhlock'+(mkLockedOn()?' on':''),type:'button','aria-label':T.jrMenu,title:T.jrMenu,html:JRLK_I,onclick:function(){lkMenu.hidden=!lkMenu.hidden}});gw.appendChild(lk);hd.parentNode.insertBefore(lkMenu,hd.nextSibling)}
       gw.appendChild(gb);gw.appendChild(xe)}
+    drawTabs();
     showSheet(p,true);drawVs();
-    if(lkOK()&&!mkLockedOn()&&(m.k||S.mkRem)&&!lkAskSeen('mk')){lkAskMark('mk');setTimeout(function(){bkAsk(lkA('mt'),lkA('mb'),lkA('go'),function(){mkLockSetDlg()},function(){},false)},700)}
+    if(lkOK()&&!mkLockedOn()&&mkAnyKey()&&!lkAskSeen('mk')){lkAskMark('mk');setTimeout(function(){bkAsk(lkA('mt'),lkA('mb'),lkA('go'),function(){mkLockSetDlg()},function(){},false)},700)}
     function draw(){
       var mode=S.mkView==='two'||S.mkView==='card'?S.mkView:'one';
+      var cur=mkTabCid(ons),multi=ons.length>1&&!cur;
+      drawTabs();
       list.innerHTML='';note.textContent='';list.className='mklist v-'+mode;
-      var ts=mkThreads(),ds=mkDraftList(),byTh={},items=[];
+      var ts=mkThreads(cur||undefined),ds=mkDraftList(cur),byTh={},items=[];
       ds.forEach(function(x){if(x.d.th)byTh[x.d.th]=x});
       ts.forEach(function(t){var l=t.letters[t.letters.length-1];items.push({k:'t',t:t,l:l,dr:byTh[t.th]||null,at:l.t})});
       ds.forEach(function(x){if(!x.d.th)items.push({k:'d',x:x,at:x.d.t})});
@@ -12113,11 +12264,13 @@ function openMk(q0){
       if(!items.length)note.textContent=qq?M('noHit'):M('empty');
       items.forEach(function(it){
         var open=function(){it.k==='t'?openThread(it.t.th,qq?q.trim():''):(it.x.d.th?openThread(it.x.d.th):openCompose(it.x.id))};
-        list.appendChild(mkItemEl(it,mode,open,draw));
+        var cid=it.k==='t'?it.t.cid:(it.x.d.c||''),who=(multi&&cid&&mkConn(cid))?{n:mkWho(cid)||'—',c:mkCol(cid)}:null;
+        list.appendChild(mkItemEl(it,mode,open,draw,who));
       });
       mkBtnUpdate();
     }
-    mkLoad(true).then(draw,function(e){note.textContent=mkErr(e)||M('fail');draw();note.textContent=mkErr(e)||M('fail')});
+    var need=ons.some(function(c){return !mkRTof(c).data});
+    mkLoadAll(need).then(draw,function(e){note.textContent=mkErr(e)||M('fail');draw();note.textContent=mkErr(e)||M('fail')});
   });
 }
 var MK_GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
@@ -12189,12 +12342,26 @@ function mkImgPicker(){
   return {imgs:imgs,row:row,btn:btn,draw:draw};
 }
 function openCompose(did){
-  var d=did&&mkDraftsAll()[did]||null;
+  var d=did&&mkDraftsAll()[did]||null,ons=mkOnes(),to='';
   did=did||('n'+mkRid(8));
-  function flush(){clearTimeout(mkDrT);mkDraftSet(did,'',subj.value,ta.value)}
+  if(d&&d.c&&mkConn(d.c)&&mkConn(d.c).st==='on')to=d.c;
+  if(!to){var tb=S.mkTab;if(ons.length>1&&tb&&tb!=='all'&&mkConn(tb)&&mkConn(tb).st==='on')to=tb;else if(ons.length===1)to=ons[0].id}
+  function flush(){clearTimeout(mkDrT);mkDraftSet(did,'',subj.value,ta.value,to)}
   function soon(){clearTimeout(mkDrT);mkDrT=setTimeout(flush,500)}
   var p=mkShell(M('compT'),function(){flush();openMk()},M('back'));
-  p.appendChild(h('p',{class:'snote',text:M('to')+': '+mkWho()}));
+  var toBox=h('div',{class:'mkto'});
+  function drawTo(){
+    toBox.innerHTML='';
+    if(ons.length<2){toBox.appendChild(h('p',{class:'snote',text:M('to')+': '+mkWho(to)}));return}
+    toBox.appendChild(h('p',{class:'snote',text:M('to')+':'}));
+    var rw=h('div',{class:'mktabs wrap',role:'radiogroup'});
+    ons.forEach(function(c){
+      var on=c.id===to,b=h('button',{type:'button',class:'mktab'+(on?' on':''),role:'radio','aria-checked':String(on),onclick:function(){to=c.id;flush();drawTo()}},[h('i',{class:'mkpd'}),h('span',{class:'n',text:mkWho(c.id)||'—'})]);
+      b.firstChild.style.background=mkCol(c.id);rw.appendChild(b);
+    });
+    toBox.appendChild(rw);
+  }
+  drawTo();p.appendChild(toBox);
   p.appendChild(h('div',{class:'mktt2'},[mkFsGroup()]));
   var subj=h('input',{type:'text',class:'encin mkin',maxlength:'200',placeholder:M('subjPh'),'aria-label':M('subjPh')});
   var ta=h('textarea',{class:'fbta mkta',maxlength:'20000',placeholder:M('bodyPh'),'aria-label':M('bodyPh')});
@@ -12203,11 +12370,12 @@ function openCompose(did){
   var err=h('p',{class:'encerr',role:'alert'}),busy=false,pi=mkImgPicker();
   var go=h('button',{type:'button',class:'sbtn bkgo fbgo',text:M('send'),onclick:function(){
     if(busy)return;err.textContent='';
+    if(!to){err.textContent=M('pickTo');return}
     if(!ta.value.trim()&&!pi.imgs.length){err.textContent=M('emptyBody');ta.focus();return}
     busy=true;go.disabled=true;go.textContent=M('sending');
-    mkSend('',subj.value.trim(),ta.value.trim(),pi.imgs.slice()).then(function(l){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(did);toast(M('letterSent'));openThread(l.th)},function(e){
+    mkSend('',subj.value.trim(),ta.value.trim(),pi.imgs.slice(),to).then(function(l){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(did);toast(M('letterSent'));openThread(l.th)},function(e){
       busy=false;go.disabled=false;go.textContent=M('send');
-      if(e&&e.message==='needpw'){mkAskKey();return}
+      if(e&&e.message==='needpw'){mkAskKey(null,null,mkConn(to));return}
       err.textContent=mkErr(e);
     });
   }});
@@ -12216,13 +12384,13 @@ function openCompose(did){
   showSheet(p,true);onSheetClose=flush;setTimeout(function(){ta.focus()},60);
 }
 function openThread(th,hq){
-  var m=S.mk,t=mkThreads().filter(function(x){return x.th===th})[0];
+  var t=mkThreads().filter(function(x){return x.th===th})[0];
   if(!t){openMk();return}
   var rid='r'+th,rd=mkDraftsAll()[rid];
   function flush(){clearTimeout(mkDrT);mkDraftSet(rid,th,'',ta.value)}
   var title=t.subj||mkSentence(t.letters[0].b)||M('noSubj');
   var p=mkShell(title,function(){flush();openMk(hq||'')},M('back'));
-  if(mkWho())p.appendChild(h('div',{class:'mkwith',text:M('with').replace('{n}',mkWho())}));
+  if(mkWho(t.cid))p.appendChild(h('div',{class:'mkwith',text:M('with').replace('{n}',mkWho(t.cid))}));
   var box=h('div',{class:'mkthread'});
   function mkAct(ic,lab,fn){return h('button',{class:'mkact1',type:'button',onclick:fn},[h('span',{class:'mkai',html:MK_ICO[ic]}),h('span',{text:lab})])}
   function doQuote(l){
@@ -12259,7 +12427,7 @@ function openThread(th,hq){
     busy=true;go.disabled=true;go.textContent=M('sending');
     mkSend(th,'',ta.value.trim(),pi.imgs.slice()).then(function(){clearTimeout(mkDrT);onSheetClose=null;mkDraftDel(rid);toast(M('letterSent'));openThread(th)},function(e){
       busy=false;go.disabled=false;go.textContent=M('send');
-      if(e&&e.message==='needpw'){mkAskKey();return}
+      if(e&&e.message==='needpw'){mkAskKey(null,null,mkConn(t.cid));return}
       err.textContent=mkErr(e);
     });
   }});
@@ -12284,7 +12452,7 @@ function openThread(th,hq){
   if(rd&&ta.value.trim()){openReply(true);setTimeout(function(){ta.blur()},80)}else openReply(false);
   showSheet(p,true);onSheetClose=flush;
   if(t.theirLast){S.mkRead[th]=t.theirLast;persist();mkBtnUpdate()}
-  if(S.mkModNow){S.mkMod=S.mkModNow;S.mkNew=false;persist()}
+  var c0=mkConn(t.cid);if(c0&&mkRTof(c0).modNow){c0.md=mkRTof(c0).modNow;c0.nw=false;persist()}
   var hf=hq?mkHl(box,hq):null;
   if(hf)setTimeout(function(){try{hf.scrollIntoView({block:'center'})}catch(e){}},90);
   else if(!open)setTimeout(function(){p.scrollTop=desc?0:p.scrollHeight},60);
@@ -12295,9 +12463,9 @@ function mkLockClean(o){return (o&&typeof o==='object'&&typeof o.s==='string'&&t
 function mkLockedOn(){return !!S.mkLock}
 function mkLocked(){return !!S.mkLock&&!MKU}
 /* ---- Mektuplar connection travels with the Drive sync (same Google account, other device). Newest change wins; with a password lock only the encrypted pack travels. ---- */
-function mkXfOut(){var m=mkSavedMk();return m?{mk:m,name:S.mkName||'',lock:S.mkLock||null}:null}
-function mkXfSigOf(m,n,l){return m?JSON.stringify([m.st,m.v,m.code,m.me,m.other,m.mine,m.theirs,m.salt,m.chk,m.k,m.tn,n||'',l?[l.s,l.i]:0]):''}
-function mkXfSig(){var o=mkXfOut();return o?mkXfSigOf(o.mk,o.name,o.lock):''}
+function mkXfOut(){var a=mkSavedXf();return a.length?{mks:a,name:S.mkName||'',lock:S.mkLock||null}:null}
+function mkXfSigOf(a,n,l){return a&&a.length?JSON.stringify([a.map(function(m){return [m.id,m.st,m.v,m.code,m.me,m.other,m.mine,m.theirs,m.salt,m.chk,m.k,m.tn,m.nm]}),n||'',l?[l.s,l.i]:0]):''}
+function mkXfSig(){var o=mkXfOut();return o?mkXfSigOf(o.mks,o.name,o.lock):''}
 function mkXfTouch(){
   var g=mkXfSig();
   if(S.mkSg===g)return;
@@ -12314,25 +12482,30 @@ function mkHideClean(o){
 }
 function mkXfRemote(j){
   if(!j||typeof j.mkAt!=='number')return null;
-  return {at:j.mkAt,mk:mkClean(j.mk),name:typeof j.mkName==='string'?j.mkName.slice(0,40):'',lock:mkLockClean(j.mkLock),hide:mkHideClean(j.mkHide)};
+  var list=Array.isArray(j.mks)?mkListClean(j.mks):(function(){var c=mkClean(j.mk);if(c)c.nm=typeof j.mkName==='string'?j.mkName.slice(0,40):'';return c?[c]:[]})();
+  return {at:j.mkAt,mks:list,name:typeof j.mkName==='string'?j.mkName.slice(0,40):'',lock:mkLockClean(j.mkLock),hide:mkHideClean(j.mkHide)};
 }
 function mkXfApply(rm){
   mkXfTouch();
   var r=rm.mkr,lAt=S.mkAt||0;
-  if(!r){if(S.mk||lAt>0||Object.keys(S.mkHide||{}).length){S.dirty=true;editSeq++}return false}
+  if(!r){if(mkConns().length||lAt>0||Object.keys(S.mkHide||{}).length){S.dirty=true;editSeq++}return false}
   var rh=r.hide||{},added=false,lacks=false;
   Object.keys(rh).forEach(function(k){if(!(S.mkHide||(S.mkHide={}))[k]){S.mkHide[k]=1;added=true}});
   Object.keys(S.mkHide||{}).forEach(function(k){if(!rh[k])lacks=true});
   if(lacks){S.dirty=true;editSeq++}
-  if(r.at>lAt||(lAt===0&&r.mk&&!S.mk)){
+  if(r.at>lAt||(lAt===0&&r.mks.length&&!mkConns().length)){
     S.mkAt=Math.max(r.at,lAt);
-    if(mkXfSigOf(r.mk,r.name,r.lock)===mkXfSig()){persist();if(added){render()}return false}
-    S.mk=r.mk;S.mkName=r.name;S.mkLock=r.mk?r.lock:null;S.mkRem='';S.mkRead={};S.mkNew=false;
-    if(r.mk)S.mailOn=true;
-    MKU=null;mkKey=null;mkData=null;mkCacheMod=0;mkUnreadN=-1;
+    if(mkXfSigOf(r.mks,r.name,r.lock)===mkXfSig()){persist();if(added){render()}return false}
+    var old={};mkConns().forEach(function(c){old[c.id]=c});
+    S.mks=r.mks.map(function(c){var o=old[c.id];if(o){c.md=o.md;c.nw=o.nw}return c});
+    S.mkName=r.name;S.mkLock=r.mks.length?r.lock:null;
+    if(!S.mks.length){S.mkRead={}}
+    if(S.mks.length)S.mailOn=true;
+    if(mkTabBad())S.mkTab='all';
+    MKU=null;mkRT={};
     S.mkSg=mkXfSig();persist();
     mkStart();render();
-    if(r.mk)setTimeout(function(){toast(M('xfDone'))},1200);
+    if(r.mks.length)setTimeout(function(){toast(M('xfDone'))},1200);
     return true;
   }
   if(lAt>r.at){S.dirty=true;editSeq++}
@@ -12341,10 +12514,9 @@ function mkXfApply(rm){
 }
 function mkXfPull(){
   toast(M('xfWait'));
-  syncNow(false).then(function(){setTimeout(function(){if(S.mk)openMkSet(false);else toast(M('xfNone'))},500)});
+  syncNow(false).then(function(){setTimeout(function(){if(mkConns().length)openMkSet(false);else toast(M('xfNone'))},500)});
 }
-function mkSavedMk(){var m=S.mk;if(m&&S.mkLock&&m.k){var c=Object.assign({},m);c.k='';return c}return m}
-function mkPlainPack(){return JSON.stringify({k:(S.mk&&S.mk.k)||'',r:S.mkRem||'',d:S.mkDraft||{}})}
+function mkPlainPack(){var ks={},rs={};mkConns().forEach(function(c){if(c.k)ks[c.id]=c.k;if(c.rem)rs[c.id]=c.rem});return JSON.stringify({ks:ks,rs:rs,d:S.mkDraft||{}})}
 function mkSeal(){
   var st=MKU;if(!st||!S.mkLock)return Promise.resolve();
   var pl=mkPlainPack();if(pl===st.plain)return st.p||Promise.resolve();
@@ -12367,10 +12539,13 @@ function mkUnlock(pw){
   var L=S.mkLock;
   return lkDerive(pw,b64d(L.s),L.i).then(function(key){return lkDecrypt(key,L.b).then(function(str){
     var o=JSON.parse(str),d=mkDraftClean(o.d),cur=mkDraftsAll();
-    if(S.mk&&typeof o.k==='string')S.mk.k=o.k.slice(0,64);
-    if(typeof o.r==='string'&&o.r)S.mkRem=o.r.slice(0,80);
+    var cs=mkConns();
+    if(o.ks&&typeof o.ks==='object'){cs.forEach(function(c){if(typeof o.ks[c.id]==='string')c.k=o.ks[c.id].slice(0,64)})}
+    else if(typeof o.k==='string'&&cs[0])cs[0].k=o.k.slice(0,64);
+    if(o.rs&&typeof o.rs==='object'){cs.forEach(function(c){if(typeof o.rs[c.id]==='string'&&o.rs[c.id])c.rem=o.rs[c.id].slice(0,100)})}
+    else if(typeof o.r==='string'&&o.r&&cs[0])cs[0].rem=o.r.slice(0,100);
     Object.keys(cur).forEach(function(k){d[k]=cur[k]});S.mkDraft=d;
-    mkKey=null;MKU={key:key,plain:''};MKU.plain=mkPlainPack();lkAct=lkMkSeen=Date.now();
+    mkRT={};MKU={key:key,plain:''};MKU.plain=mkPlainPack();lkAct=lkMkSeen=Date.now();
   })});
 }
 function mkLockNow(auto){
@@ -12379,7 +12554,7 @@ function mkLockNow(auto){
   if(wasMk)closeSheet();
   clearTimeout(mkDrT);
   return mkSeal().then(function(){
-    MKU=null;if(S.mk)S.mk.k='';S.mkRem='';S.mkDraft={};mkKey=null;mkData=null;persist();mkBtnUpdate();
+    MKU=null;mkConns().forEach(function(c){c.k='';c.rem=''});S.mkDraft={};mkRT={};persist();mkBtnUpdate();
     if(auto&&wasMk)toast(M('lockedToast'));
   });
 }
@@ -12435,7 +12610,7 @@ function openMkSet(f){
   if(f===true)mkSetFromMk=true;else if(f===false)mkSetFromMk=false;
   var p=mkShell(M('title'),mkSetFromMk?function(){openMk()}:openSettings,mkSetFromMk?M('inbox'):T.settings);p.classList.add('mknar');
   p.appendChild(h('p',{class:'snote mksoon',text:M('soonNote')}));
-  if(!S.mk)p.appendChild(h('p',{class:'snote',text:M('note0')}));
+  if(!mkConns().length)p.appendChild(h('p',{class:'snote',text:M('note0')}));
   p.appendChild(h('div',{class:'mkset'},mkSetNodes()));
   showSheet(p,true);
 }
@@ -12450,7 +12625,8 @@ setTimeout(mkStart,1200);
 function mkHashCheck(){
   var info=mkParseLink(location.hash);if(!info)return;
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-  if(S.mk){toast(M('linked'));return}
+  if(mkConns().some(function(c){return c.code===info.code})){toast(M('linkedSame'));return}
+  if(mkConns().length>=mkMax()){toast(M('maxPpl'));return}
   mkJoinWhenFree(info,0);
 }
 /* a first-time visitor sees the language and welcome cards first; the invite waits until they are done */
@@ -12568,7 +12744,7 @@ function pushNow(id,seq){
   var pl,body;
   return lkFlush().then(function(){
   pl={app:'defter',v:1,savedAt:Date.now(),decadeStart:S.decadeStart,pins:S.pins,nb:realNb(),projects:S.projects,items:realItems()};
-  mkXfTouch();var xo=mkXfOut();pl.mkHide=S.mkHide||{};pl.mk=xo?xo.mk:null;pl.mkName=xo?xo.name:'';pl.mkLock=xo?xo.lock:null;pl.mkAt=S.mkAt||0;
+  mkXfTouch();var xo=mkXfOut();pl.mkHide=S.mkHide||{};pl.mks=xo?xo.mks:[];pl.mk=xo?xo.mks[0]:null;pl.mkName=xo?xo.name:'';pl.mkLock=xo?xo.lock:null;pl.mkAt=S.mkAt||0;
   var snap=mkState(clean({items:pl.items})||[],cleanPins(pl.pins),cleanNb(pl.nb),cleanProjects(pl.projects),pl.decadeStart);
   var mk=S.encOn?encKeyGet().then(function(k){if(!k)throw new Error('needpw');return encPack(pl,k,dSalt,pl.savedAt)}):Promise.resolve(JSON.stringify(pl));
   return mk.then(function(b){body=b;return id?updateFile(id,body):createFile(body)}).then(function(){baseSet(snap)})}).then(function(){
@@ -13207,7 +13383,7 @@ tr:[
 ['Son güncellemeler',[
 ['Hatırlatıcı ve tekrar tek yerde','Görev kartının altındaki tek satır hatırlatıcıyı, tekrarı ve rutin durumunu gösterir; dokununca tek kart açılır: hatırlatıcı, “Her gün / hafta / ay / yıl”, saat ve “Rutinlerde göster” anahtarı. Alarm ve tekrar düğmeleri ile “Dönüştür” satırı kalktı; “Projeye dönüştürün” bağlantısı duruyor.'],
 ['Link arşivi üstte','Link arşivi artık “Tüm notlar” ve “Etiketsiz notlar”ın yanında, üçüncü kutu olarak en üstte durur; tek dokunuşla açılır. Birden fazla link arşiviniz varsa ilki üstte, diğerleri kategorilerin arasında kalır.'],
-['Proje kartı satırla aynı','Henüz bir güne konmamış proje kartında da “Hatırlatıcı veya tekrar” satırı var; seçince proje önce bugüne konur. Yanındaki “Nota çevirin” projeyi, adımları ve notuyla birlikte normal nota çevirir; not satırında da karşılığı “Projeye çevirin”. Çoğalt simgesi artık artı işaretli; çoğaltınca adımlar, not ve görseller de gelir. “Metin olarak kopyalayın” simgesi de sağ üste, Çoğalt’ın yanına geldi. Proje kartı da not kartıyla aynı düzende: üstte “Proje”, yanında projeler listesi, tarih (× ile kaldırılır) ve ilerleme; altında geniş başlık, kopyala ve çoğalt simgeleri. Projeler de artık çoğaltılabiliyor. Alt maddelerdeki tarihi kaldıran × işareti tarih kutusunun içine alındı. Kart başlığı biraz büyüdü ve solunda sekmenin renginde ince bir çizgi var (not mavi, proje turuncu). Projeler sayfasında bir projeyi basılı tutup sürüklerken altta yan yana “Arşivleyin” ve “Silin” alanları çıkıyor; silme “geri alın” ile döner. Zamansız notlarda bir kategoriyi silince artık ana sayfaya dönülür; link arşivi ekleme düğmesi ise isim sormadan arşivi hemen oluşturur (adı sonra değiştirilir). Zamansız notlarda kategori kutuları, not ve link satırları sürüklenirken artık Projeler sayfasındaki gibi kayarak yer açar (mavi çizgi yok). Uzun bir notu açmak ve kapatmak artık tek mantık: notun yazısına dokunmak da notu açar (ok yukarı döner), ok ise her zaman açıp kapatır; ara bir üçüncü hâl kalmadı. Tanıtım filmi artık seçtiğiniz dilde açılıyor: Türkçe seçiliyse Türkçe, İngilizce seçiliyse İngilizce anlatımlı film (yeni özellikleri de anlatıyor). Karşılama kartındaki film küçük bir önizleme olarak duruyor; oynat düğmesi filmi dikey, tam ekran bir pencerede açıyor. Hafta sayfasında gün şeridi artık sol boşluğu kullanıp tüm genişliğe yayılıyor; geçmiş günlerin satırları da daha ince: tarih küçüldü ve yan yana duruyor, böylece bugün ekranda daha yukarı çıkıyor; geçmiş günlerden kalan iş sayısı silik gösteriliyor (yalnızca hatırlatmak için, baskı yapmaz); hafta sayfasını sekmeden açtığınızda bugün ekranın aşağısında kalıyorsa sayfa bugüne doğru kayıyor. Link arşivinde kategori (grup) çiplerini ve kaynak sekmelerini yana kaydırırken kart artık bir sonraki kategoriye geçmiyor; yalnızca satır kayıyor, kartın başka yerinde yana kaydırmak eskisi gibi kategori değiştiriyor. Yeni: Ayarlar’da isteğe bağlı «Mektuplar» (varsayılan kapalı): iki kişi bir davet linkiyle, parolasız ve şifreli mektuplaşabilir; sunucu yok, mektuplar Google Drive’da durur. Mektup penceresi ortada açılır, yazdıklarınız gönderilene kadar taslak olarak saklanır, herkes kendi adını belirler ve karşıdaki bu adı görür. Mektuplar bölümü artık anahtarın hemen altında açılıyor ve “yakında” etiketi taşıyor. Mektuplar isteğe bağlı bir parolayla kilitlenebiliyor (Günlük gibi); anahtarı açınca bilgi metni ve düğmeler tek bir Mektuplar penceresinde çıkıyor; pencereye anahtarın yanındaki küçük çarktan da girilir. Mektup yazıları küçüldü, okuması rahatladı. Mektupta cevap artık e-posta gibi: “Cevapla”ya basınca geniş, kendiliğinden büyüyen bir yazma alanı açılıyor; yeni mektup alanı da büyüdü. Mektuplar listesi artık Zamansız Notlar gibi üç görünümlü (tek satır, iki satır, kartlar); Yeni mektup düğmesi üstte, taslaklar ayrı grup yerine ilgili mektubun yanında işaretleniyor, cevap düğmesi sağda ve hep görünür, gelen görseller küçük önizleme. Mektuplar penceresi büyüdü, tarih satırın sağına alındı. Hatırlatıcı da artık üst bara ya da panele konabiliyor; simgelerden biri (yalnızca biri) yüzen simge olarak seçilebiliyor. Üst barda bir panel simgesi geldi; dokununca seçtiğiniz simgeler tarihin üstüne doğru küçük bir şerit olarak açılır (simgenin yeri sol ya da sağ seçilebilir). Şeritte panel simgesi de içeride kalır, en sonda panel ayarlarına giden bir çark bulunur; bilgisayarda fare simgenin üstüne gelince şerit kendiliğinden açılır; panel simgesi isterseniz yüzen simge de olabilir (tek yüzen panelde her şeyi toplayabilirsiniz); yüzen simgeye dokununca açılır, sürüklemek için parmağınızı bir an basılı tutmanız yeterli; panel simgesi artık Yarın Defteri simgesidir (renksiz), bildirim olunca içindeki güneş turuncuya döner; bildirimler içeriğin üstüne binen büyük kutu yerine alt çubuğun hemen üstünde ince bir satır olarak çıkar, eşitleme durumu ise Eşitle simgesinde (dönen ok, tik, uyarı) görünür; panel ayarlarında üst barın sol ve sağı yan yana gösterilir, simgeler tutup sürüklenerek sıralanır ve taşınır (tek simge sağa ya da sola alınabilir, panel simgesi de dahil); bildirimler şeritte de görünür (mektupta beyaz, hatırlatıcıda mavi nokta). Ayarlar’daki “Yan panel” düğmesinin yanındaki çarktan Mektuplar, Günlük, Zamansız Notlar, Arama, Eşitle ve Ayarlar düğmelerinin üst barda, panelde ya da hiçbir yerde olmasını seçebilirsiniz. Mektuplarda Kopyala, Alıntıla ve Sil düğmeleri ile görsel ekleme (en fazla 4 görsel, küçültülerek gönderilir) geldi; liste önizleme üstte, tarih altta, okunmamışın yanında dik çizgi, Yenile bir ikon oldu. Mektuplar yalnızca sizden silinebiliyor (karşı taraf görmeye devam eder). Geri tuşu artık Mektuplar içinde bir adım geri gidiyor. Senkronla bağlantı gelmediyse Mektuplar penceresinde “Senkrondan al” düğmesi var. Mektuplar artık e-posta gibi: yazıştığınız kişi en üstte, mektuplar sola dayalı alt alta, taslak notu daha küçük. Ayarlardaki yazılar biraz küçüldü, kapalı uygulama kilidi artık mavi değil. Drive senkronu açıksa Mektuplar bağlantısı telefonunuza kendiliğinden gelir (şifre kilidi varsa yalnızca şifreli hâliyle). Rafine mod anahtarı ayarlardan kaldırıldı. Zamansız Notlar’da tüm link arşivleri artık tek yerde: ana görünümde yalnızca bir “Link arşivi” kutusu durur; içine girince üstte arşivlerinizin sekmeleri çıkar, yanındaki + ile yenisini eklersiniz (birden fazlaysa kutuda toplam link sayısı görünür). Yeni başlayanlar için ilk açılışta örnek içerikler gelir: gün sayfasında yönlendirici satırlar, “Dünyayı ele geçirin” adlı şakalı bir proje, Zamansız Notlar’da birkaç not ve yüzen simgeyi tanıtan satırlar; Ayarlar › Hakkında’daki düğmeyle ekleyip silebilirsiniz. Yeni kullanıcılarda üst bar da farklı başlar: solda yüzen Yarın Defteri simgesi, yanında Günlük, sağda Ayarlar (mevcut düzeniniz değişmez). Yüzen panel simgesi artık açılınca da yuvarlak kalır; diğer simgeler hemen yanında bir şerit olarak açılır. Bekleyen senkron noktası artık Ayarlar simgesinde değil, senkron ikonunun ya da paneldeki güneşin üzerinde görünür. Okunmamış mektupların zarf simgesi turuncudur. Mektuplarda ikinci görünüm artık satırları iki sütun halinde, daha sıkı gösterir. Mektuplar indirilebilir: ayarlardan tüm yazışmayı, bir yazışmanın içinden de yalnızca o konuyu tek sayfa olarak kaydedebilirsiniz. Bir mektuba en fazla 3 görsel eklenir. Mektuplar ayarları gruplandı (kişi, ad ve kilit durumu üstte). Mektuplar listesinde arama ve eskiden yeniye / yeniden eskiye sıralama var; yazışmanın içinde de sıralama ve yazı boyutu düğmeleri bulunur. Parola kilidi artık “bu cihazda hatırla” ile açılmış bağlantılarda da kullanılabilir. Ad ve parola işlemleri ayar kutusunda kendi satırlarında; Mektuplar sayfasının köşesindeki dişliden de ayarlara ulaşılır. Yuvarlak panel simgesinde bildirim varken halka da turuncu olur. Parola kilidi artık Mektuplar sayfasının üstündeki kilit düğmesinden yönetilir (günlükteki gibi); Mektuplar ayarları ve parola panelleri daha dardır. Parolalı Günlük ve Mektuplar, açık değilken 3 dakika sonra kendiliğinden kilitlenir (açıkken 5 dakika dokunulmazsa yine kilitlenir). İlk kullanımda bir kez parola koyma önerisi gösterilir. Mektuplardaki kilit menüsü Günlük’tekiyle aynı görünür ve aynı sıradadır.'],
+['Proje kartı satırla aynı','Henüz bir güne konmamış proje kartında da “Hatırlatıcı veya tekrar” satırı var; seçince proje önce bugüne konur. Yanındaki “Nota çevirin” projeyi, adımları ve notuyla birlikte normal nota çevirir; not satırında da karşılığı “Projeye çevirin”. Çoğalt simgesi artık artı işaretli; çoğaltınca adımlar, not ve görseller de gelir. “Metin olarak kopyalayın” simgesi de sağ üste, Çoğalt’ın yanına geldi. Proje kartı da not kartıyla aynı düzende: üstte “Proje”, yanında projeler listesi, tarih (× ile kaldırılır) ve ilerleme; altında geniş başlık, kopyala ve çoğalt simgeleri. Projeler de artık çoğaltılabiliyor. Alt maddelerdeki tarihi kaldıran × işareti tarih kutusunun içine alındı. Kart başlığı biraz büyüdü ve solunda sekmenin renginde ince bir çizgi var (not mavi, proje turuncu). Projeler sayfasında bir projeyi basılı tutup sürüklerken altta yan yana “Arşivleyin” ve “Silin” alanları çıkıyor; silme “geri alın” ile döner. Zamansız notlarda bir kategoriyi silince artık ana sayfaya dönülür; link arşivi ekleme düğmesi ise isim sormadan arşivi hemen oluşturur (adı sonra değiştirilir). Zamansız notlarda kategori kutuları, not ve link satırları sürüklenirken artık Projeler sayfasındaki gibi kayarak yer açar (mavi çizgi yok). Uzun bir notu açmak ve kapatmak artık tek mantık: notun yazısına dokunmak da notu açar (ok yukarı döner), ok ise her zaman açıp kapatır; ara bir üçüncü hâl kalmadı. Tanıtım filmi artık seçtiğiniz dilde açılıyor: Türkçe seçiliyse Türkçe, İngilizce seçiliyse İngilizce anlatımlı film (yeni özellikleri de anlatıyor). Karşılama kartındaki film küçük bir önizleme olarak duruyor; oynat düğmesi filmi dikey, tam ekran bir pencerede açıyor. Hafta sayfasında gün şeridi artık sol boşluğu kullanıp tüm genişliğe yayılıyor; geçmiş günlerin satırları da daha ince: tarih küçüldü ve yan yana duruyor, böylece bugün ekranda daha yukarı çıkıyor; geçmiş günlerden kalan iş sayısı silik gösteriliyor (yalnızca hatırlatmak için, baskı yapmaz); hafta sayfasını sekmeden açtığınızda bugün ekranın aşağısında kalıyorsa sayfa bugüne doğru kayıyor. Link arşivinde kategori (grup) çiplerini ve kaynak sekmelerini yana kaydırırken kart artık bir sonraki kategoriye geçmiyor; yalnızca satır kayıyor, kartın başka yerinde yana kaydırmak eskisi gibi kategori değiştiriyor. Yeni: Ayarlar’da isteğe bağlı «Mektuplar» (varsayılan kapalı): iki kişi bir davet linkiyle, parolasız ve şifreli mektuplaşabilir; sunucu yok, mektuplar Google Drive’da durur. Mektup penceresi ortada açılır, yazdıklarınız gönderilene kadar taslak olarak saklanır, herkes kendi adını belirler ve karşıdaki bu adı görür. Mektuplar bölümü artık anahtarın hemen altında açılıyor ve “yakında” etiketi taşıyor. Mektuplar isteğe bağlı bir parolayla kilitlenebiliyor (Günlük gibi); anahtarı açınca bilgi metni ve düğmeler tek bir Mektuplar penceresinde çıkıyor; pencereye anahtarın yanındaki küçük çarktan da girilir. Mektup yazıları küçüldü, okuması rahatladı. Mektupta cevap artık e-posta gibi: “Cevapla”ya basınca geniş, kendiliğinden büyüyen bir yazma alanı açılıyor; yeni mektup alanı da büyüdü. Mektuplar listesi artık Zamansız Notlar gibi üç görünümlü (tek satır, iki satır, kartlar); Yeni mektup düğmesi üstte, taslaklar ayrı grup yerine ilgili mektubun yanında işaretleniyor, cevap düğmesi sağda ve hep görünür, gelen görseller küçük önizleme. Mektuplar penceresi büyüdü, tarih satırın sağına alındı. Hatırlatıcı da artık üst bara ya da panele konabiliyor; simgelerden biri (yalnızca biri) yüzen simge olarak seçilebiliyor. Üst barda bir panel simgesi geldi; dokununca seçtiğiniz simgeler tarihin üstüne doğru küçük bir şerit olarak açılır (simgenin yeri sol ya da sağ seçilebilir). Şeritte panel simgesi de içeride kalır, en sonda panel ayarlarına giden bir çark bulunur; bilgisayarda fare simgenin üstüne gelince şerit kendiliğinden açılır; panel simgesi isterseniz yüzen simge de olabilir (tek yüzen panelde her şeyi toplayabilirsiniz); yüzen simgeye dokununca açılır, sürüklemek için parmağınızı bir an basılı tutmanız yeterli; panel simgesi artık Yarın Defteri simgesidir (renksiz), bildirim olunca içindeki güneş turuncuya döner; bildirimler içeriğin üstüne binen büyük kutu yerine alt çubuğun hemen üstünde ince bir satır olarak çıkar, eşitleme durumu ise Eşitle simgesinde (dönen ok, tik, uyarı) görünür; panel ayarlarında üst barın sol ve sağı yan yana gösterilir, simgeler tutup sürüklenerek sıralanır ve taşınır (tek simge sağa ya da sola alınabilir, panel simgesi de dahil); bildirimler şeritte de görünür (mektupta beyaz, hatırlatıcıda mavi nokta). Ayarlar’daki “Yan panel” düğmesinin yanındaki çarktan Mektuplar, Günlük, Zamansız Notlar, Arama, Eşitle ve Ayarlar düğmelerinin üst barda, panelde ya da hiçbir yerde olmasını seçebilirsiniz. Mektuplarda Kopyala, Alıntıla ve Sil düğmeleri ile görsel ekleme (en fazla 4 görsel, küçültülerek gönderilir) geldi; liste önizleme üstte, tarih altta, okunmamışın yanında dik çizgi, Yenile bir ikon oldu. Mektuplar yalnızca sizden silinebiliyor (karşı taraf görmeye devam eder). Geri tuşu artık Mektuplar içinde bir adım geri gidiyor. Senkronla bağlantı gelmediyse Mektuplar penceresinde “Senkrondan al” düğmesi var. Mektuplar artık e-posta gibi: yazıştığınız kişi en üstte, mektuplar sola dayalı alt alta, taslak notu daha küçük. Ayarlardaki yazılar biraz küçüldü, kapalı uygulama kilidi artık mavi değil. Drive senkronu açıksa Mektuplar bağlantısı telefonunuza kendiliğinden gelir (şifre kilidi varsa yalnızca şifreli hâliyle). Rafine mod anahtarı ayarlardan kaldırıldı. Zamansız Notlar’da tüm link arşivleri artık tek yerde: ana görünümde yalnızca bir “Link arşivi” kutusu durur; içine girince üstte arşivlerinizin sekmeleri çıkar, yanındaki + ile yenisini eklersiniz (birden fazlaysa kutuda toplam link sayısı görünür). Yeni başlayanlar için ilk açılışta örnek içerikler gelir: gün sayfasında yönlendirici satırlar, “Dünyayı ele geçirin” adlı şakalı bir proje, Zamansız Notlar’da birkaç not ve yüzen simgeyi tanıtan satırlar; Ayarlar › Hakkında’daki düğmeyle ekleyip silebilirsiniz. Yeni kullanıcılarda üst bar da farklı başlar: solda yüzen Yarın Defteri simgesi, yanında Günlük, sağda Ayarlar (mevcut düzeniniz değişmez). Yüzen panel simgesi artık açılınca da yuvarlak kalır; diğer simgeler hemen yanında bir şerit olarak açılır. Bekleyen senkron noktası artık Ayarlar simgesinde değil, senkron ikonunun ya da paneldeki güneşin üzerinde görünür. Okunmamış mektupların zarf simgesi turuncudur. Mektuplarda ikinci görünüm artık satırları iki sütun halinde, daha sıkı gösterir. Mektuplar indirilebilir: ayarlardan tüm yazışmayı, bir yazışmanın içinden de yalnızca o konuyu tek sayfa olarak kaydedebilirsiniz. Bir mektuba en fazla 3 görsel eklenir. Mektuplar ayarları gruplandı (kişi, ad ve kilit durumu üstte). Mektuplar listesinde arama ve eskiden yeniye / yeniden eskiye sıralama var; yazışmanın içinde de sıralama ve yazı boyutu düğmeleri bulunur. Parola kilidi artık “bu cihazda hatırla” ile açılmış bağlantılarda da kullanılabilir. Ad ve parola işlemleri ayar kutusunda kendi satırlarında; Mektuplar sayfasının köşesindeki dişliden de ayarlara ulaşılır. Yuvarlak panel simgesinde bildirim varken halka da turuncu olur. Parola kilidi artık Mektuplar sayfasının üstündeki kilit düğmesinden yönetilir (günlükteki gibi); Mektuplar ayarları ve parola panelleri daha dardır. Parolalı Günlük ve Mektuplar, açık değilken 3 dakika sonra kendiliğinden kilitlenir (açıkken 5 dakika dokunulmazsa yine kilitlenir). İlk kullanımda bir kez parola koyma önerisi gösterilir. Mektuplardaki kilit menüsü Günlük’tekiyle aynı görünür ve aynı sıradadır. Mektuplar artık en fazla 5 kişiyle ayrı ayrı yazışmanıza izin verir: her kişi ayrı bir bağlantıdır, grup yazışması yoktur. Mektuplar sayfasının üstünde Hepsi ve kişi sekmeleri çıkar; okunmamış mektubu olan kişinin yanında turuncu nokta görünür. Yeni mektupta Kime’yi siz seçersiniz; ayarlarda her kişinin adı, indirme ve kaldırma düğmeleri ayrıdır. Arka planda dosyalar yalnızca değiştiyse indirilir. Mevcut bağlantınız birinci kişi olarak aynen devam eder.'],
 ['Üst zaman çubuğu','Gün, hafta ve ay sayfalarının en üstündeki ince çubuk, o günün, haftanın ya da ayın ne kadarının geçtiğini gösterir; gün 24, hafta 7, ay 30 dilime bölünmüştür. Yalnızca bugünü, bu haftayı ve bu ayı gösterirken görünür. Ayarlar’daki “Üst zaman çubuğu” ile kapatabilirsiniz.'],
 ['Rutinler','Her gün tekrarlayan işleriniz günün sayfasının en üstünde tek bir şeritte toplanır: yalnızca ikon ve yan yana kayan rutinler; kutucuğu işaretlemek tamamladığınız anlamına gelir; tamamlanan rutin yerinde yalnızca onay kutusuna küçülür. İkona ya da bir rutinin adına dokununca Rutinler kartı açılır: adına dokunup doğrudan düzenler, tutamaçtan sürükleyip sıralar, üç noktayla ayrıntıya geçersiniz. Sıra tüm günlere yansır. Ayarlar’daki “Rutinleri göster” anahtarıyla şeridi gizleyebilirsiniz.'],
 ['Satırı rutine taşıyın','Gün sayfasındaki bir satırı, “bu hafta içinde” ya da “bu ay içinde” bölümündeki bir satırı ya da bir proje satırını onay kutusundan tutup (telefonda kısa basılı tutarak) şeride sürükleyin: günlük rutin olur ve bıraktığınız yere girer; görev kartındaki “Rutinlerde göster” anahtarıyla da olur. Proje satırı rutin olunca projeye bağlı kalır, turuncu görünür, Projeler’de durur ve dokununca projenin kendi kartı açılır. Bir rutini şeridin dışına sürüklerseniz rutinlikten çıkar, tekrarı durur ve bıraktığınız yere normal satır olarak taşınır; yeniden rutine bırakırsanız tekrarı geri gelir; “geri alın” ile eski yerine döner.'],
@@ -13260,7 +13436,7 @@ en:[
 ['Latest updates',[
 ['Reminder and repeat in one place','The single line under a task’s card shows its reminder, repeat and routine status; tap it for one card: reminder, “Every day / week / month / year”, a time and the “Show in routines” switch. The alarm and repeat buttons and the “Convert” row are gone; the “Turn into a project” link stays.'],
 ['Link archive on top','The link archive now sits right next to “All notes” and “Untagged notes” as a third box at the very top; one tap opens it. If you have more than one, the first goes on top and the others stay among your categories.'],
-['Project card like a line','A project that is not on a day yet now has the “Reminder or repeat” row too; picking one puts it on today first. “Make it a note” next to it turns the project, with its steps and note, into a regular note; on a note the counterpart is “Make it a project”. The duplicate icon now has a plus; duplicating also brings steps, note and images. “Copy as text” moved to the top right, next to Duplicate. The project card now has the same layout as a note: “Project”, the projects list, the date (removed with ×) and progress on top; a wide title below with the copy and duplicate icons. Projects can now be duplicated too. The × that clears a step’s date now sits inside the date pill. The card title is a bit larger with a thin line in the tab’s colour on its left (blue for notes, orange for projects). On the Projects page, dragging a project shows “Archive” and “Delete” areas side by side at the bottom; Undo brings a deleted project back. In Timeless Notes, deleting a category now returns to the main page, and the add-link-archive button creates the archive right away without asking for a name (rename it afterwards). In Timeless Notes, category tiles, note rows and link rows now slide aside to make room while you drag, like on the Projects page (no more blue line). Opening and closing a long note is now just two states: tapping the note text opens it (the arrow flips up) and the arrow always opens or closes it; the in-between third state is gone. The intro film now plays in the language you picked: Turkish narration for Turkish, English narration for English (it also covers the newer features). On the welcome card the film is now a small preview; the play button opens it in a tall full-screen viewer. On the week page the day strip now spreads across the full width, using the old left gutter, and past-day rows are slimmer: the date is smaller and sits on one line, so today comes up higher on the screen; the count of tasks left over from past days is shown faded (a quiet reminder, no pressure); and opening the week page from the tab scrolls toward today when today would sit low on the screen. In the link archive, swiping the group chips or the source tabs sideways no longer jumps the card to the next category; only the row scrolls, while swiping elsewhere on the card still switches category. New: optional “Letters” in Settings (off by default): two people can exchange encrypted letters through an invite link, with no password; no server, the letters live in Google Drive. The letters window opens in the middle, what you write is kept as a draft until you send it, and everyone sets their own name, which the other person sees. The Letters section now opens right under its switch and carries a “soon” tag. Letters can be locked with an optional password (like the Journal); turning the switch on opens one Letters window with the explanation and the buttons; the small gear next to the switch opens it too. Letter text is now smaller and easier to read. Replying works like e-mail: “Reply” opens a large writing area that grows as you type, and the new-letter area is bigger too. Letters now come in three views like Pinned notes (one line, two lines, cards); New letter sits on top, drafts are marked on their own letter instead of a separate group, the send button is on the right and always visible, and received images are small previews. The Letters window is bigger and the date sits at the right end of each row. Reminders can now go in the top bar or the panel, and one icon (only one) can be chosen as the floating icon. The top bar has a new panel icon; tapping it opens the icons you chose as a small strip over the date (the icon can sit on the left or right). The panel icon stays inside the open strip, a cog at the end leads to the panel settings, on a computer the strip opens when the mouse rests on the icon, the panel icon can also be the floating icon (gather everything in one floating panel), tap the floating icon to open it and hold it a moment to drag it, the panel icon is now the Yarın Defteri mark (plain), its sun turns orange when something is waiting, messages appear as a slim line right above the bottom bar instead of a big box over your writing, and sync status shows on the Sync icon (spinning arrow, check, warning), the panel settings show the left and right of the top bar side by side and icons are reordered and moved by dragging (a single icon can go to either place, the panel icon included), and notifications show there too (white dot for letters, blue for reminders). In Settings, the gear next to “Side panel” lets you choose whether Letters, Journal, Pinned notes, Search, Sync and Settings sit in the top bar, in the panel or nowhere. Letters now have Copy, Quote and Delete buttons and image attachments (up to 4, downsized); the list shows the preview above the date, unread letters get a vertical line, and Refresh is an icon. Letters can be deleted only for you (the other person still sees them). The back button now goes one step back inside Letters. If the connection did not arrive by sync, the Letters window has a “Get from sync” button. Letters now look like e-mail: the person you write with is shown at the top, letters are left-aligned one under another, and the draft note is smaller. Settings text is slightly smaller and a switched-off app lock is no longer blue. With Drive sync on, the Letters connection reaches your phone by itself (only in encrypted form when a password lock is set). The Refined mode switch was removed from Settings. All link archives in Timeless Notes now live in one place: the main view shows a single “Link archive” box; inside it your archives appear as tabs at the top, and the + beside them adds a new one (with several, the box shows the total number of links). New people now get example content on first open: guiding lines on the day page, a playful project called “Take over the world”, a few notes in Timeless Notes and lines that introduce the floating icon; you can add or remove them with the button in Settings › About. The top bar also starts differently for new people: the floating Yarın Defteri icon on the left, Journal next to it, Settings on the right (an existing layout does not change). The floating panel icon now stays round when opened; the other icons open as a strip right beside it. The pending-sync dot no longer sits on the Settings icon: it shows on the sync icon, or on the panel sun. The envelope of an unread letter is orange. The second view in Letters now shows the rows in two compact columns. Letters can be downloaded: the whole conversation from the settings, or just one thread from inside it, as a single page. A letter takes at most 3 images. The Letters settings are now grouped (person, name and lock status on top). The list has search and oldest-first / newest-first sorting; inside a thread there are sorting and text-size buttons too. The password lock now also works for connections opened with “remember on this device”. Name and password actions sit on their own rows in the settings box; the cog in the corner of the Letters page opens the settings too. When there is a notification, the ring around the round panel icon turns orange as well. The password lock is now managed from the lock button at the top of the Letters page (like the Journal); the Letters settings and password panels are narrower. A password-locked Journal and Letters lock by themselves 3 minutes after being closed (and still after 5 minutes without use while open). A one-time offer to set a password is shown on first use. The lock menu in Letters looks and is ordered like the one in the Journal.'],
+['Project card like a line','A project that is not on a day yet now has the “Reminder or repeat” row too; picking one puts it on today first. “Make it a note” next to it turns the project, with its steps and note, into a regular note; on a note the counterpart is “Make it a project”. The duplicate icon now has a plus; duplicating also brings steps, note and images. “Copy as text” moved to the top right, next to Duplicate. The project card now has the same layout as a note: “Project”, the projects list, the date (removed with ×) and progress on top; a wide title below with the copy and duplicate icons. Projects can now be duplicated too. The × that clears a step’s date now sits inside the date pill. The card title is a bit larger with a thin line in the tab’s colour on its left (blue for notes, orange for projects). On the Projects page, dragging a project shows “Archive” and “Delete” areas side by side at the bottom; Undo brings a deleted project back. In Timeless Notes, deleting a category now returns to the main page, and the add-link-archive button creates the archive right away without asking for a name (rename it afterwards). In Timeless Notes, category tiles, note rows and link rows now slide aside to make room while you drag, like on the Projects page (no more blue line). Opening and closing a long note is now just two states: tapping the note text opens it (the arrow flips up) and the arrow always opens or closes it; the in-between third state is gone. The intro film now plays in the language you picked: Turkish narration for Turkish, English narration for English (it also covers the newer features). On the welcome card the film is now a small preview; the play button opens it in a tall full-screen viewer. On the week page the day strip now spreads across the full width, using the old left gutter, and past-day rows are slimmer: the date is smaller and sits on one line, so today comes up higher on the screen; the count of tasks left over from past days is shown faded (a quiet reminder, no pressure); and opening the week page from the tab scrolls toward today when today would sit low on the screen. In the link archive, swiping the group chips or the source tabs sideways no longer jumps the card to the next category; only the row scrolls, while swiping elsewhere on the card still switches category. New: optional “Letters” in Settings (off by default): two people can exchange encrypted letters through an invite link, with no password; no server, the letters live in Google Drive. The letters window opens in the middle, what you write is kept as a draft until you send it, and everyone sets their own name, which the other person sees. The Letters section now opens right under its switch and carries a “soon” tag. Letters can be locked with an optional password (like the Journal); turning the switch on opens one Letters window with the explanation and the buttons; the small gear next to the switch opens it too. Letter text is now smaller and easier to read. Replying works like e-mail: “Reply” opens a large writing area that grows as you type, and the new-letter area is bigger too. Letters now come in three views like Pinned notes (one line, two lines, cards); New letter sits on top, drafts are marked on their own letter instead of a separate group, the send button is on the right and always visible, and received images are small previews. The Letters window is bigger and the date sits at the right end of each row. Reminders can now go in the top bar or the panel, and one icon (only one) can be chosen as the floating icon. The top bar has a new panel icon; tapping it opens the icons you chose as a small strip over the date (the icon can sit on the left or right). The panel icon stays inside the open strip, a cog at the end leads to the panel settings, on a computer the strip opens when the mouse rests on the icon, the panel icon can also be the floating icon (gather everything in one floating panel), tap the floating icon to open it and hold it a moment to drag it, the panel icon is now the Yarın Defteri mark (plain), its sun turns orange when something is waiting, messages appear as a slim line right above the bottom bar instead of a big box over your writing, and sync status shows on the Sync icon (spinning arrow, check, warning), the panel settings show the left and right of the top bar side by side and icons are reordered and moved by dragging (a single icon can go to either place, the panel icon included), and notifications show there too (white dot for letters, blue for reminders). In Settings, the gear next to “Side panel” lets you choose whether Letters, Journal, Pinned notes, Search, Sync and Settings sit in the top bar, in the panel or nowhere. Letters now have Copy, Quote and Delete buttons and image attachments (up to 4, downsized); the list shows the preview above the date, unread letters get a vertical line, and Refresh is an icon. Letters can be deleted only for you (the other person still sees them). The back button now goes one step back inside Letters. If the connection did not arrive by sync, the Letters window has a “Get from sync” button. Letters now look like e-mail: the person you write with is shown at the top, letters are left-aligned one under another, and the draft note is smaller. Settings text is slightly smaller and a switched-off app lock is no longer blue. With Drive sync on, the Letters connection reaches your phone by itself (only in encrypted form when a password lock is set). The Refined mode switch was removed from Settings. All link archives in Timeless Notes now live in one place: the main view shows a single “Link archive” box; inside it your archives appear as tabs at the top, and the + beside them adds a new one (with several, the box shows the total number of links). New people now get example content on first open: guiding lines on the day page, a playful project called “Take over the world”, a few notes in Timeless Notes and lines that introduce the floating icon; you can add or remove them with the button in Settings › About. The top bar also starts differently for new people: the floating Yarın Defteri icon on the left, Journal next to it, Settings on the right (an existing layout does not change). The floating panel icon now stays round when opened; the other icons open as a strip right beside it. The pending-sync dot no longer sits on the Settings icon: it shows on the sync icon, or on the panel sun. The envelope of an unread letter is orange. The second view in Letters now shows the rows in two compact columns. Letters can be downloaded: the whole conversation from the settings, or just one thread from inside it, as a single page. A letter takes at most 3 images. The Letters settings are now grouped (person, name and lock status on top). The list has search and oldest-first / newest-first sorting; inside a thread there are sorting and text-size buttons too. The password lock now also works for connections opened with “remember on this device”. Name and password actions sit on their own rows in the settings box; the cog in the corner of the Letters page opens the settings too. When there is a notification, the ring around the round panel icon turns orange as well. The password lock is now managed from the lock button at the top of the Letters page (like the Journal); the Letters settings and password panels are narrower. A password-locked Journal and Letters lock by themselves 3 minutes after being closed (and still after 5 minutes without use while open). A one-time offer to set a password is shown on first use. The lock menu in Letters looks and is ordered like the one in the Journal. Letters now lets you write privately with up to 5 people: each person is a separate connection and there are no group chats. The Letters page gets an All tab and one tab per person, with an orange dot where a letter is unread. For a new letter you choose who it goes to, and in Settings each person has their own name, download and remove buttons. In the background, files are downloaded only when they have changed. Your existing connection simply continues as the first person.'],
 ['Top time bar','The thin bar at the very top of the day, week and month pages shows how much of that day, week or month has passed; the day is split into 24 segments, the week into 7, the month into 30. It only shows while you are looking at today, this week or this month. You can turn it off with “Top time bar” in Settings.'],
 ['Routines','Tasks you repeat every day are gathered in a single strip at the very top of the day page: just an icon and the routines side by side, scrolling sideways; ticking a box marks it done, and a finished routine shrinks to just its checkbox in place. Tap the icon or a routine’s name to open the Routines card: tap a name to edit it right there, drag the handle to reorder, use the three dots for details. The order carries over to every day. The “Show routines” switch in Settings hides the strip.'],
 ['Move a line into routines','Hold a line from the day page, from the “this week” or “this month” section, or a project line by its checkbox (a short press-and-hold on a phone) and drag it onto the strip: it becomes a daily routine, placed where you drop it; the “Show in routines” switch on the task’s card does the same. A project line stays linked to its project when it becomes a routine: it shows in orange, stays in Projects, and tapping it opens the project’s own card. Drag a routine out of the strip and it stops being a routine, its repeat pauses, and it lands where you drop it as an ordinary line; drop it back into routines and the repeat returns; “undo” brings it back.'],
@@ -15346,6 +15522,11 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
   sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
   vars();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
