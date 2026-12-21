@@ -11644,7 +11644,7 @@ function mkDraftList(){
   return Object.keys(d).filter(function(k){return !d[k].th||ths[d[k].th]}).sort(function(a,b){return d[b].t-d[a].t}).map(function(k){return {id:k,d:d[k]}});
 }
 function mkMark(mode,why){
-  return mode==='one'?h('span',{class:'mkdft dot',title:why,'aria-label':why}):h('span',{class:'mkdft pen',title:why,'aria-label':why,html:MK_ICO.pen});
+  return h('span',{class:'mkdft pen',title:why,'aria-label':why,html:MK_ICO.pen});
 }
 function mkItemEl(it,mode,open,draw){
   var isD=it.k==='d',t=it.t,x=it.x,title,pre,dateTxt,unread=false,count=0,hasDr=false;
@@ -14854,6 +14854,11 @@ if(SYNC_OK&&S.syncOn)setTimeout(function(){syncNow(true,true)},600);
   sheet.addEventListener('input',function(e){if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))keepSoon()});
   vars();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
