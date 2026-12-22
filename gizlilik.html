@@ -26,13 +26,14 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 <div class="nav"><a href="./">← Yarın Defteri</a><a href="#tr">Türkçe</a><a href="#en">English</a></div>
 <section id="tr" lang="tr">
 <h1>Gizlilik Politikası</h1>
-<p class="sub">Son güncelleme: 20 Aralık 2026</p>
+<p class="sub">Son güncelleme: 22 Aralık 2026</p>
 <h2>Kısaca</h2>
 <p>Yarın Defteri, notlarınızı ve planlarınızı <strong>yalnızca kendi cihazınızda</strong> saklayan bir planlama defteridir. Bir hesap açmazsınız, bize ait bir sunucu yoktur ve verileriniz bize ulaşmaz.</p>
 <h2>Cihazınızda saklanan veriler</h2>
 <p>Yazdığınız notlar, görevler, projeler, günlük kayıtları ve eklediğiniz görseller tarayıcınızın yerel depolamasında (localStorage ve IndexedDB) tutulur. Tarayıcı verilerini silerseniz bunlar da silinir. Ayarlardan yedek dosyası alabilir ve isterseniz bu dosyayı parolayla şifreleyebilirsiniz.</p>
 <h2>İsteğe bağlı Google Drive eşitlemesi</h2>
 <p>Eşitlemeyi siz açarsanız uygulama Google ile oturum açmanızı ister ve yalnızca <code>drive.appdata</code> iznini kullanır. Bu izin, uygulamanın Drive hesabınızda <em>yalnızca bu uygulamaya ait gizli bir klasöre</em> (<code>yarin-defteri.json</code>) yazıp okumasını sağlar. Diğer Drive dosyalarınızı göremez. İsterseniz bu dosyayı parolayla şifreleyebilirsiniz; bu durumda Google dahil kimse içeriğini okuyamaz. Eşitlemeyi istediğiniz an kapatabilir, ayrıca Google Hesabınızın "Üçüncü taraf erişimi" bölümünden izni kaldırabilirsiniz.</p>
+<p>Mektuplar özelliğini de kullanıyorsanız, Mektuplarınızın bağlantı bilgileri (iki dosyanın kimliği, karşı tarafın Google e-posta adresi ve onları çözen anahtar) diğer cihazlarınız açabilsin diye aynı gizli eşitleme dosyasının içinde taşınır. Mektuplar için parola kilidi koyduysanız anahtarın yalnızca şifreli hâli saklanır; kilit yoksa anahtar bu dosyada durur (eşitleme dosyasını parolayla şifrelediyseniz o da şifreli olur).</p>
 <p>Yarın Defteri'nin Google API'lerinden aldığı bilgileri kullanması ve başkalarına aktarması, Sınırlı Kullanım gereklilikleri dahil olmak üzere <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Hizmetleri Kullanıcı Verisi Politikası</a>'na uygundur. Bu veriler yalnızca eşitleme işlevini sağlamak için kullanılır; reklam, analiz veya üçüncü kişilerle paylaşım için kullanılmaz.</p>
 <h2>İsteğe bağlı Mektuplar</h2>
 <p>Mektuplar özelliğini Ayarlar'dan siz açarsanız (varsayılan olarak kapalıdır) uygulama Google'dan ayrıca <code>drive.file</code> izni ister. Bu izin yalnızca uygulamanın kendi oluşturduğu ya da sizin açıkça seçtiğiniz dosyalara erişim sağlar; Drive'ınızdaki diğer dosyaları göremez. Daveti hazırlayan kişinin uygulaması, kendi Drive'ında iki küçük dosya oluşturur ve bunları davet ettiği kişinin Google e-postasına Google Drive'ın paylaşım özelliğiyle paylaşır; her kişi yalnızca kendisine ayrılan dosyaya yazar. Mektuplar ve seçtiğiniz ad tarayıcıda şifrelenir. Şifreleme anahtarı rastgele üretilir ve yalnızca davet linkinin # işaretinden sonraki kısmında bulunur (tarayıcılar bu kısmı hiçbir sunucuya göndermez); anahtar iki kişinin kendi cihazında saklanır, kaybolursa eski mektuplar okunamaz. Yazıp göndermediğiniz taslaklar yalnızca bu cihazda tutulur. İsterseniz mektupları bu cihazda ayrıca bir parolayla kilitleyebilirsiniz; bu durumda anahtar ve taslaklar cihazda yalnızca bu parolayla şifreli saklanır. Mektuplar için Defter'in bir sunucusu yoktur, bildirim servisi kullanılmaz; yeni mektup yalnızca uygulama açıkken Drive'ı kontrol ederek fark edilir. Ayarlardan özelliği kapattığınızda hiçbir şey çalışmaz. Dosyaları Drive'dan kendiniz silebilirsiniz. Dosya seçimi için Google'ın dosya seçici (Picker) penceresi ve <code>apis.google.com</code> betiği yalnızca bağlantı kurarken yüklenir.</p>
@@ -41,7 +42,7 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 <ul>
 <li><strong>Google Fonts</strong>: yazı tipleri.</li>
 <li><strong>Open-Meteo</strong>: hava durumu özelliğini açarsanız, aradığınız şehir adı ya da yaklaşık (iki ondalığa yuvarlanmış) konumunuz. Konum yalnızca "Burada" düğmesine bastığınızda ve tarayıcı izin verirse kullanılır.</li>
-<li><strong>YouTube, Vimeo, SoundCloud, Spotify, noembed.com</strong>: notlara bağlantı eklediğinizde bağlantının başlığını göstermek için, yalnızca o bağlantı adresi.</li>
+<li><strong>YouTube, Vimeo, SoundCloud, Spotify, TikTok, noembed.com</strong>: notlara ya da Link arşivine bağlantı eklediğinizde bağlantının başlığını göstermek için, yalnızca o bağlantı adresi.</li>
 </ul>
 <h2>Reklam, izleme, çerez</h2>
 <p>Reklam, analiz veya izleme aracı yoktur. Uygulama çerez kullanmaz; yalnızca yukarıdaki yerel depolamayı kullanır.</p>
@@ -53,7 +54,7 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 <hr>
 <section id="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="sub">Last updated: December 20, 2026</p>
+<p class="sub">Last updated: December 22, 2026</p>
 <h2>In short</h2>
 <p>Yarın Defteri is a planner that keeps your notes and plans <strong>only on your own device</strong>. There is no account, we run no server, and your data never reaches us.</p>
 <h2>Data stored on your device</h2>
@@ -69,7 +70,7 @@ hr{border:0;border-top:1px solid var(--line);margin:44px 0}
 <ul>
 <li><strong>Google Fonts</strong>: typefaces.</li>
 <li><strong>Open-Meteo</strong>: if you turn on the weather feature, the city name you search for or your approximate location (rounded to two decimals). Location is used only when you tap "Here" and your browser allows it.</li>
-<li><strong>YouTube, Vimeo, SoundCloud, Spotify, noembed.com</strong>: when you add a link to a note, only that link's address, to show its title.</li>
+<li><strong>YouTube, Vimeo, SoundCloud, Spotify, TikTok, noembed.com</strong>: when you add a link to a note or to the Link archive, only that link's address, to show its title.</li>
 </ul>
 <h2>Ads, tracking, cookies</h2>
 <p>There are no ads, analytics or trackers. The app sets no cookies; it uses only the local storage described above.</p>
